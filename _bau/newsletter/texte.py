@@ -28,7 +28,8 @@ def ausgabe(linkedin=False):
         o.append(f"<p>{EINSTIEG[0][1]}</p>")
         if len(EINSTIEG) > 1: o.append(f"<p><b>Doktor Kuddelmuddel:</b> <i>„{EINSTIEG[1][1]}“</i></p>")
     if EIGENE_SACHE:
-        o.append("<h3>" + EIGENE_SACHE["titel"] + "</h3>" if not linkedin else "<h2>" + EIGENE_SACHE["titel"] + "</h2>")
+        _t = (EIGENE_SACHE.get("label") + ": " if EIGENE_SACHE.get("label") else "") + EIGENE_SACHE["titel"]
+        o.append("<h3>" + _t + "</h3>" if not linkedin else "<h2>" + _t + "</h2>")
         o += blocks_html(EIGENE_SACHE["blocks"], linkedin)
     for s in ABSCHNITTE:
         o.append(f"<h3>{s['nr']}. {s['name']}</h3>" if not linkedin else f"<h2>{s['nr']}. {s['name']}</h2>")

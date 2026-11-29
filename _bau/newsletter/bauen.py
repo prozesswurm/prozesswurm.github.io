@@ -93,7 +93,7 @@ def eigene_sache(e):
 <h2 style="margin:0;font-family:{F};font-size:22px;line-height:1.25;color:{DUNKEL};">{e["titel"]}</h2></td></tr></table>
 {inner}</td></tr></table>'''
     return f'''<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0;border:2px solid {GRUEN};border-radius:12px;"><tr><td style="padding:18px 20px 4px;">
-<div style="font-family:{F};font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:{GRUEN};margin:0 0 6px;">In eigener Sache</div>
+<div style="font-family:{F};font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:{GRUEN};margin:0 0 6px;">{e.get("label", "In eigener Sache")}</div>
 <h2 style="margin:0 0 14px;font-family:{F};font-size:22px;line-height:1.25;color:{DUNKEL};">{e["titel"]}</h2>
 {inner}</td></tr></table>'''
 
