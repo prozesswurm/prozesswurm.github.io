@@ -260,6 +260,7 @@ def fuss(p):
       <h2 id="fuss-entdecken">Entdecken</h2>
       <ul>
         <li><a href="{p}{LERNWERKSTATT}">Lernwerkstatt</a></li>
+        <li><a href="{p}englisch-mit-legasthenie/">Sprachwerkstatt</a></li>
         <li><a href="{p}lernwerkstatt/lektionen.html">Alle Lektionen</a></li>
         <li><a href="{p}fuer-teams/">Für Teams</a></li>
         <li><a href="{p}montags-wurm/">Montags-Wurm</a></li>
