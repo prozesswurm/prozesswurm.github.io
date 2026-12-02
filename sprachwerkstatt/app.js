@@ -96,12 +96,13 @@ const WEB = !(window.claude && typeof window.claude.use === 'function');
 const FEEDBACK_MAIL = 'info@prozesswurm.de';
 function webDict() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return null;
+  if (IOS && STANDALONE) return null;
   let rec = null; const h = {};
   return { web: true, onPartial: f => h.p = f, onFinal: f => h.f = f, onState: f => h.s = f,
     start() { return new Promise((res, rej) => { try {
       rec = new SR(); rec.lang = 'en-GB'; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
       rec.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) { const r = e.results[i], t = r[0].transcript; if (r.isFinal) h.f && h.f({ text: t }); else h.p && h.p({ text: t }); } };
-      rec.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') rej({ code: 'not_granted' }); };
+      rec.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') rej({ code: 'not_granted' }); else if (e.error === 'no-speech') h.s && h.s({ state: 'idle', reason: 'no-speech' }); };
       rec.onend = () => h.s && h.s({ state: 'idle', reason: 'stopped' });
       rec.onstart = () => { h.s && h.s({ state: 'listening' }); res(); };
       rec.start(); } catch (e) { rej({ code: 'fehler' }); } }); },
@@ -134,9 +135,15 @@ async function speak(text, slow, btn) {
     if (TTS) { await TTS.speak(text, { voice: S.set.voice, rate, language: 'en' }); }
     else if ('speechSynthesis' in window) {
       await new Promise(res => {
-        const u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = rate;
-        const vs = speechSynthesis.getVoices(); const v = vs.find(v => /^en[-_]GB/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)); if (v) u.voice = v;
-        u.onend = u.onerror = res; speechSynthesis.cancel(); speechSynthesis.speak(u); setTimeout(res, 15000);
+        const ss = window.speechSynthesis, u = new SpeechSynthesisUtterance(text);
+        const v = englischeStimme(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
+        u.rate = rate; u.pitch = 1; u.volume = 1;
+        let fertig = false; const ende = () => { if (!fertig) { fertig = true; res(); } };
+        u.onend = u.onerror = ende;
+        if (ss.speaking || ss.pending) ss.cancel();
+        try { ss.resume(); } catch (e) { }
+        ss.speak(u);
+        setTimeout(ende, 2000 + text.length * 120);
       });
     } else toast('Vorlesen geht in diesem Browser leider nicht.');
   } catch (e) {
@@ -144,6 +151,16 @@ async function speak(text, slow, btn) {
     else if (e && e.code === 'rate_limited') toast('Kurz durchatmen, dann noch mal tippen.');
   } finally { if (btn) btn.classList.remove('speaking'); }
 }
+function englischeStimme() {
+  if (!('speechSynthesis' in window)) return null;
+  const vs = speechSynthesis.getVoices().filter(v => /^en[-_]/i.test(v.lang)); if (!vs.length) return null;
+  const gut = ['Daniel', 'Samantha', 'Karen', 'Moira', 'Serena', 'Google UK English Female', 'Google US English'];
+  for (const n of gut) { const v = vs.find(x => x.name.indexOf(n) === 0); if (v) return v; }
+  return vs.find(v => /^en[-_]GB/i.test(v.lang) && v.localService) || vs.find(v => v.localService) || vs[0];
+}
+try { if ('speechSynthesis' in window) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices(); } } catch (e) { }
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const STANDALONE = window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
 function stopSpeak() { try { if (TTS) TTS.stop(); } catch (e) { } try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { } }
 const EXP = [[/n't\b/g, ' not'], [/'s\b/g, ' is'], [/'m\b/g, ' am'], [/'re\b/g, ' are'], [/'ll\b/g, ' will'], [/\blet us\b/g, 'let us'], [/\blets\b/g, 'let us']];
 function toks(t) { let s = norm(fill(t)).replace(/[’`]/g, "'"); for (const [a, b] of EXP) s = s.replace(a, b); s = s.replace(/\blet is\b/g, 'let us'); return s.replace(/[^a-z0-9' ]+/g, ' ').replace(/'/g, '').split(/\s+/).filter(Boolean); }
@@ -322,6 +339,7 @@ function vHilfe() {
   <details class="faq"><summary>Was hat das mit Dysgrammatismus zu tun?</summary><div>Bei Dysgrammatismus erkennt das Gehirn Satzregeln schlechter von allein. In der Sprachtherapie hilft die „Kontextoptimierung“: dasselbe Muster sehr oft hören, nur ein Teil wechselt, dann selbst bilden und kurz darüber nachdenken. Das machen hier die Satzmuster und der Farb-Check. Der KI-Gesprächspartner korrigiert dich nie direkt, er wiederholt deinen Satz einfach richtig. Auch das ist eine Methode aus der Sprachtherapie.</div></details>
   <details class="faq"><summary>Warum kommen Sätze zu bestimmten Tagen zurück?</summary><div>Wer Wissen mit Abständen aus dem Kopf abruft, behält es viel länger als jemand, der es oft hintereinander liest. Die Abstände werden größer, je sicherer ein Satz sitzt: 1, 2, 4, 7, 14, 30 Tage. „Konnte ich“ schiebt den Satz weiter, „Noch nicht“ holt ihn zurück.</div></details>
   <details class="faq"><summary>Was ist Nachsprechen am Stück?</summary><div>Du hörst einen Satz und sprichst gleichzeitig oder direkt danach mit. Fachleute nennen das Shadowing. Studien berichten, dass es Aussprache und Flüssigkeit verbessert und die Angst vor dem Sprechen senkt.</div></details>
+  <details class="faq"><summary>Ich höre nichts oder die Stimme klingt komisch</summary><div>Auf dem iPhone ist die Vorlesestimme stumm, wenn der Schalter an der Seite auf lautlos steht. Schalt ihn auf laut und dreh die Lautstärke hoch. Eine schönere englische Stimme bekommst du unter Einstellungen, Bedienungshilfen, Gesprochene Inhalte, Stimmen, Englisch: dort zum Beispiel „Daniel“ oder „Samantha“ in der verbesserten Qualität laden. „Sprich und prüfe“ klappt auf dem iPhone nur in Safari, nicht in der App vom Home-Bildschirm. Dort nimmst du dich stattdessen mit „Aufnahme starten“ auf.</div></details>
   <details class="faq"><summary>Was ist die Lautschrift?</summary><div>„SO KLINGT ES“ zeigt den Satz so, wie ein Deutscher ihn lesen würde. Das ist eine Krücke, kein Ersatz fürs Anhören. „dh“ und „th“ heißen: Zungenspitze kurz zwischen die Zähne. Abschalten kannst du sie in den Einstellungen.</div></details>
   <details class="faq"><summary>Warum diese Schrift und so viel Abstand?</summary><div>Die Schrift Atkinson Hyperlegible ist für gute Lesbarkeit gebaut. Wichtiger als die Schrift sind laut Fachleuten Abstände zwischen Buchstaben, Wörtern und Zeilen. Unter „Aa“ stellst du größere Schrift und weite Abstände ein. Der Hintergrund ist bewusst kein reines Weiß.</div></details>
   <details class="faq"><summary>Was ist der Sprechzettel?</summary><div>Für einen geplanten Termin: Du schreibst auf Deutsch, was du sagen willst, und versuchst es erst selbst auf Englisch. Dann macht die KI daraus einfaches Englisch mit Lautschrift und Bausteinen. Die Sätze landen in deinem Wiederholen und auf dem Spickzettel. Trag keine Firmennamen, Zahlen oder internen Inhalte ein.</div></details>
@@ -827,7 +845,7 @@ document.addEventListener('click', async ev => {
       if (DICT && DICT.web && S.set.sr !== 'ja') { out.innerHTML = `<div class="warn" style="margin-top:10px">Für „Sprich und prüfe“ nutzt die Sprachwerkstatt die Spracherkennung deines Browsers. Je nach Gerät schickt dein Browser deine Stimme dafür an Apple oder Google. <div class="row" style="margin-top:10px"><button class="btn" data-act="sr-ok">Einverstanden, starten</button></div></div>`; break; }
       a.innerHTML = ico('mic') + 'Hört zu … tippen zum Stoppen'; out.innerHTML = '<p class="muted">Sprich jetzt den Satz.</p>';
       const show = (txt, fertig) => { const v = vergleich(enOf(s), txt); out.innerHTML = `<div class="worte" lang="en">${v.z.map((w, i) => `<span class="${v.marks[i] ? 'ok' : ''}">${esc(w)}</span>`).join('')}</div>${fertig ? `<p><b>${v.ok} von ${v.z.length} Wörtern erkannt.</b> ${v.ok === v.z.length ? 'Klasse.' : 'Hör dir den Satz noch mal an und versuch es wieder.'} <small class="muted">Die Erkennung ist nicht perfekt. Sie hört nicht so gut zu wie ein Mensch.</small></p>` : `<p class="muted">${esc(txt)}</p>`}`; };
-      const ok = dictStart(t => show(t, false), (fin, err) => { a.innerHTML = ico('mic') + 'Sprich und prüfe'; if (err === 'not_granted') out.innerHTML = '<p class="muted">Das Mikrofon ist nicht freigegeben. Nimm dich stattdessen mit dem Handy auf.</p>'; else show(fin, true); });
+      const ok = dictStart(t => show(t, false), (fin, err) => { a.innerHTML = ico('mic') + 'Sprich und prüfe'; if (err === 'not_granted') out.innerHTML = '<p class="muted">Das Mikrofon ist nicht freigegeben. Nimm dich stattdessen mit dem Handy auf.</p>'; else if (!fin) out.innerHTML = `<p class="muted">Ich habe nichts gehört. Tipp noch mal und sprich gleich danach los.${IOS ? ' Auf dem iPhone muss die Diktierfunktion an sein: Einstellungen, Allgemein, Tastatur, Diktierfunktion.' : ''}</p>`; else show(fin, true); });
       if (!ok) a.hidden = true; break;
     }
     case 'zettel': zettelSheet(); break;
