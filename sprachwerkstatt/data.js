@@ -182,6 +182,16 @@ const LEKTIONEN = [
   ['Danke sagen', 'e8a', 'e8b'], ['Wie es weitergeht', 'e8c', 'e8d'], ['Meinung sagen', 'e8e', 'e8f'], ['Gut verabschieden', 'e8g', 'e8h']
 ].map((x, i) => ({ id: 'l' + (i + 1), n: i + 1, e: Math.floor(i / 4) + 1, t: x[0], s: [x[1], x[2]] }));
 
+/* Situation vor dem Satz, eine Zeile je Lektion (gleiche Reihenfolge wie LEKTIONEN) */
+const SIT = ['Mitten im Satz fehlt dir ein Wort.', 'Jemand fragt dich etwas. Du brauchst kurz Zeit.', 'Du zeigst lieber, statt lange zu erklären.', 'Du merkst, dass es gerade hakt.',
+  'Der Kick-off beginnt. Du begrüßt alle.', 'Du sagst kurz, wer du bist.', 'Du sagst, worum es heute geht.', 'Du erklärst den Ablauf und legst los.',
+  'Du erklärst, was das neue Handbuch ersetzt.', 'Du gehst die Kapitel durch.', 'Du zeigst, was neu ist.', 'Jemand sucht etwas. Du sagst, wo es steht.',
+  'Du bittest die Länder, etwas zu prüfen.', 'Du nennst die Frist.', 'Es geht um Freigabe und Übersetzung.', 'Jemand fragt, wer zuständig ist.',
+  'Im Kick-off kommt eine Frage.', 'Du hast die Frage nicht ganz verstanden.', 'Du kannst die Frage gerade nicht beantworten.', 'Du schaust nach und lieferst nach.',
+  'Im Chat kommt eine Frage aus einem Land.', 'Im Chat fehlt dir noch eine Angabe.', 'Du schickst im Chat einen Link.', 'Du antwortest im Chat erst spät.',
+  'Der Videocall startet, der Ton hakt.', 'Ihr sucht einen Termin.', 'Du teilst deinen Bildschirm.', 'Du fasst kurz zusammen.',
+  'Der Termin endet. Du bedankst dich.', 'Du sagst, wie es weitergeht.', 'Du sagst deine Meinung.', 'Du verabschiedest dich.'];
+
 const ABZEICHEN = ['Rettungs-Profi', 'Gastgeber', 'Kapitel-Kenner', 'Fristen-Fuchs', 'Nachfrage-Meister', 'Chat-Champion', 'Call-Kapitän', 'Abschluss-Ass'];
 
 /* Aussprache-Ecke: Laute, die für Deutsche schwer sind */

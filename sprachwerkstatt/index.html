@@ -185,6 +185,33 @@ input[type=text],input[type=search],input[type=date],textarea,select{width:100%;
 input[type=date]{-webkit-appearance:none;appearance:none;display:block;max-width:100%;text-align:left;line-height:1.3}
 input[type=date]::-webkit-date-and-time-value{text-align:left}
 .hilfeliste{padding-left:18px;margin:8px 0 0}.hilfeliste li{margin:8px 0}
+.situation{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border-left:4px solid var(--worm);border-radius:12px;padding:10px 12px;margin:4px 0 12px;font-weight:700}
+.situation .ico{flex:none;color:var(--worm);width:22px;height:22px;margin-top:2px}
+.satz.gross-satz{font-size:1.18em}
+.rundrow{display:flex;justify-content:center;gap:18px;margin:16px 0 8px}
+.rund{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:var(--fg);font-size:.8rem;font-weight:700;min-width:72px}
+.rund>span{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--surface);border:2px solid var(--line);box-shadow:var(--shadow)}
+.rund .ico{width:26px;height:26px}
+.rund[aria-pressed="true"]>span{background:var(--worm-soft);border-color:var(--worm);color:var(--worm-ink)}
+.de-aus .tr{filter:blur(7px);cursor:pointer;user-select:none}
+.tr-hinweis{display:none;font-size:.8rem;color:var(--muted);margin-top:-4px}
+.de-aus .tr-hinweis{display:block}
+.sprechleiste{display:flex;gap:10px;align-items:stretch}
+.sprechleiste .btn.sprech{flex:1;min-height:60px;font-size:1.1rem}
+.sprechleiste .rund{min-width:64px}
+.sprechleiste .rund>span{width:52px;height:52px}
+.punkte{display:flex;justify-content:center;gap:8px;margin:8px 0}
+.punkte i{width:14px;height:14px;border-radius:50%;border:2px solid var(--worm);display:block}
+.punkte i.an{background:var(--worm)}
+.lead-row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.lead-row .lead{flex:1}
+.tippbtn{flex:none;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--fg)}
+.tippbtn .ico{width:24px;height:24px}
+.tippbtn:disabled{opacity:.4}
+.opt.weg{opacity:.35;text-decoration:line-through}
+.bs.hinweis{outline:3px solid var(--worm);outline-offset:2px}
+.zielband{display:flex;gap:10px;align-items:center;background:var(--worm-soft);color:var(--worm-ink);border:0;border-radius:14px;padding:10px 14px;margin:10px 0;width:100%;text-align:left;font-weight:700}
+.zielband .ico{flex:none;width:24px;height:24px}
 .zeiten{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.zeiten .btn{flex:1 1 auto;min-width:64px;text-decoration:none;justify-content:center}
 textarea{min-height:90px;resize:vertical}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
@@ -360,7 +387,7 @@ mark{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 2px;f
  <symbol id="i-suche" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
  <symbol id="i-aa" viewBox="0 0 24 24"><path d="M3 19l5-14 5 14M5 14h6M15 19l3-8 3 8M16 16.5h4"/></symbol>
  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></symbol>
- <symbol id="i-langsam" viewBox="0 0 24 24"><path d="M3 17h13a5 5 0 0 0 5-5c0-1-.5-2-1.5-2S18 11 18 12"/><path d="M5 17c0-4 3-7 6.5-7S17 13 17 17"/><path d="M8 17v2M14 17v2"/></symbol>
+ <symbol id="i-lampe" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol><symbol id="i-uebers" viewBox="0 0 24 24"><path d="M3 5h10M8 3v2M5 5c1 4 4 7 7 8"/><path d="M11 5c-1 4-4 7-7 8"/><path d="M13 21l4-10 4 10M14.5 17.5h5"/></symbol><symbol id="i-micaus" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v6"/><path d="M15 13.5A3 3 0 0 1 9 11V9"/><path d="M5 11a7 7 0 0 0 11.5 5.3M19 11a7 7 0 0 1-.5 2.6M12 18v3"/><path d="M3 3l18 18"/></symbol><symbol id="i-ziel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-langsam" viewBox="0 0 24 24"><path d="M3 17h13a5 5 0 0 0 5-5c0-1-.5-2-1.5-2S18 11 18 12"/><path d="M5 17c0-4 3-7 6.5-7S17 13 17 17"/><path d="M8 17v2M14 17v2"/></symbol>
  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
