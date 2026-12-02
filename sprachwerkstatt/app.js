@@ -13,7 +13,7 @@ const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i-
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss');
 const INTERVALS = [0, 1, 2, 4, 7, 14, 30];
 const PILOT_WOCHEN = 12;
-const LAENDER = ['Polen', 'Tschechien', 'der Slowakei', 'Rumänien', 'Bulgarien', 'Kroatien', 'Moldau'];
+const LAENDER = ['Frankreich', 'Spanien', 'Italien', 'Schweden', 'den Niederlanden', 'Indien', 'den USA'];
 
 /* ---------- Zustand ---------- */
 const KEY = 'sprechwerkstatt-v1';
@@ -743,7 +743,7 @@ function zettelSheet() {
   const own = S.own;
   openSheet(`<h2 class="mt16">Termin vorbereiten</h2>
   <p class="muted">Schreib auf Deutsch, was du sagen willst. Versuch es dann selbst auf Englisch, auch wenn es holpert. ${SAMPLE ? 'Danach hilft die KI.' : 'Die Sprachwerkstatt macht daraus Bausteine, die du anhören und üben kannst.'}</p>
-  <div class="warn">Keine Firmennamen, Zahlen oder internen Inhalte eintragen. Schreib es allgemein, zum Beispiel „das neue Kapitel“.</div>
+  <div class="warn">Keine Firmennamen, Zahlen oder internen Inhalte eintragen. Schreib es allgemein, zum Beispiel „der neue Ablauf“.</div>
   <label class="f" for="z-de">Das will ich sagen (Deutsch)</label><textarea id="z-de" placeholder="Zum Beispiel: Bitte schickt mir eure Rückmeldung bis Mittwoch."></textarea>
   <label class="f" for="z-try">Mein Versuch auf Englisch <small class="muted">(freiwillig, aber es hilft beim Lernen)</small></label><textarea id="z-try" class="niedrig" placeholder="Please send me …"></textarea>
   <div class="row mt12">${SAMPLE ? `<button class="btn" data-act="z-ki">KI-Hilfe</button>` : ''}<button class="btn sec" data-act="z-selbst">Selbst eintragen</button></div>

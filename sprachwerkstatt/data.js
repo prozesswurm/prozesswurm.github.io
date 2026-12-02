@@ -15,8 +15,8 @@ const ROLES = {
 const ETAPPEN = [
   { n: 1, title: 'Rettungssätze', sub: 'Wenn ein Wort fehlt oder du nichts verstehst', ico: 'boje' },
   { n: 2, title: 'Runde eröffnen', sub: 'Begrüßen, vorstellen, Ablauf nennen', ico: 'hand' },
-  { n: 3, title: 'Das Handbuch zeigen', sub: 'Kapitel und Änderungen vorstellen', ico: 'buch' },
-  { n: 4, title: 'Fristen und Länder', sub: 'Wer prüft was bis wann', ico: 'kalender' },
+  { n: 3, title: 'Das Projekt zeigen', sub: 'Schritte und Änderungen vorstellen', ico: 'zettel' },
+  { n: 4, title: 'Aufgaben und Fristen', sub: 'Wer prüft was bis wann', ico: 'kalender' },
   { n: 5, title: 'Rückfragen meistern', sub: 'Nachfragen, Zeit gewinnen, später antworten', ico: 'frage' },
   { n: 6, title: 'Chat-Antworten', sub: 'Kurz schreiben, laut vorlesen', ico: 'chat' },
   { n: 7, title: 'Kurzer Videocall', sub: 'Bildschirm teilen, Termin finden', ico: 'kamera' },
@@ -38,36 +38,36 @@ const SENT = [
   { id: 'e2a', e: 2, c: [['Good morning,', 'f'], ['everyone.', 'w']], de: 'Guten Morgen, alle zusammen.', laut: 'Gud morning, ewriwan.', muster: { slot: 0, vars: ['Good morning,', 'Hello,', 'Good afternoon,'], de: ['Guten Morgen,', 'Hallo,', 'Guten Tag (nachmittags),'] } },
   { id: 'e2b', e: 2, c: [['Thanks', 'f'], ['for joining.', 't']], de: 'Danke, dass ihr dabei seid.', laut: 'Thänks for dschoining.', tip: 'th in „thanks“: Zunge kurz zwischen die Zähne, dann pusten.' },
   { id: 'e2c', e: 2, c: [['My name', 'w'], ['is', 't'], ['{name}.', 'o']], de: 'Ich heiße {name}.', laut: 'Mai nejm is {name}.' },
-  { id: 'e2d', e: 2, c: [['I', 'w'], ['coordinate', 't'], ['the handbooks.', 'o']], de: 'Ich koordiniere die Handbücher.', laut: 'Ai ko-ordinejt dhe händbuks.' },
-  { id: 'e2e', e: 2, c: [['Today', 'x'], ['I', 'w'], ['present', 't'], ['the new handbook.', 'o']], de: 'Heute stelle ich das neue Handbuch vor.', laut: 'Tudej ai prisent dhe nju händbuk.', muster: { slot: 3, vars: ['the new handbook.', 'the new chapter.', 'the next steps.'], de: ['das neue Handbuch.', 'das neue Kapitel.', 'die nächsten Schritte.'] } },
+  { id: 'e2d', e: 2, c: [['I', 'w'], ['lead', 't'], ['this project.', 'o']], de: 'Ich leite dieses Projekt.', laut: 'Ai lied dhis prodschekt.' },
+  { id: 'e2e', e: 2, c: [['Today', 'x'], ['I', 'w'], ['present', 't'], ['the new process.', 'o']], de: 'Heute stelle ich den neuen Ablauf vor.', laut: 'Tudej ai prisent dhe nju proußes.', muster: { slot: 3, vars: ['the new process.', 'the new plan.', 'the next steps.'], de: ['den neuen Ablauf.', 'den neuen Plan.', 'die nächsten Schritte.'] } },
   { id: 'e2f', e: 2, c: [['Here', 'x'], ['is', 't'], ['the agenda', 'o'], ['for today.', 'x']], de: 'Hier ist die Tagesordnung für heute.', laut: 'Hier is dhi edschenda for tudej.' },
   { id: 'e2g', e: 2, c: [['First', 'x'], ['the goal,', 'o'], ['then', 'x'], ['the changes,', 'o'], ['at the end', 'x'], ['your questions.', 'o']], de: 'Zuerst das Ziel, dann die Änderungen, am Ende eure Fragen.', laut: 'Förßt dhe goul, dhen dhe tschejndschis, ät dhi end jor kwestschens.' },
   { id: 'e2h', e: 2, c: [['Okay,', 'f'], ["let's", 't'], ['start.', 't']], de: 'Okay, lasst uns anfangen.', laut: 'Oukej, lets ßtart.' },
 
-  // Etappe 3: Das Handbuch zeigen
-  { id: 'e3a', e: 3, c: [['This handbook', 'w'], ['replaces', 't'], ['the old guideline.', 'o']], de: 'Dieses Handbuch ersetzt die alte Richtlinie.', laut: 'Dhis händbuk riplejsis dhi ould gaidlain.' },
-  { id: 'e3b', e: 3, c: [['It', 'w'], ['is valid', 't'], ['for all countries.', 'x']], de: 'Es gilt für alle Länder.', laut: 'It is wälid for ol kantris.' },
-  { id: 'e3c', e: 3, c: [['Let me show', 't'], ['you', 'w'], ['the most important chapters.', 'o']], de: 'Ich zeige euch die wichtigsten Kapitel.', laut: 'Let mi schou ju dhe moust importent tschäpters.' },
-  { id: 'e3d', e: 3, c: [['This chapter', 'w'], ['is about', 't'], ['cleaning.', 'o']], de: 'Dieses Kapitel handelt von der Reinigung.', laut: 'Dhis tschäpter is ebaut kliening.', muster: { slot: 2, vars: ['cleaning.', 'the checkout.', 'safety.'], de: ['der Reinigung.', 'der Kasse.', 'der Sicherheit.'] } },
+  // Etappe 3: Das Projekt zeigen
+  { id: 'e3a', e: 3, c: [['The new process', 'w'], ['replaces', 't'], ['the old one.', 'o']], de: 'Der neue Ablauf ersetzt den alten.', laut: 'Dhe nju proußes riplejsis dhi ould wan.' },
+  { id: 'e3b', e: 3, c: [['It', 'w'], ['is valid', 't'], ['for all teams.', 'x']], de: 'Er gilt für alle Teams.', laut: 'It is wälid for ol tiems.' },
+  { id: 'e3c', e: 3, c: [['Let me show', 't'], ['you', 'w'], ['the most important steps.', 'o']], de: 'Ich zeige euch die wichtigsten Schritte.', laut: 'Let mi schou ju dhe moust importent ßteps.' },
+  { id: 'e3d', e: 3, c: [['This step', 'w'], ['is about', 't'], ['planning.', 'o']], de: 'Bei diesem Schritt geht es um die Planung.', laut: 'Dhis ßtep is ebaut plänning.', muster: { slot: 2, vars: ['planning.', 'the budget.', 'safety.'], de: ['die Planung.', 'das Budget.', 'die Sicherheit.'] } },
   { id: 'e3e', e: 3, c: [['What', 'o'], ['is new?', 't'], ['Three points.', 'o']], de: 'Was ist neu? Drei Punkte.', laut: 'Wot is nju? Thrie points.' },
   { id: 'e3f', e: 3, c: [['The biggest change', 'w'], ['is', 't'], ['the new checklist.', 'o']], de: 'Die größte Änderung ist die neue Checkliste.', laut: 'Dhe biggest tschejndsch is dhe nju tschecklist.', muster: { slot: 2, vars: ['the new checklist.', 'the new deadline.', 'the new contact person.'], de: ['die neue Checkliste.', 'die neue Frist.', 'die neue Ansprechperson.'] } },
-  { id: 'e3g', e: 3, c: [['You', 'w'], ['find', 't'], ['it', 'o'], ['in chapter five.', 'x']], de: 'Du findest es in Kapitel fünf.', laut: 'Ju faind it in tschäpter faiw.' },
+  { id: 'e3g', e: 3, c: [['You', 'w'], ['find', 't'], ['it', 'o'], ['on page five.', 'x']], de: 'Du findest es auf Seite fünf.', laut: 'Ju faind it on pejdsch faiw.' },
   { id: 'e3h', e: 3, c: [['Is', 't'], ['this', 'o'], ['clear', 'x'], ['so far?', 'x']], de: 'Ist das soweit klar?', laut: 'Is dhis klier ßou far?' },
 
-  // Etappe 4: Fristen und Länder
-  { id: 'e4a', e: 4, c: [['Please', 'f'], ['check', 't'], ['the chapter', 'o'], ['for your country.', 'x']], de: 'Bitte prüft das Kapitel für euer Land.', laut: 'Plies tscheck dhe tschäpter for jor kantri.' },
-  { id: 'e4b', e: 4, c: [['If something', 'o'], ['is different', 't'], ['in your country,', 'x'], ['please tell me.', 't']], de: 'Wenn etwas in eurem Land anders ist, sagt es mir bitte.', laut: 'If ßamthing is diffrent in jor kantri, plies tell mi.' },
+  // Etappe 4: Aufgaben und Fristen
+  { id: 'e4a', e: 4, c: [['Please', 'f'], ['check', 't'], ['the plan', 'o'], ['for your team.', 'x']], de: 'Bitte prüft den Plan für euer Team.', laut: 'Plies tscheck dhe plän for jor tiem.' },
+  { id: 'e4b', e: 4, c: [['If something', 'o'], ['is different', 't'], ['in your team,', 'x'], ['please tell me.', 't']], de: 'Wenn etwas in eurem Team anders ist, sagt es mir bitte.', laut: 'If ßamthing is diffrent in jor tiem, plies tell mi.' },
   { id: 'e4c', e: 4, c: [['The deadline', 'w'], ['for your feedback', 'o'], ['is', 't'], ['Friday.', 'x']], de: 'Die Frist für eure Rückmeldung ist Freitag.', laut: 'Dhe dedlain for jor fiedbäck is fraidej.', muster: { slot: 3, vars: ['Friday.', 'next Monday.', 'the end of the month.'], de: ['Freitag.', 'nächster Montag.', 'das Monatsende.'] } },
   { id: 'e4d', e: 4, c: [['Please', 'f'], ['send', 't'], ['your feedback', 'o'], ['by email.', 'x']], de: 'Bitte schickt eure Rückmeldung per E-Mail.', laut: 'Plies ßend jor fiedbäck bai iemejl.' },
-  { id: 'e4e', e: 4, c: [['After that,', 'x'], ['the handbook', 'w'], ['goes', 't'], ['to approval.', 'x']], de: 'Danach geht das Handbuch in die Freigabe.', laut: 'Afta dhät, dhe händbuk gous tu epruwel.' },
-  { id: 'e4f', e: 4, c: [['Then', 'x'], ['you', 'w'], ['can translate', 't'], ['it.', 'o']], de: 'Dann könnt ihr es übersetzen.', laut: 'Dhen ju kän tränslejt it.' },
-  { id: 'e4g', e: 4, c: [['Who', 'w'], ['is responsible', 't'], ['in your country?', 'x']], de: 'Wer ist in eurem Land zuständig?', laut: 'Hu is rispånsibel in jor kantri?' },
+  { id: 'e4e', e: 4, c: [['After that,', 'x'], ['the plan', 'w'], ['goes', 't'], ['to approval.', 'x']], de: 'Danach geht der Plan in die Freigabe.', laut: 'Afta dhät, dhe plän gous tu epruwel.' },
+  { id: 'e4f', e: 4, c: [['Then', 'x'], ['you', 'w'], ['can start.', 't']], de: 'Dann könnt ihr loslegen.', laut: 'Dhen ju kän ßtart.' },
+  { id: 'e4g', e: 4, c: [['Who', 'w'], ['is responsible', 't'], ['in your team?', 'x']], de: 'Wer ist in eurem Team zuständig?', laut: 'Hu is rispånsibel in jor tiem?' },
   { id: 'e4h', e: 4, c: [['Please', 'f'], ['name', 't'], ['one contact person.', 'o']], de: 'Bitte nennt eine Ansprechperson.', laut: 'Plies nejm wan kontäkt pörßen.' },
 
   // Etappe 5: Rückfragen meistern
   { id: 'e5a', e: 5, c: [["That's", 't'], ['a good question.', 'o']], de: 'Das ist eine gute Frage.', laut: 'Dhäts e gud kwestschen.' },
   { id: 'e5b', e: 5, c: [['Did', 't'], ['I', 'w'], ['understand', 't'], ['correctly?', 'x']], de: 'Habe ich das richtig verstanden?', laut: 'Did ai anderständ korektli?' },
-  { id: 'e5c', e: 5, c: [['So', 'f'], ['you', 'w'], ['mean', 't'], ['the new deadline?', 'o']], de: 'Du meinst also die neue Frist?', laut: 'ßou ju mien dhe nju dedlain?', muster: { slot: 3, vars: ['the new deadline?', 'chapter two?', 'the old version?'], de: ['die neue Frist?', 'Kapitel zwei?', 'die alte Fassung?'] } },
+  { id: 'e5c', e: 5, c: [['So', 'f'], ['you', 'w'], ['mean', 't'], ['the new deadline?', 'o']], de: 'Du meinst also die neue Frist?', laut: 'ßou ju mien dhe nju dedlain?', muster: { slot: 3, vars: ['the new deadline?', 'step two?', 'the old version?'], de: ['die neue Frist?', 'Schritt zwei?', 'die alte Fassung?'] } },
   { id: 'e5d', e: 5, c: [["I'm not sure,", 'x'], ['let me check', 't'], ['it.', 'o']], de: 'Ich bin nicht sicher, ich prüfe das.', laut: 'Aim not schuar, let mi tscheck it.' },
   { id: 'e5e', e: 5, c: [['I', 'w'], ['will send', 't'], ['you', 'w'], ['the answer', 'o'], ['after the meeting.', 'x']], de: 'Ich schicke dir die Antwort nach dem Termin.', laut: 'Ai wil ßend ju dhi änßer afta dhe mieting.' },
   { id: 'e5f', e: 5, c: [['Can', 't'], ['you', 'w'], ['give', 't'], ['me', 'w'], ['an example?', 'o']], de: 'Kannst du mir ein Beispiel geben?', laut: 'Kän ju giw mi en igsämpel?' },
@@ -77,10 +77,10 @@ const SENT = [
   // Etappe 6: Chat-Antworten
   { id: 'e6a', e: 6, c: [['Thanks', 'f'], ['for your question.', 'o']], de: 'Danke für deine Frage.', laut: 'Thänks for jor kwestschen.' },
   { id: 'e6b', e: 6, c: [['I', 'w'], ['will check it', 't'], ['and come back', 't'], ['to you.', 'w']], de: 'Ich prüfe das und melde mich bei dir.', laut: 'Ai wil tscheck it änd kam bäck tu ju.' },
-  { id: 'e6c', e: 6, c: [['Could', 't'], ['you', 'w'], ['send', 't'], ['me', 'w'], ['the chapter number?', 'o']], de: 'Kannst du mir die Kapitelnummer schicken?', laut: 'Kud ju ßend mi dhe tschäpter namber?', muster: { slot: 4, vars: ['the chapter number?', 'the link?', 'a screenshot?'], de: ['die Kapitelnummer?', 'den Link?', 'ein Bildschirmfoto?'] } },
-  { id: 'e6d', e: 6, c: [['Which country', 'x'], ['is it', 't'], ['about?', 'f']], de: 'Um welches Land geht es?', laut: 'Witsch kantri is it ebaut?' },
+  { id: 'e6c', e: 6, c: [['Could', 't'], ['you', 'w'], ['send', 't'], ['me', 'w'], ['the file?', 'o']], de: 'Kannst du mir die Datei schicken?', laut: 'Kud ju ßend mi dhe fail?', muster: { slot: 4, vars: ['the file?', 'the link?', 'a screenshot?'], de: ['die Datei?', 'den Link?', 'ein Bildschirmfoto?'] } },
+  { id: 'e6d', e: 6, c: [['Which team', 'x'], ['is it', 't'], ['about?', 'f']], de: 'Um welches Team geht es?', laut: 'Witsch tiem is it ebaut?' },
   { id: 'e6e', e: 6, c: [['Here', 'x'], ['is', 't'], ['the link.', 'o']], de: 'Hier ist der Link.', laut: 'Hier is dhe link.' },
-  { id: 'e6f', e: 6, c: [['This', 'w'], ['is the same', 't'], ['for all countries.', 'x']], de: 'Das ist für alle Länder gleich.', laut: 'Dhis is dhe ßejm for ol kantris.' },
+  { id: 'e6f', e: 6, c: [['This', 'w'], ['is the same', 't'], ['for all teams.', 'x']], de: 'Das ist für alle Teams gleich.', laut: 'Dhis is dhe ßejm for ol tiems.' },
   { id: 'e6g', e: 6, c: [['Sorry', 'f'], ['for the late reply.', 'o']], de: 'Entschuldige die späte Antwort.', laut: 'ßorri for dhe lejt riplai.' },
   { id: 'e6h', e: 6, c: [['I', 'w'], ['need', 't'], ['a bit more time,', 'o'], ['I will answer', 't'], ['by Friday.', 'x']], de: 'Ich brauche etwas mehr Zeit, ich antworte bis Freitag.', laut: 'Ai nied e bit mor taim, ai wil änßer bai fraidej.' },
 
@@ -107,11 +107,12 @@ const SENT = [
 
 /* Notfallkoffer: Verweise auf Sätze oder eigene Zeilen */
 const NOTFALL = [
-  { titel: 'Ich verstehe nicht', ico: 'ohr', items: ['e1b', 'e1d', 'e5f'] },
-  { titel: 'Mir fehlt ein Wort', ico: 'frage', items: ['e1a', 'e1e', { en: 'I mean …', de: 'Ich meine …', laut: 'Ai mien …' }] },
-  { titel: 'Zeit gewinnen', ico: 'uhr', items: ['e1c', { en: "Good question. Let me think.", de: 'Gute Frage. Lass mich kurz nachdenken.', laut: 'Gud kwestschen. Let mi think.' }, 'e5d'] },
-  { titel: 'Der Ausweg', ico: 'tuer', items: ['e1h', 'e5e', 'e7b'] },
-  { titel: 'Offen sein', ico: 'herz', items: ['e1f', 'e1g'] }
+  { titel: 'Ich verstehe nicht', ico: 'ohr', items: ['e1b', 'e1d', { en: "Sorry, I didn't catch that.", de: 'Entschuldigung, das habe ich nicht mitbekommen.', laut: 'ßorri, ai didnt kätsch dhät.' }, { en: 'What do you mean by that?', de: 'Was meinst du damit?', laut: 'Wot du ju mien bai dhät?' }, 'e5f'] },
+  { titel: 'Mir fehlt ein Wort', ico: 'frage', items: ['e1a', { en: 'How do you say that in English?', de: 'Wie sagt man das auf Englisch?', laut: 'Hau du ju ßej dhät in Inglisch?' }, "e1e", { en: "It's like …", de: 'Es ist so ähnlich wie …', laut: 'Its laik …' }, { en: 'I mean …', de: 'Ich meine …', laut: 'Ai mien …' }] },
+  { titel: 'Zeit gewinnen', ico: 'uhr', items: ['e1c', { en: "Good question. Let me think.", de: 'Gute Frage. Lass mich kurz nachdenken.', laut: 'Gud kwestschen. Let mi think.' }, 'e5d', 'e5g'] },
+  { titel: 'Der Ausweg', ico: 'tuer', items: ['e1h', 'e5e', { en: 'Can I write it in the chat?', de: 'Kann ich es in den Chat schreiben?', laut: 'Kän ai rait it in dhe tschät?' }, { en: 'Can we come back to that later?', de: 'Können wir später darauf zurückkommen?', laut: 'Kän wi kam bäck tu dhät lejta?' }, 'e7b'] },
+  { titel: 'Technik hakt', ico: 'kamera', items: ['e7a', 'e7f', { en: "You're on mute.", de: 'Du bist stummgeschaltet.', laut: 'Jor on mjut.' }, { en: 'I will call you back.', de: 'Ich rufe dich zurück.', laut: 'Ai wil kol ju bäck.' }] },
+  { titel: 'Offen sein', ico: 'herz', items: ['e1f', 'e1g', { en: 'English is not my first language.', de: 'Englisch ist nicht meine Muttersprache.', laut: 'Inglisch is not mai förßt länguidsch.' }, { en: "I'm a bit nervous.", de: 'Ich bin etwas nervös.', laut: 'Aim e bit nörwes.' }] }
 ];
 
 /* Doktor Kuddelmuddel und der Prozesswurm */
@@ -138,33 +139,33 @@ const WURM = [
 
 /* Gesprächsszenen für den KI-Gesprächspartner */
 const SZENEN = [
-  { id: 'runde', titel: 'Vorstellungsrunde', sub: 'Du stellst ein neues Handbuch vor. Eine Kollegin aus einem anderen Land stellt Fragen.', start: 'Hi! Thanks for the invitation. What is the new handbook about?' },
-  { id: 'rueckfrage', titel: 'Rückfrage aus einem Land', sub: 'Ein Kollege versteht ein Kapitel nicht und fragt nach.', start: 'Hello! I have a question about chapter three. Do you have a minute?' },
+  { id: 'runde', titel: 'Vorstellungsrunde', sub: 'Du stellst einen neuen Ablauf vor. Eine Kollegin aus einem anderen Team stellt Fragen.', start: 'Hi! Thanks for the invitation. What is the new process about?' },
+  { id: 'rueckfrage', titel: 'Rückfrage im Chat', sub: 'Ein Kollege versteht einen Schritt nicht und fragt nach.', start: 'Hello! I have a question about step three. Do you have a minute?' },
   { id: 'spontan', titel: 'Spontaner Anruf', sub: 'Jemand ruft unerwartet an und will schnell etwas klären.', start: 'Hi, sorry for calling so suddenly. Is the deadline still Friday?' },
-  { id: 'frist', titel: 'Frist verschieben', sub: 'Ein Land braucht mehr Zeit für die Übersetzung.', start: 'Good morning. We need more time for the translation. Is that possible?' }
+  { id: 'frist', titel: 'Frist verschieben', sub: 'Ein Team braucht mehr Zeit für den Test.', start: 'Good morning. We need more time for the test. Is that possible?' }
 ];
 
 /* Geführte Gespräche (Business-Englisch ohne KI): der Kollege fragt, du antwortest laut,
    dann zeigt die Sprachwerkstatt passende Antworten aus deinen Sätzen. */
 const DIALOGE = [
-  { id: 'runde', titel: 'Vorstellungsrunde', sub: 'Du stellst ein neues Handbuch vor. Eine Kollegin aus einem anderen Land fragt nach.', turns: [
-    { en: 'Hi! Thanks for the invitation. What is the new handbook about?', de: 'Hallo! Danke für die Einladung. Worum geht es im neuen Handbuch?', a: ['e3d', 'e3a'] },
-    { en: 'Is it valid for my country too?', de: 'Gilt es auch für mein Land?', a: ['e3b', 'e6f'] },
+  { id: 'runde', titel: 'Vorstellungsrunde', sub: 'Du stellst einen neuen Ablauf vor. Eine Kollegin aus einem anderen Team fragt nach.', turns: [
+    { en: 'Hi! Thanks for the invitation. What is the new process about?', de: 'Hallo! Danke für die Einladung. Worum geht es beim neuen Ablauf?', a: ['e3d', 'e3a'] },
+    { en: 'Is it valid for my team too?', de: 'Gilt er auch für mein Team?', a: ['e3b', 'e6f'] },
     { en: 'What is the biggest change?', de: 'Was ist die größte Änderung?', a: ['e3f', 'e3e'] },
     { en: 'When do you need our feedback?', de: 'Wann braucht ihr unsere Rückmeldung?', a: ['e4c', 'e4d'] },
     { en: 'Thank you, that was very clear.', de: 'Danke, das war sehr klar.', a: ['e8a', 'e8b'] } ] },
-  { id: 'rueckfrage', titel: 'Rückfrage aus einem Land', sub: 'Ein Kollege versteht ein Kapitel nicht und fragt nach.', turns: [
-    { en: 'Hello! I have a question about chapter three. Do you have a minute?', de: 'Hallo! Ich habe eine Frage zu Kapitel drei. Hast du eine Minute?', a: ['e6a', 'e1c'] },
-    { en: 'In our country we do it differently. Is that a problem?', de: 'In unserem Land machen wir das anders. Ist das ein Problem?', a: ['e4b', 'e5f'] },
-    { en: 'We check the goods in the evening, not in the morning.', de: 'Wir prüfen die Ware abends, nicht morgens.', a: ['e5b', 'e5d'] },
+  { id: 'rueckfrage', titel: 'Rückfrage im Chat', sub: 'Ein Kollege versteht einen Schritt nicht und fragt nach.', turns: [
+    { en: 'Hello! I have a question about step three. Do you have a minute?', de: 'Hallo! Ich habe eine Frage zu Schritt drei. Hast du eine Minute?', a: ['e6a', 'e1c'] },
+    { en: 'In our team we do it differently. Is that a problem?', de: 'In unserem Team machen wir das anders. Ist das ein Problem?', a: ['e4b', 'e5f'] },
+    { en: 'We do the check on Friday, not on Monday.', de: 'Wir machen die Prüfung freitags, nicht montags.', a: ['e5b', 'e5d'] },
     { en: 'Can you send me the answer in writing?', de: 'Kannst du mir die Antwort schriftlich schicken?', a: ['e5e', 'e1h'] } ] },
   { id: 'spontan', titel: 'Spontaner Anruf', sub: 'Jemand ruft unerwartet an und spricht schnell.', turns: [
     { en: 'Hi, sorry for calling so suddenly. Is the deadline still Friday?', de: 'Hallo, sorry für den spontanen Anruf. Ist die Frist noch Freitag?', a: ['e5c', 'e5d'] },
-    { en: 'We need to change the translation before the approval, is that okay with you or do we need to talk to the others first?', de: 'Wir müssen die Übersetzung vor der Freigabe ändern. Ist das okay oder müssen wir erst mit den anderen sprechen?', a: ['e1d', 'e1b'], schnell: true },
-    { en: 'We need to change the translation. Is that okay?', de: 'Wir müssen die Übersetzung ändern. Ist das okay?', a: ['e5d', 'e7b'] },
+    { en: 'We need to change the plan before the approval, is that okay with you or do we need to talk to the others first?', de: 'Wir müssen den Plan vor der Freigabe ändern. Ist das okay oder müssen wir erst mit den anderen sprechen?', a: ['e1d', 'e1b'], schnell: true },
+    { en: 'We need to change the plan. Is that okay?', de: 'Wir müssen den Plan ändern. Ist das okay?', a: ['e5d', 'e7b'] },
     { en: 'Okay, thanks. Talk to you later.', de: 'Okay, danke. Bis später.', a: ['e8h', 'e8a'] } ] },
-  { id: 'frist', titel: 'Frist verschieben', sub: 'Ein Land braucht mehr Zeit für die Übersetzung.', turns: [
-    { en: 'Good morning. We need more time for the translation. Is that possible?', de: 'Guten Morgen. Wir brauchen mehr Zeit für die Übersetzung. Geht das?', a: ['e5a', 'e5d'] },
+  { id: 'frist', titel: 'Frist verschieben', sub: 'Ein Team braucht mehr Zeit für den Test.', turns: [
+    { en: 'Good morning. We need more time for the test. Is that possible?', de: 'Guten Morgen. Wir brauchen mehr Zeit für den Test. Geht das?', a: ['e5a', 'e5d'] },
     { en: 'Can we have two more weeks?', de: 'Können wir zwei Wochen mehr bekommen?', a: ['e5g', { en: 'I will ask and come back to you.', de: 'Ich frage nach und melde mich bei dir.', laut: 'Ai wil ask änd kam bäck tu ju.' }] },
     { en: 'Great. Can we talk again tomorrow?', de: 'Super. Können wir morgen noch mal sprechen?', a: ['e7c', 'e7b'] },
     { en: 'Perfect. Thank you!', de: 'Perfekt. Danke!', a: ['e8h', 'e8a'] } ] }
@@ -174,8 +175,8 @@ const DIALOGE = [
 const LEKTIONEN = [
   ['Wenn ein Wort fehlt', 'e1a', 'e1b'], ['Zeit gewinnen', 'e1c', 'e1d'], ['Zeigen und ehrlich sein', 'e1e', 'e1f'], ['Geduld und Ausweg', 'e1g', 'e1h'],
   ['Begrüßen', 'e2a', 'e2b'], ['Dich vorstellen', 'e2c', 'e2d'], ['Das Thema nennen', 'e2e', 'e2f'], ['Ablauf und Start', 'e2g', 'e2h'],
-  ['Was ersetzt wird', 'e3a', 'e3b'], ['Kapitel zeigen', 'e3c', 'e3d'], ['Was neu ist', 'e3e', 'e3f'], ['Wo es steht', 'e3g', 'e3h'],
-  ['Prüfen lassen', 'e4a', 'e4b'], ['Fristen nennen', 'e4c', 'e4d'], ['Freigabe und Übersetzung', 'e4e', 'e4f'], ['Wer ist zuständig?', 'e4g', 'e4h'],
+  ['Was ersetzt wird', 'e3a', 'e3b'], ['Schritte zeigen', 'e3c', 'e3d'], ['Was neu ist', 'e3e', 'e3f'], ['Wo es steht', 'e3g', 'e3h'],
+  ['Prüfen lassen', 'e4a', 'e4b'], ['Fristen nennen', 'e4c', 'e4d'], ['Freigabe und Start', 'e4e', 'e4f'], ['Wer ist zuständig?', 'e4g', 'e4h'],
   ['Gute Frage!', 'e5a', 'e5b'], ['Nachfragen', 'e5c', 'e5d'], ['Später antworten', 'e5e', 'e5f'], ['Nachschauen und ergänzen', 'e5g', 'e5h'],
   ['Danke für die Frage', 'e6a', 'e6b'], ['Was fehlt noch?', 'e6c', 'e6d'], ['Link und Antwort', 'e6e', 'e6f'], ['Verspätet antworten', 'e6g', 'e6h'],
   ['Hörst du mich?', 'e7a', 'e7b'], ['Termin finden', 'e7c', 'e7d'], ['Bildschirm teilen', 'e7e', 'e7f'], ['Zusammenfassen', 'e7g', 'e7h'],
@@ -185,14 +186,14 @@ const LEKTIONEN = [
 /* Situation vor dem Satz, eine Zeile je Lektion (gleiche Reihenfolge wie LEKTIONEN) */
 const SIT = ['Mitten im Satz fehlt dir ein Wort.', 'Jemand fragt dich etwas. Du brauchst kurz Zeit.', 'Du zeigst lieber, statt lange zu erklären.', 'Du merkst, dass es gerade hakt.',
   'Der Kick-off beginnt. Du begrüßt alle.', 'Du sagst kurz, wer du bist.', 'Du sagst, worum es heute geht.', 'Du erklärst den Ablauf und legst los.',
-  'Du erklärst, was das neue Handbuch ersetzt.', 'Du gehst die Kapitel durch.', 'Du zeigst, was neu ist.', 'Jemand sucht etwas. Du sagst, wo es steht.',
-  'Du bittest die Länder, etwas zu prüfen.', 'Du nennst die Frist.', 'Es geht um Freigabe und Übersetzung.', 'Jemand fragt, wer zuständig ist.',
+  'Du erklärst, was der neue Ablauf ersetzt.', 'Du gehst die Schritte durch.', 'Du zeigst, was neu ist.', 'Jemand sucht etwas. Du sagst, wo es steht.',
+  'Du bittest die Teams, etwas zu prüfen.', 'Du nennst die Frist.', 'Es geht um Freigabe und Start.', 'Jemand fragt, wer zuständig ist.',
   'Im Kick-off kommt eine Frage.', 'Du hast die Frage nicht ganz verstanden.', 'Du kannst die Frage gerade nicht beantworten.', 'Du schaust nach und lieferst nach.',
-  'Im Chat kommt eine Frage aus einem Land.', 'Im Chat fehlt dir noch eine Angabe.', 'Du schickst im Chat einen Link.', 'Du antwortest im Chat erst spät.',
+  'Im Chat kommt eine Frage aus einem anderen Team.', 'Im Chat fehlt dir noch eine Angabe.', 'Du schickst im Chat einen Link.', 'Du antwortest im Chat erst spät.',
   'Der Videocall startet, der Ton hakt.', 'Ihr sucht einen Termin.', 'Du teilst deinen Bildschirm.', 'Du fasst kurz zusammen.',
   'Der Termin endet. Du bedankst dich.', 'Du sagst, wie es weitergeht.', 'Du sagst deine Meinung.', 'Du verabschiedest dich.'];
 
-const ABZEICHEN = ['Rettungs-Profi', 'Gastgeber', 'Kapitel-Kenner', 'Fristen-Fuchs', 'Nachfrage-Meister', 'Chat-Champion', 'Call-Kapitän', 'Abschluss-Ass'];
+const ABZEICHEN = ['Rettungs-Profi', 'Gastgeber', 'Projekt-Profi', 'Fristen-Fuchs', 'Nachfrage-Meister', 'Chat-Champion', 'Call-Kapitän', 'Abschluss-Ass'];
 
 /* Aussprache-Ecke: Laute, die für Deutsche schwer sind */
 const AUSSPRACHE = [
