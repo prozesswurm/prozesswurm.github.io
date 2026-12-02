@@ -17,7 +17,7 @@ const LAENDER = ['Frankreich', 'Spanien', 'Italien', 'Schweden', 'den Niederland
 
 /* ---------- Zustand ---------- */
 const KEY = 'sprechwerkstatt-v1';
-const DEF = { v: 1, mig: 0, upd: 0, start: null, name: '', set: { perDay: 2, size: 'normal', weit: 'nein', laut: 'ja', farben: 'ja', voice: 'buttery', rate: 0.95, theme: '', deAus: 'nein', rollen: 'nein' }, cards: {}, heute: { d: '', n: 0 }, days: [], diary: [], weekly: [], own: [], lekt: {}, abz: {}, erin: '', stolper: {}, ziel: { t: '', d: '' } };
+const DEF = { v: 1, mig: 0, upd: 0, start: null, name: '', set: { perDay: 2, size: 'normal', weit: 'nein', laut: 'ja', farben: 'ja', voice: 'buttery', rate: 0.95, theme: '', deAus: 'nein', rollen: 'nein' }, cards: {}, heute: { d: '', n: 0 }, days: [], diary: [], weekly: [], own: [], lekt: {}, abz: {}, erin: '', stolper: {}, ziel: { t: '', d: '' }, drill: { d: '', n: 0, von: 0 } };
 const merge = o => { const s = JSON.parse(JSON.stringify(DEF)); if (o && typeof o === 'object') { for (const k of Object.keys(DEF)) if (o[k] !== undefined) s[k] = o[k]; s.set = Object.assign({}, DEF.set, o.set || {}); } return s; };
 let S = (() => { try { const r = localStorage.getItem(KEY); if (r) return merge(JSON.parse(r)); } catch (e) { } return merge(null); })();
 let DB = null, UID = null, dbBusy = false, dbAgain = false, saveT = null;
@@ -308,6 +308,7 @@ function vEntdecken() {
   </div>
   <h3 class="zw">Sprechen üben</h3>
   <div class="quick zwei">
+    ${T('drill', 'boje', 'Notfall-Training', '1 Minute unter Druck')}
     ${T('stolper', 'lampe', 'Meine Stolpersätze', stolperIds().length ? stolperIds().length + ' Sätze zum Nachüben' : 'Gerade keine')}
     ${T('gespraech', 'chat', 'Gespräch üben', 'Ein Kollege fragt, du antwortest laut', ' k')}
     ${T('hoer', 'kopfhoerer', 'Nachsprechen', 'Hören und sofort mitsprechen')}
@@ -332,7 +333,7 @@ function vEntdecken() {
 
 function vNotfall() {
   return `<h2 class="seitentitel">Notfallkoffer</h2>
-  <p class="muted mt0">Herzrasen vor oder im Termin? Erst atmen, dann ein Rettungssatz. Tipp auf einen Satz, er wird vorgelesen.</p>
+  <button class="drillkarte" data-act="drill">${ico('boje')}<span><b>Notfall-Training</b><small>1 Minute · ${S.drill.d === today() ? 'heute geschafft' : 'heute noch offen'}</small></span>${ico('play')}</button>
   <section class="card lila"><div class="row"><span><b>1 Minute ruhig atmen</b><br><small>4 Sekunden ein, 6 Sekunden aus. Langes Ausatmen bremst den Puls.</small></span><button class="btn k" data-act="atmen">${ico('atmen')}Start</button></div></section>
   ${NOTFALL.map(g => `<section class="card nf"><h3>${ico(g.ico)}${esc(g.titel)}</h3>${g.items.map(it => {
     const s = typeof it === 'string' ? byId(it) : null; const en = s ? enOf(s) : it.en, de = s ? fill(s.de) : it.de, laut = s ? fill(s.laut) : it.laut;
@@ -408,7 +409,10 @@ function vHilfe() {
   <section class="card"><h3>Die Farben</h3><p>Jeder Baustein hat immer dieselbe Farbe. So siehst du, wie ein Satz gebaut ist, ohne eine Regel zu lernen. Die Wortart unter den Bausteinen kannst du unter „Aa“ einblenden.</p><div class="satz mitrollen">${rl}</div></section>
   <h3 class="zw">Die Übungen</h3>
   ${faq('Neuer Satz', 'Du hörst den Satz, siehst ihn in farbigen Bausteinen, liest die deutsche Bedeutung und die Aussprachehilfe „So klingt es“.')}
-  ${faq('Nachsprechen', 'Du sprichst laut mit, erst langsam, dann normal. Fachleute nennen das Shadowing. Studien berichten, dass es Aussprache und Flüssigkeit verbessert und die Angst vor dem Sprechen senkt.')}
+  ${faq('Nachsprechen', 'Erst hörst du das Vorbild. Dann tippst du auf „Sprechen“ und sagst den Satz laut. Danach hörst du deine Stimme und gleich danach das Vorbild. So merkst du selbst, wo es noch anders klingt. Die Aufnahme bleibt auf deinem Gerät und wird nicht gespeichert.')}
+  ${faq('Sag es auf Englisch', 'Hier deckst du erst auf, wenn du den Satz laut versucht hast. Abrufen aus dem Kopf ist das, was einen Satz wirklich festigt. Auch ein falscher Versuch hilft.')}
+  ${faq('Aufwärmen', 'Jede Lektion beginnt mit bis zu vier Sätzen, die heute wieder dran sind. Erst Altes festigen, dann Neues lernen.')}
+  ${faq('Notfall-Training', 'Ein Kollege spricht schnell oder du sollst sofort etwas sagen. Du hast vier Sekunden für einen Rettungssatz, laut. Danach siehst du passende Sätze. Eine Minute am Tag reicht.')}
   ${faq('Ohne Mikro', 'Du sitzt im Zug oder im Büro und kannst nicht laut sprechen? Tipp beim Nachsprechen auf „Ohne Mikro“. Dann hörst du zu und sprichst in Gedanken mit. Laut sprechen bleibt aber das, was am meisten hilft.')}
   ${faq('Deutsch ausblenden', 'Mit dem Knopf „Deutsch“ blendest du die Übersetzung aus. Dann musst du dich an die Bedeutung erinnern. Antippen zeigt sie kurz wieder.')}
   ${faq('Klang', 'Der Knopf „Klang“ zeigt dir, wie der Satz für deutsche Ohren klingt, und einen kurzen Aussprachetipp. Noch mal tippen blendet es wieder aus.')}
@@ -466,7 +470,7 @@ function setSheet(html, aktion) {
   dyn(sheet);
 }
 function setAktion(html) { const ak = $('#ak', sheet); if (!ak) return; ak.innerHTML = html; ak.hidden = !html; }
-function closeSheet() { L = null; R = null; G = null; D = null; Q = null; stopSpeak(); hoerStop = true; atemStop = true; if (curDict) { try { DICT.stop(); } catch (e) { } } sheet.hidden = true; sheet.innerHTML = ''; document.body.classList.remove('zu'); render(); }
+function closeSheet() { aufnahmeStopp(); micAus(); N = null; L = null; R = null; G = null; D = null; Q = null; stopSpeak(); hoerStop = true; atemStop = true; if (curDict) { try { DICT.stop(); } catch (e) { } } sheet.hidden = true; sheet.innerHTML = ''; document.body.classList.remove('zu'); render(); }
 const weiterBtn = (txt = 'Weiter', an = true) => `<button class="btn full gross" data-act="weiter"${an ? '' : ' disabled'}>${txt}</button>`;
 
 /* ---------- Satzkarte, Etappe, Listen ---------- */
@@ -500,7 +504,7 @@ function etappeSheet(n) {
 let L = null;
 const TYP = {
   neu: ['ohr', 'Hören'], sprechen: ['mic', 'Nachsprechen'], quiz: ['ohr', 'Was heißt das?'], finden: ['ohr', 'Welcher Satz?'],
-  legen: ['muster', 'Satz legen'], luecke: ['stift', 'Was fehlt?'], muster: ['muster', 'Ein Teil wechselt'], farbe: ['frage', 'Wo ist'], abrufen: ['frage', 'Sag es auf Englisch']
+  legen: ['muster', 'Satz legen'], luecke: ['stift', 'Was fehlt?'], muster: ['muster', 'Ein Teil wechselt'], farbe: ['frage', 'Wo ist'], abrufen: ['frage', 'Sag es auf Englisch'], warm: ['flamme', 'Von gestern: sag es auf Englisch']
 };
 const nurFloskeln = s => s.c.every(x => x[1] === 'f');
 function andere(s, n) { const pool = SENT.filter(x => x.id !== s.id && x.e === s.e).concat(shuffle(SENT.filter(x => x.e !== s.e))); return shuffle(pool.slice(0, 7)).slice(0, n); }
@@ -522,16 +526,49 @@ function lektionStart(lk, ids) {
   ids = (ids || lk.s).filter(id => byId(id)); if (!ids.length) return;
   if (!S.start) S.start = today();
   markDay(); save();
-  L = { lk, ids, st: bauSchritte(ids), i: 0, ok: false, fehler: 0, sub: null, laut: 0 };
+  const warm = lk ? dueIds().filter(id => !ids.includes(id)).slice(0, 4) : [];
+  L = { lk, ids, st: warm.map(id => ({ t: 'abrufen', id, warm: 1 })).concat(bauSchritte(ids)), i: 0, ok: false, fehler: 0, sub: null, laut: 0 };
   openSheet('', '', `<div class="fort"><div class="bar grau"><i id="fort-i"></i></div><small id="fort-t"></small></div>`);
   lRender();
 }
 function lFort() { const p = L.i / L.st.length * 100, i = $('#fort-i', sheet), t = $('#fort-t', sheet); if (i) i.style.width = p + '%'; if (t) t.textContent = `${L.i + 1}/${L.st.length}`; }
+let MIC = null, REC = null;
+async function micStream() { if (MIC && MIC.active) return MIC; MIC = await navigator.mediaDevices.getUserMedia({ audio: true }); return MIC; }
+function micAus() { if (MIC) { try { MIC.getTracks().forEach(t => t.stop()); } catch (e) { } MIC = null; } }
+function aufnehmen(maxMs) {
+  return new Promise(async res => {
+    let st, mr; const chunks = [];
+    try { st = await micStream(); mr = new MediaRecorder(st); } catch (e) { res(null); return; }
+    mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    mr.onstop = () => { if (REC) clearTimeout(REC.t); REC = null; res(chunks.length ? URL.createObjectURL(new Blob(chunks, { type: mr.mimeType || 'audio/mp4' })) : null); };
+    REC = { mr, t: setTimeout(() => { if (mr.state === 'recording') mr.stop(); }, maxMs) };
+    try { mr.start(); } catch (e) { REC = null; res(null); }
+  });
+}
+function aufnahmeStopp() { if (REC && REC.mr.state === 'recording') REC.mr.stop(); }
+const sprechDauer = en => Math.min(12000, 3000 + en.split(' ').length * 700);
+const pause = ms => new Promise(r => setTimeout(r, ms));
+const leiseKnopf = () => `<button class="rund" data-act="leise" aria-pressed="${LEISE}"><span>${ico('micaus')}</span>${LEISE ? 'Mikro an' : 'Ohne Mikro'}</button>`;
+const meineKnopf = url => url ? `<button class="rund" data-act="meine"><span>${ico('person')}</span>Du</button>` : '';
+function entsperren() { $$('[data-sperre]', sheet).forEach(b => { let n = 3; const t = () => { if (!b.isConnected) return; if (n <= 0) { b.disabled = false; b.innerHTML = b.dataset.sperre; return; } b.textContent = 'Erst laut versuchen … ' + n; n--; setTimeout(t, 1000); }; t(); }); }
+const sperrKnopf = (act, txt) => `<button class="btn full gross" data-act="${act}" data-sperre="${esc(txt)}" disabled>${esc(txt)}</button>`;
+async function abrufAufnahme(ctx) {
+  // ctx: { get: () => state object, en, show: () => void, rerender: () => void }
+  const o = ctx.get(), en = ctx.en;
+  if (!kannAufnehmen() || LEISE) { return; }
+  stopSpeak(); o.ab = 'nimmt'; ctx.rerender();
+  const url = await aufnehmen(sprechDauer(en));
+  if (ctx.get() !== o) return;
+  o.ab = null; o.url = url; ctx.show();
+  if (url) { await spieleDatei(url); await pause(250); }
+  if (ctx.get() === o) speak(en, false);
+}
 function rundRow(en, o = {}) {
   const b = (attr, ic, t, cls = '') => `<button class="rund${cls}" ${attr}><span>${ico(ic)}</span>${t}</button>`;
   let h = b(`data-say="${esc(en)}"`, 'play', 'Anhören') + (o.auf ? '' : b(`data-say="${esc(en)}" data-slow="1"`, 'langsam', 'Langsam'));
   if (o.de) h += b(`data-act="de-toggle" aria-pressed="${S.set.deAus === 'ja' ? 'false' : 'true'}"`, 'uebers', 'Deutsch');
   if (o.klang && o.s && (o.s.laut || o.s.tip)) h += b(`data-act="klang" aria-pressed="${S.set.laut === 'ja'}"`, 'mund', 'Klang');
+  if (o.url) h += meineKnopf(o.url);
   if (o.auf) h += kannAufnehmen() ? b('data-act="mr"', 'mic', 'Aufnehmen') : `<label class="rund"><span>${ico('mic')}</span>Aufnehmen<input type="file" accept="audio/*" capture="user" data-act="aufnahme" hidden></label>`;
   if (o.pruef && DICT) h += b(`data-act="pruef" data-id="${esc(o.pruef)}"`, 'check', 'Prüfen');
   return `<div class="rundrow">${h}</div>`;
@@ -557,13 +594,16 @@ function lRender() {
     h = kopf('neu') + sitHtml() + `${satzHtml(s)}${deTr(s)}${klangBox(s)}${rundRow(en, { de: 1, klang: 1, s })}`;
     auto = true;
   } else if (sc.t === 'sprechen') {
-    const n = Math.min(L.laut, 3);
-    h = kopf('sprechen') + sitHtml() + `${satzHtml(s)}${deTr(s)}${klangBox(s)}
-    ${LEISE ? '<p class="muted mt8">In Gedanken mitsprechen</p>' : `<div class="punkte" aria-label="Laut gesagt: ${n} von 3">${[0, 1, 2].map(i => `<i class="${i < n ? 'an' : ''}"></i>`).join('')}</div>`}
-    ${rundRow(en, { klang: 1, s, auf: !LEISE, pruef: LEISE ? '' : s.id })}<div id="pruef"></div><div id="rec"></div>`;
-    const leiseBtn = `<button class="rund" data-act="leise" aria-pressed="${LEISE}"><span>${ico('micaus')}</span>${LEISE ? 'Mikro an' : 'Ohne Mikro'}</button>`;
-    ak = LEISE || n >= 3 ? `<div class="sprechleiste">${leiseBtn}<button class="btn gross sprech" data-act="weiter">${ico('check')}Weiter</button></div>`
-      : `<div class="sprechleiste">${leiseBtn}<button class="btn gross sprech" data-act="sprech">${ico('mic')}Sprechen${n ? ' ' + (n + 1) + '/3' : ''}</button></div><button class="linkbtn mitte full" data-act="weiter">Überspringen</button>`;
+    if (!L.sp) { L.sp = 'bereit'; auto = !LEISE; }
+    const st = LEISE ? 'leise' : L.sp;
+    const info = { leise: 'In Gedanken mitsprechen', bereit: 'Erst anhören. Dann „Sprechen“ und laut sagen.', nimmt: 'Ich höre zu … sprich jetzt', hoert: 'Erst du, dann das Vorbild', fertig: 'Klingt es ähnlich? Dann weiter.', aus: 'Kein Mikro: sprich laut mit dem Vorbild mit.' }[st];
+    h = kopf('sprechen') + sitHtml() + `${satzHtml(s)}${deTr(s)}${klangBox(s)}<p class="sprechinfo${st === 'nimmt' ? ' an' : ''}">${info}</p>${rundRow(en, { klang: 1, s, url: L.url })}`;
+    const weiter = `<button class="btn gross sprech" data-act="weiter">${ico('check')}Weiter</button>`;
+    ak = st === 'leise' ? `<div class="sprechleiste">${leiseKnopf()}${weiter}</div>`
+      : st === 'nimmt' ? `<div class="sprechleiste">${leiseKnopf()}<button class="btn gross sprech aufnahme" data-act="sprech-stopp">${ico('x')}Fertig</button></div>`
+      : st === 'hoert' ? `<div class="sprechleiste">${leiseKnopf()}<button class="btn gross sprech" disabled>${ico('ohr')}Hör zu …</button></div>`
+      : st === 'fertig' || st === 'aus' ? `<div class="sprechleiste"><button class="rund" data-act="sprech"><span>${ico('mic')}</span>Nochmal</button>${weiter}</div>`
+      : `<div class="sprechleiste">${leiseKnopf()}<button class="btn gross sprech" data-act="sprech">${ico('mic')}Sprechen</button></div><button class="linkbtn mitte full" data-act="weiter">Überspringen</button>`;
   } else if (sc.t === 'quiz') {
     if (!L.sub) { const o = shuffle([{ txt: fill(s.de), ok: 1 }].concat(andere(s, 2).map(x => ({ txt: fill(x.de) })))); L.sub = { o }; }
     h = kopfTipp('quiz') + hoerRund(en) + opts(L.sub.o, 'wahl');
@@ -600,16 +640,68 @@ function lRender() {
       `<div class="satz" lang="en">${s.c.map((x, i) => `<button class="bs neutral" data-act="fc" data-i="${i}" data-ok="${x[1] === ziel ? 1 : 0}">${esc(fill(x[0]))}</button>`).join('')}</div>`) + `<p class="de">${esc(fill(s.de))}</p>`;
     ak = weiterBtn('Weiter', L.ok);
   } else if (sc.t === 'abrufen') {
-    h = kopf('abrufen') + `<p class="de gross">${esc(fill(s.de))}</p>` +
-      (L.ok ? `${satzHtml(s)}${klangBox(s)}${rundRow(en, { klang: 1, s })}` : `<div class="verdeckt"><div class="satz">${s.c.map(() => '<span class="bs f leer">&nbsp;</span>').join('')}</div></div>`);
-    ak = L.ok ? rateHtml() : `<button class="btn full gross" data-act="zeigen">${ico('play')}Aufdecken</button>`;
+    h = kopf(sc.warm ? 'warm' : 'abrufen') + `<p class="de gross">${esc(fill(s.de))}</p>` +
+      (L.ok ? `${satzHtml(s)}${klangBox(s)}${rundRow(en, { klang: 1, s, url: L.url })}` : `<div class="verdeckt${L.ab === 'nimmt' ? ' nimmt' : ''}"><div class="satz">${s.c.map(() => '<span class="bs f leer">&nbsp;</span>').join('')}</div></div>${L.ab === 'nimmt' ? '<p class="sprechinfo an">Ich höre zu … sag es jetzt</p>' : ''}`);
+    ak = L.ok ? rateHtml() : abrufAktion(L);
   }
-  setSheet(`<div class="fokus">${h}</div>`, ak);
+  setSheet(`<div class="fokus">${h}</div>`, ak); entsperren();
   if (auto) speak(en, false);
+}
+async function sprechRunde() {
+  const i = L.i, en = enOf(byId(L.st[i].id)), noch = () => L && L.i === i;
+  if (!kannAufnehmen()) { L.sp = 'aus'; L.laut++; lRender(); speak(en, true); return; }
+  stopSpeak(); L.sp = 'nimmt'; lRender();
+  const url = await aufnehmen(sprechDauer(en));
+  if (!noch()) return;
+  if (!url) { L.sp = 'aus'; lRender(); speak(en, true); return; }
+  L.url = url; L.sp = 'hoert'; lRender();
+  await spieleDatei(url); await pause(300); if (!noch()) return;
+  await speak(en, false); if (!noch()) return;
+  L.sp = 'fertig'; L.laut++; lRender();
+}
+/* Notfall-Training: schnelle Lage, drei Sekunden, Rettungssatz laut */
+let N = null, drillT = null;
+function drillStart() {
+  N = { q: shuffle(DRILL).slice(0, 5), i: 0, ok: 0 };
+  openSheet('', '', `<div class="fort"><div class="bar grau"><i id="fort-i"></i></div><small id="fort-t"></small></div>`);
+  drillRunde();
+}
+async function drillRunde() {
+  clearTimeout(drillT);
+  if (!N) return;
+  const fi = $('#fort-i', sheet), ft = $('#fort-t', sheet); if (fi) fi.style.width = (N.i / N.q.length * 100) + '%'; if (ft) ft.textContent = `${Math.min(N.i + 1, N.q.length)}/${N.q.length}`;
+  if (N.i >= N.q.length) { drillEnde(); return; }
+  const d = N.q[N.i], i = N.i; N.auf = false;
+  setSheet(`<div class="fokus drill"><div class="step">${ico('boje')}<span>Notfall-Training</span></div>
+    <p class="drill-lage">${esc(d.cue)}</p>${d.en ? `<div class="rundrow"><button class="rund gross" data-say="${esc(d.en)}" aria-label="Noch mal hören"><span>${ico('ohr')}</span>Kollege</button></div>` : ''}
+    <div class="drill-jetzt" id="dj" hidden><b>Jetzt laut!</b><div class="uhr"><i></i></div></div></div>`,
+    `<button class="btn full gross" data-act="drill-auf">Aufdecken</button>`);
+  if (d.en) { await speak(d.en, false); await pause(200); }
+  if (!N || N.i !== i || N.auf) return;
+  const dj = $('#dj', sheet); if (dj) dj.hidden = false;
+  drillT = setTimeout(() => { if (N && N.i === i && !N.auf) drillAuf(); }, 4000);
+}
+function drillAuf() {
+  if (!N || N.auf) return; clearTimeout(drillT); N.auf = true; stopSpeak();
+  const d = N.q[N.i], g = NOTFALL[d.g];
+  const items = g.items.map(it => { const x = typeof it === 'string' ? byId(it) : null; return x ? { en: enOf(x), de: fill(x.de) } : it; });
+  setSheet(`<div class="fokus drill"><div class="step">${ico(g.ico)}<span>${esc(g.titel)}</span></div><p class="drill-lage klein">${esc(d.cue)}</p>
+    <div class="list">${items.map(it => `<button class="item nfb" data-say="${esc(it.en)}"><span><b lang="en">${esc(it.en)}</b><small class="muted">${esc(it.de)}</small></span><span class="pp">${ico('play')}</span></button>`).join('')}</div></div>`,
+    `<div class="rate zwei"><button class="r1" data-act="drill-rate" data-r="1">Nochmal</button><button class="r3" data-act="drill-rate" data-r="3">${ico('check')}War parat</button></div>`);
+}
+function drillEnde() {
+  markDay(); S.drill = { d: today(), n: N.ok, von: N.q.length }; save();
+  setSheet(`<div class="feier">${konfetti()}<img src="../lernwerkstatt/wurm-full.png" alt="Der Prozesswurm freut sich" class="feier-img" width="840" height="764"><h2>${N.ok} von ${N.q.length} sofort parat</h2><p>Jeden Tag eine Minute. So sitzt der Rettungssatz, wenn es zählt.</p></div>`,
+    `<div class="row"><button class="btn sec" data-act="zu">Fertig</button><button class="btn" data-act="drill">Noch eine Runde</button></div>`);
+}
+function abrufAktion(o) {
+  if (LEISE || !kannAufnehmen()) return `<div class="sprechleiste">${kannAufnehmen() ? leiseKnopf() : ''}${sperrKnopf(o === L ? 'zeigen' : 'w-zeigen', 'Aufdecken')}</div>`;
+  if (o.ab === 'nimmt') return `<div class="sprechleiste">${leiseKnopf()}<button class="btn gross sprech aufnahme" data-act="abruf-stopp">${ico('x')}Fertig</button></div>`;
+  return `<div class="sprechleiste">${leiseKnopf()}<button class="btn gross sprech" data-act="${o === L ? 'abruf' : 'w-abruf'}">${ico('mic')}Sag es laut</button></div>`;
 }
 const rateHtml = () => `<div class="rate"><button class="r1" data-act="rate" data-r="1">Nochmal</button><button class="r2" data-act="rate" data-r="2">Fast</button><button class="r3" data-act="rate" data-r="3">${ico('check')}Gekonnt</button></div>`;
 function lWeiter() {
-  L.i++; L.ok = false; L.sub = null; L.laut = 0;
+  aufnahmeStopp(); L.i++; L.ok = false; L.sub = null; L.laut = 0; L.sp = null; L.url = null; L.ab = null;
   if (L.i >= L.st.length) { lFeier(); return; }
   lRender();
 }
@@ -627,7 +719,7 @@ function lFeier() {
   <h2>${lk ? 'Lektion geschafft!' : 'Geschafft!'}</h2><p class="muted">${lk ? esc(lk.t) : ''}</p>
   <div class="chiprow mitte"><span class="chip">${ico('schatz')}${L.ids.length} ${L.ids.length === 1 ? 'Satz' : 'Sätze'} gelernt</span><span class="chip">${ico('check')}${L.fehler ? L.fehler + '× neu probiert' : 'Ohne Fehlversuch'}</span><span class="chip">${ico('flamme')}${serie()} ${serie() === 1 ? 'Tag' : 'Tage'} in Folge</span></div>
   ${neuAbz ? `<div class="abz-neu">${ico('orden')}<span><small>Neues Abzeichen</small><b>${esc(ABZEICHEN[neuAbz - 1])}</b><small>Etappe ${neuAbz} komplett</small></span></div>` : ''}
-  <p>Morgen kommen die Sätze zum ersten Mal zurück. Dann sitzen sie fester.</p></div>${S.erin ? figuren(S.days.length + 1) : erinKarte(true)}`,
+  <p>Morgen kommen die Sätze zurück. Dann sitzen sie fester.</p>${S.drill.d === today() ? '' : `<button class="drillkarte mt12" data-act="drill">${ico('boje')}<span><b>Noch 1 Minute Notfall-Training</b></span>${ico('play')}</button>`}</div>${S.erin ? figuren(S.days.length + 1) : erinKarte(true)}`,
     next && lk ? `<div class="row"><button class="btn sec" data-act="zu">Fertig</button><button class="btn" data-act="lektion" data-l="${next.id}">Nächste Lektion</button></div>` : `<div class="row">${due ? `<button class="btn" data-act="wiederholen">Jetzt ${due} wiederholen</button>` : ''}<button class="btn sec" data-act="zu">Fertig</button></div>`);
 }
 
@@ -642,8 +734,8 @@ function wiederholStart(ids) {
 function wRender() {
   const s = byId(R.q[R.i]), fi = $('#fort-i', sheet), t = $('#fort-t', sheet); if (fi) fi.style.width = (R.i / R.q.length * 100) + '%'; if (t) t.textContent = `${R.i + 1}/${R.q.length}`;
   setSheet(`<div class="fokus">${kopf('abrufen')}<p class="de gross">${esc(fill(s.de))}</p>` +
-    (R.shown ? `${satzHtml(s)}${klangBox(s)}${rundRow(enOf(s), { klang: 1, s })}` : `<div class="verdeckt"><div class="satz">${s.c.map(() => '<span class="bs f leer">&nbsp;</span>').join('')}</div></div>`) + '</div>',
-    R.shown ? rateHtml() : `<button class="btn full gross" data-act="w-zeigen">${ico('play')}Aufdecken</button>`);
+    (R.shown ? `${satzHtml(s)}${klangBox(s)}${rundRow(enOf(s), { klang: 1, s, url: R.url })}` : `<div class="verdeckt${R.ab === 'nimmt' ? ' nimmt' : ''}"><div class="satz">${s.c.map(() => '<span class="bs f leer">&nbsp;</span>').join('')}</div></div>${R.ab === 'nimmt' ? '<p class="sprechinfo an">Ich höre zu … sag es jetzt</p>' : ''}`) + '</div>',
+    R.shown ? rateHtml() : abrufAktion(R)); entsperren();
 }
 function wFertig() {
   const t = $('#fort-t', sheet), fi = $('#fort-i', sheet); if (fi) fi.style.width = '100%'; if (t) t.textContent = 'Geschafft';
@@ -1075,7 +1167,14 @@ document.addEventListener('click', async ev => {
     case 'frei': wiederholStart(shuffle(allSent().filter(s => seen(s.id)).map(s => s.id)).slice(0, 8)); break;
     case 'weiter': lWeiter(); break;
     case 'laut': L.laut++; lRender(); break;
-    case 'sprech': { const en = enOf(byId(L.st[L.i].id)); L.laut++; lRender(); speak(en, L.laut === 1); break; }
+    case 'sprech': sprechRunde(); break;
+    case 'sprech-stopp': case 'abruf-stopp': aufnahmeStopp(); break;
+    case 'abruf': { const en = enOf(byId(L.st[L.i].id)); abrufAufnahme({ get: () => L && L.st[L.i] ? L : null, en, rerender: lRender, show: () => { L.ok = true; lRender(); } }); break; }
+    case 'w-abruf': { const en = enOf(byId(R.q[R.i])); abrufAufnahme({ get: () => R, en, rerender: wRender, show: () => { R.shown = true; wRender(); } }); break; }
+    case 'meine': { const u = (L && L.url) || (R && R.url); if (u) spieleDatei(u); break; }
+    case 'drill': drillStart(); break;
+    case 'drill-auf': drillAuf(); break;
+    case 'drill-rate': { if (+a.dataset.r === 3) N.ok++; N.i++; drillRunde(); break; }
     case 'leise': LEISE = !LEISE; lRender(); break;
     case 'klang': S.set.laut = S.set.laut === 'ja' ? 'nein' : 'ja'; save(); applySet(); $$('[data-act="klang"]', sheet).forEach(b => b.setAttribute('aria-pressed', S.set.laut === 'ja')); break;
     case 'de-toggle': S.set.deAus = S.set.deAus === 'ja' ? 'nein' : 'ja'; save(); applySet(); $$('[data-act="de-toggle"]', sheet).forEach(b => b.setAttribute('aria-pressed', S.set.deAus === 'ja' ? 'false' : 'true')); break;
@@ -1095,7 +1194,7 @@ document.addEventListener('click', async ev => {
     case 'rate': {
       const r = +a.dataset.r;
       if (L) { rate(L.st[L.i].id, r); lWeiter(); }
-      else if (R) { const id = R.q[R.i]; rate(id, r); R.n++; if (r === 1 && !R.again.has(id)) { R.again.add(id); R.q.push(id); } R.i++; R.shown = false; if (R.i >= R.q.length) wFertig(); else wRender(); }
+      else if (R) { const id = R.q[R.i]; rate(id, r); R.n++; if (r === 1 && !R.again.has(id)) { R.again.add(id); R.q.push(id); } R.i++; R.shown = false; R.url = null; R.ab = null; if (R.i >= R.q.length) wFertig(); else wRender(); }
       break;
     }
     case 'w-zeigen': R.shown = true; wRender(); speak(enOf(byId(R.q[R.i])), false); break;

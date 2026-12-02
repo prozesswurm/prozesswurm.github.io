@@ -115,6 +115,18 @@ const NOTFALL = [
   { titel: 'Offen sein', ico: 'herz', items: ['e1f', 'e1g', { en: 'English is not my first language.', de: 'Englisch ist nicht meine Muttersprache.', laut: 'Inglisch is not mai förßt länguidsch.' }, { en: "I'm a bit nervous.", de: 'Ich bin etwas nervös.', laut: 'Aim e bit nörwes.' }] }
 ];
 
+/* Notfall-Training: Auslöser (g = Gruppe im Notfallkoffer), en wird schnell vorgespielt */
+const DRILL = [
+  { g: 0, cue: 'Du verstehst kein Wort.', en: 'So basically we would need the updated numbers from your side by Thursday at the latest, otherwise everything gets pushed back.' },
+  { g: 0, cue: 'Jemand redet viel zu schnell.', en: 'Yeah, so the thing is, we kind of changed the timeline last week and nobody really told the other teams about it.' },
+  { g: 1, cue: 'Mitten im Satz fehlt dir ein Wort.', en: '' },
+  { g: 2, cue: 'Eine Frage kommt. Du brauchst kurz Zeit.', en: 'Quick question: what do you think about the new plan?' },
+  { g: 2, cue: 'Du sollst spontan deine Meinung sagen.', en: 'What is your opinion on this? Should we go ahead?' },
+  { g: 3, cue: 'Du sollst sofort alles erklären.', en: 'Could you explain the whole process to us right now, step by step?' },
+  { g: 4, cue: 'Die anderen hören dich nicht.', en: 'Hello? We cannot hear you. I think you are on mute.' },
+  { g: 5, cue: 'Der Termin startet. Du bist nervös.', en: 'Hi everyone, let us get started. Who would like to begin?' }
+];
+
 /* Doktor Kuddelmuddel und der Prozesswurm */
 const KUDDEL = [
   'Ganze Sätze? Ich lerne lieber 500 Einzelwörter und vergesse sie bis Dienstag.',
