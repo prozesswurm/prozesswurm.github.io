@@ -679,3 +679,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   body.drucke-vorlage .vorlage-table td { height: 3.2em; }
   .example-table th, .example-table td { border: 1px solid #999 !important; color: #000 !important; background: #fff !important; }
 }
+
+/* Testpilot-Kasten (Sprachwerkstatt) */
+.pilot { display: grid; grid-template-columns: auto 1fr; gap: clamp(14px, 3vw, 24px); align-items: center; background: var(--kuddel-soft); border: 2px dashed var(--kuddel); border-radius: var(--radius-l); padding: clamp(18px, 4vw, 28px); }
+.pilot > img { width: 110px; height: auto; }
+.pilot-text { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.pilot-text h2 { font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); margin: 0; }
+.pilot-text p { margin: 0; }
+.pilot-badge { display: inline-block; background: var(--kuddel); color: #fff; font-weight: 800; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; }
+.pilot-flach { grid-template-columns: 1fr; margin: 28px 0 18px; }
+@media (max-width: 520px) { .pilot { grid-template-columns: 1fr; } .pilot > img { width: 84px; } }
