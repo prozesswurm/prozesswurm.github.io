@@ -17,7 +17,7 @@ const LAENDER = ['Frankreich', 'Spanien', 'Italien', 'Schweden', 'den Niederland
 
 /* ---------- Zustand ---------- */
 const KEY = 'sprechwerkstatt-v1';
-const DEF = { v: 1, upd: 0, start: null, name: '', set: { perDay: 2, size: 'normal', weit: 'nein', laut: 'ja', farben: 'ja', voice: 'buttery', rate: 0.95, theme: '', deAus: 'nein' }, cards: {}, heute: { d: '', n: 0 }, days: [], diary: [], weekly: [], own: [], lekt: {}, abz: {}, erin: '', stolper: {}, ziel: { t: '', d: '' } };
+const DEF = { v: 1, mig: 0, upd: 0, start: null, name: '', set: { perDay: 2, size: 'normal', weit: 'nein', laut: 'ja', farben: 'ja', voice: 'buttery', rate: 0.95, theme: '', deAus: 'nein', rollen: 'nein' }, cards: {}, heute: { d: '', n: 0 }, days: [], diary: [], weekly: [], own: [], lekt: {}, abz: {}, erin: '', stolper: {}, ziel: { t: '', d: '' } };
 const merge = o => { const s = JSON.parse(JSON.stringify(DEF)); if (o && typeof o === 'object') { for (const k of Object.keys(DEF)) if (o[k] !== undefined) s[k] = o[k]; s.set = Object.assign({}, DEF.set, o.set || {}); } return s; };
 let S = (() => { try { const r = localStorage.getItem(KEY); if (r) return merge(JSON.parse(r)); } catch (e) { } return merge(null); })();
 let DB = null, UID = null, dbBusy = false, dbAgain = false, saveT = null;
@@ -91,9 +91,10 @@ function markDay() { const t = today(); if (!S.days.includes(t)) S.days.push(t);
 let viewerTheme = document.documentElement.getAttribute('data-theme');
 function applySet() {
   const r = document.documentElement, st = S.set;
-  r.classList.toggle('de-aus', st.deAus === 'ja'); r.dataset.size = st.size; r.dataset.weit = st.weit; r.dataset.laut = st.laut; r.dataset.farben = st.farben;
+  r.classList.toggle('de-aus', st.deAus === 'ja'); r.dataset.rollen = st.rollen; r.dataset.size = st.size; r.dataset.weit = st.weit; r.dataset.laut = st.laut; r.dataset.farben = st.farben;
   if (st.theme) r.setAttribute('data-theme', st.theme); else if (viewerTheme) r.setAttribute('data-theme', viewerTheme); else r.removeAttribute('data-theme');
 }
+if ((S.mig || 0) < 2) { S.set.laut = 'nein'; S.mig = 2; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
 applySet();
 
 function satzHtml(s, opt = {}) {
@@ -132,6 +133,7 @@ function webDict() {
 }
 let MR = null, mrChunks = [];
 const kannAufnehmen = () => WEB && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+const knopf = (b, ic, t) => { b.innerHTML = b.classList.contains('rund') ? `<span>${ico(ic)}</span>${t}` : ico(ic) + t; };
 async function aufnahmeToggle(btn) {
   const box = $('#rec', sheet);
   if (MR && MR.state === 'recording') { MR.stop(); return; }
@@ -139,10 +141,10 @@ async function aufnahmeToggle(btn) {
     const st = await navigator.mediaDevices.getUserMedia({ audio: true });
     mrChunks = []; MR = new MediaRecorder(st);
     MR.ondataavailable = e => { if (e.data && e.data.size) mrChunks.push(e.data); };
-    MR.onstop = () => { st.getTracks().forEach(t => t.stop()); btn.innerHTML = ico('mic') + 'Neu aufnehmen'; btn.classList.remove('speaking');
+    MR.onstop = () => { st.getTracks().forEach(t => t.stop()); knopf(btn, 'mic', 'Neu'); btn.classList.remove('speaking');
       const url = URL.createObjectURL(new Blob(mrChunks, { type: MR.mimeType || 'audio/mp4' }));
       if (box) box.innerHTML = `<p><b>Deine Aufnahme</b></p><audio controls src="${url}"></audio>`; };
-    MR.start(); btn.innerHTML = ico('mic') + 'Stopp'; btn.classList.add('speaking');
+    MR.start(); knopf(btn, 'x', 'Stopp'); btn.classList.add('speaking');
   } catch (e) { if (box) box.innerHTML = '<p class="muted">Das Mikrofon ist nicht freigegeben. Du kannst es in den Einstellungen deines Browsers erlauben.</p>'; }
 }
 function feedbackLink(mitBericht) {
@@ -274,7 +276,6 @@ function vLernen() {
     const s0 = byId(next.s[0]);
     hero = `<section class="hero"><div class="tag"><b>E${next.e}</b> ETAPPE ${next.e} · LEKTION ${next.n} VON ${LEKTIONEN.length}</div>
       <h2>${esc(next.t)}</h2>
-      <p>2 Sätze · etwa 6 Minuten${lektHeute() ? ' · heute schon ' + lektHeute() + ' geschafft' : ''}</p>
       <p class="vorschau" lang="en">„${esc(enOf(s0))}“</p>
       ${bar(doneN, LEKTIONEN.length)}
       <button class="bigbtn" data-act="lektion" data-l="${next.id}">${doneN ? 'Lektion starten' : 'Erste Lektion starten'} ${ico('play')}</button></section>`;
@@ -282,18 +283,17 @@ function vLernen() {
     hero = `<section class="hero"><div class="tag"><b>${ico('check')}</b> ALLE 32 LEKTIONEN</div><h2>Alles geschafft</h2><p>Jetzt hält das Wiederholen die Sätze frisch. Eigene Sätze für deine Termine legst du unter Entdecken an.</p><button class="bigbtn" data-act="zettel">Eigene Sätze anlegen ${ico('stift')}</button></section>`;
   }
   const chips = S.start ? `<div class="chiprow"><span class="chip">${ico('flamme')}${serie()} ${serie() === 1 ? 'Tag' : 'Tage'} in Folge</span><span class="chip">${ico('schatz')}${SENT.filter(s => seen(s.id)).length} von ${SENT.length} Sätzen</span><span class="chip">${ico('orden')}${Object.keys(S.abz).length} von 8 Abzeichen</span></div>` : '';
-  const dueHtml = due && S.start ? `<button class="due" data-act="wiederholen"><span class="num">${due}</span><span><b>Sätze zum Wiederholen</b><br><small>Kurz vor dem Vergessen wiederholen. So bleiben sie.</small></span><i class="chev"></i></button>` : '';
-  const weg = `<section class="card"><h2>Dein Weg</h2><p class="muted mt4">8 Etappen mit je 4 Lektionen. Tipp auf eine Zahl, um eine Lektion zu starten.</p>
+  const dueHtml = due && S.start ? `<button class="due" data-act="wiederholen"><span class="num">${due}</span><span><b>Wiederholen</b></span><i class="chev"></i></button>` : '';
+  const weg = `<section class="card"><h2>Dein Weg</h2>
   ${ETAPPEN.map(et => { const ls = LEKTIONEN.filter(l => l.e === et.n), fertig = ls.every(l => lDone(l.id));
-    return `<div class="etappe${fertig ? ' fertig' : ''}"><div class="et-kopf"><span class="et-n">${fertig ? ico('check') : et.n}</span><span class="et-t"><b>${esc(et.title)}</b><small>${esc(et.sub)}</small></span>${S.abz[et.n] ? `<span class="badge g">${ico('orden')}${esc(ABZEICHEN[et.n - 1])}</span>` : ''}</div>
-    <div class="lk-reihe">${ls.map(l => `<button class="lk${lDone(l.id) ? ' ok' : ''}${next && next.id === l.id ? ' jetzt' : ''}" data-act="lektion" data-l="${l.id}" aria-label="Lektion ${l.n}: ${esc(l.t)}${lDone(l.id) ? ', geschafft' : ''}"><span class="lk-k">${lDone(l.id) ? ico('check') : l.n}</span><span class="lk-t">${esc(l.t)}</span></button>`).join('')}</div>
-    <button class="linkbtn" data-et="${et.n}">Alle 8 Sätze ansehen und hören</button></div>`; }).join('')}</section>`;
+    return `<div class="etappe${fertig ? ' fertig' : ''}"><div class="et-kopf"><span class="et-n">${fertig ? ico('check') : et.n}</span><span class="et-t"><b>${esc(et.title)}</b></span>${S.abz[et.n] ? `<span class="badge g">${ico('orden')}${esc(ABZEICHEN[et.n - 1])}</span>` : ''}<button class="iconbtn klein" data-et="${et.n}" aria-label="Alle Sätze der Etappe ${et.n} anhören">${ico('ohr')}</button></div>
+    <div class="lk-reihe">${ls.map(l => `<button class="lk${lDone(l.id) ? ' ok' : ''}${next && next.id === l.id ? ' jetzt' : ''}" data-act="lektion" data-l="${l.id}" aria-label="Lektion ${l.n}: ${esc(l.t)}${lDone(l.id) ? ', geschafft' : ''}"><span class="lk-k">${lDone(l.id) ? ico('check') : l.n}</span><span class="lk-t">${esc(l.t)}</span></button>`).join('')}</div></div>`; }).join('')}</section>`;
   const zw = zielWochen();
   const zielHtml = !S.start ? '' : S.ziel.t ? `<button class="zielband" data-act="ziel">${ico('ziel')}<span>${esc(S.ziel.t)}${zw !== null ? `<br><small>${zw === 0 ? 'Es ist so weit. Du schaffst das.' : 'Noch ' + zw + (zw === 1 ? ' Woche' : ' Wochen')}</small>` : ''}</span></button>`
     : `<button class="zielband" data-act="ziel">${ico('ziel')}<span>Wofür übst du? Setz dir ein Ziel mit Datum.</span></button>`;
   const st = stolperIds().length;
-  const stolperHtml = st && S.start ? `<button class="due" data-act="stolper"><span class="num">${st}</span><span><b>Meine Stolpersätze</b><br><small>Hier hast du gehakt. Kurz nachüben, dann sitzen sie.</small></span><i class="chev"></i></button>` : '';
-  return hero + zielHtml + chips + dueHtml + stolperHtml + weg + `<section class="card">${figuren(S.days.length)}</section>`;
+  const stolperHtml = st && S.start ? `<button class="due" data-act="stolper"><span class="num">${st}</span><span><b>Meine Stolpersätze</b></span><i class="chev"></i></button>` : '';
+  return hero + zielHtml + chips + dueHtml + stolperHtml + weg;
 }
 
 function vEntdecken() {
@@ -400,17 +400,18 @@ function vHilfe() {
   return `<h2 class="seitentitel">Hilfe</h2>
   <section class="card"><h3>So geht's</h3><ol class="liste mt8">
    <li><b>Lektion starten.</b> Auf „Lernen“ tippst du auf den großen grünen Knopf. Jede Lektion hat zwei Sätze und etwa zwölf kurze Übungen.</li>
-   <li><b>Unten auf „Weiter“.</b> Der Knopf unten am Bildschirm führt dich immer zum nächsten Schritt. Ist er grau, gibt es erst noch etwas zu tun.</li>
+   <li><b>Unten auf „Weiter“.</b> Der Knopf unten führt dich zum nächsten Schritt. Hast du richtig getippt, geht es nach dem Vorlesen von selbst weiter.</li>
    <li><b>Wiederholen.</b> Gelernte Sätze kommen nach 1, 2, 4, 7, 14 und 30 Tagen zurück. Die gelbe Karte zeigt, wann es so weit ist.</li>
    <li><b>Entdecken.</b> Dort findest du Gespräche, Hörquiz, Aussprache-Ecke und deinen Sprechzettel für Termine.</li></ol></section>
   <section class="card"><h3>Für wen ist die Sprachwerkstatt?</h3><p>Für Erwachsene mit Legasthenie oder Dysgrammatismus, die Englisch im Beruf sprechen müssen. Und für alle, bei denen Vokabelpauken nie hängen geblieben ist. Keine weitere Vokabel-App: Du lernst ganze Sätze über Hören und Sprechen, Schritt für Schritt.</p></section>
   ${WEB ? `<section class="card"><h3>Als App auf dein Handy</h3><p><b>iPhone:</b> In Safari unten auf Teilen tippen, dann „Zum Home-Bildschirm“.<br><b>Android:</b> In Chrome oben rechts auf die drei Punkte, dann „App installieren“.</p></section>` : ''}
-  <section class="card"><h3>Die Farben</h3><p>Jeder Baustein hat immer dieselbe Farbe. So siehst du, wie ein Satz gebaut ist, ohne eine Regel zu lernen.</p><div class="satz">${rl}</div></section>
+  <section class="card"><h3>Die Farben</h3><p>Jeder Baustein hat immer dieselbe Farbe. So siehst du, wie ein Satz gebaut ist, ohne eine Regel zu lernen. Die Wortart unter den Bausteinen kannst du unter „Aa“ einblenden.</p><div class="satz mitrollen">${rl}</div></section>
   <h3 class="zw">Die Übungen</h3>
   ${faq('Neuer Satz', 'Du hörst den Satz, siehst ihn in farbigen Bausteinen, liest die deutsche Bedeutung und die Aussprachehilfe „So klingt es“.')}
   ${faq('Nachsprechen', 'Du sprichst laut mit, erst langsam, dann normal. Fachleute nennen das Shadowing. Studien berichten, dass es Aussprache und Flüssigkeit verbessert und die Angst vor dem Sprechen senkt.')}
   ${faq('Ohne Mikro', 'Du sitzt im Zug oder im Büro und kannst nicht laut sprechen? Tipp beim Nachsprechen auf „Ohne Mikro“. Dann hörst du zu und sprichst in Gedanken mit. Laut sprechen bleibt aber das, was am meisten hilft.')}
   ${faq('Deutsch ausblenden', 'Mit dem Knopf „Deutsch“ blendest du die Übersetzung aus. Dann musst du dich an die Bedeutung erinnern. Antippen zeigt sie kurz wieder.')}
+  ${faq('Klang', 'Der Knopf „Klang“ zeigt dir, wie der Satz für deutsche Ohren klingt, und einen kurzen Aussprachetipp. Noch mal tippen blendet es wieder aus.')}
   ${faq('Tipp (Glühbirne)', 'Hängst du fest, tipp auf die Glühbirne. Sie streicht eine falsche Antwort, legt den nächsten Baustein oder zeigt den richtigen. Das ist kein Mogeln, sondern Lernen.')}
   ${faq('Hören und verstehen', 'Du hörst einen Satz und wählst, was er auf Deutsch heißt. Ganz ohne Lesen des englischen Textes.')}
   ${faq('Hören und finden', 'Du hörst einen Satz und wählst, welcher geschriebene Satz dazu passt. Das verbindet Klang und Schriftbild, genau die Stelle, an der Legasthenie es schwer macht.')}
@@ -498,8 +499,8 @@ function etappeSheet(n) {
 /* ---------- Lektion: abwechselnde Übungen ---------- */
 let L = null;
 const TYP = {
-  neu: ['ohr', 'NEUER SATZ'], sprechen: ['mic', 'NACHSPRECHEN'], quiz: ['ohr', 'HÖREN UND VERSTEHEN'], finden: ['ohr', 'HÖREN UND FINDEN'],
-  legen: ['muster', 'LEGEN'], luecke: ['stift', 'LÜCKE FÜLLEN'], muster: ['muster', 'MUSTER'], farbe: ['frage', 'FARB-CHECK'], abrufen: ['frage', 'AUS DEM KOPF']
+  neu: ['ohr', 'Hören'], sprechen: ['mic', 'Nachsprechen'], quiz: ['ohr', 'Was heißt das?'], finden: ['ohr', 'Welcher Satz?'],
+  legen: ['muster', 'Satz legen'], luecke: ['stift', 'Was fehlt?'], muster: ['muster', 'Ein Teil wechselt'], farbe: ['frage', 'Wo ist'], abrufen: ['frage', 'Sag es auf Englisch']
 };
 const nurFloskeln = s => s.c.every(x => x[1] === 'f');
 function andere(s, n) { const pool = SENT.filter(x => x.id !== s.id && x.e === s.e).concat(shuffle(SENT.filter(x => x.e !== s.e))); return shuffle(pool.slice(0, 7)).slice(0, n); }
@@ -526,50 +527,58 @@ function lektionStart(lk, ids) {
   lRender();
 }
 function lFort() { const p = L.i / L.st.length * 100, i = $('#fort-i', sheet), t = $('#fort-t', sheet); if (i) i.style.width = p + '%'; if (t) t.textContent = `${L.i + 1}/${L.st.length}`; }
-function rundRow(en, mitDe = true) {
-  return `<div class="rundrow"><button class="rund" data-say="${esc(en)}"><span>${ico('play')}</span>Anhören</button><button class="rund" data-say="${esc(en)}" data-slow="1"><span>${ico('langsam')}</span>Langsam</button>${mitDe ? `<button class="rund" data-act="de-toggle" aria-pressed="${S.set.deAus === 'ja' ? 'false' : 'true'}"><span>${ico('uebers')}</span>Deutsch</button>` : ''}</div>`;
+function rundRow(en, o = {}) {
+  const b = (attr, ic, t, cls = '') => `<button class="rund${cls}" ${attr}><span>${ico(ic)}</span>${t}</button>`;
+  let h = b(`data-say="${esc(en)}"`, 'play', 'Anhören') + (o.auf ? '' : b(`data-say="${esc(en)}" data-slow="1"`, 'langsam', 'Langsam'));
+  if (o.de) h += b(`data-act="de-toggle" aria-pressed="${S.set.deAus === 'ja' ? 'false' : 'true'}"`, 'uebers', 'Deutsch');
+  if (o.klang && o.s && (o.s.laut || o.s.tip)) h += b(`data-act="klang" aria-pressed="${S.set.laut === 'ja'}"`, 'mund', 'Klang');
+  if (o.auf) h += kannAufnehmen() ? b('data-act="mr"', 'mic', 'Aufnehmen') : `<label class="rund"><span>${ico('mic')}</span>Aufnehmen<input type="file" accept="audio/*" capture="user" data-act="aufnahme" hidden></label>`;
+  if (o.pruef && DICT) h += b(`data-act="pruef" data-id="${esc(o.pruef)}"`, 'check', 'Prüfen');
+  return `<div class="rundrow">${h}</div>`;
 }
-const deTr = s => `<p class="de tr" data-act="de-zeig">${esc(fill(s.de))}</p><p class="tr-hinweis">Deutsch ist ausgeblendet. Antippen zeigt es.</p>`;
-function sitHtml() { if (!L || !L.lk || !SIT[L.lk.n - 1]) return ''; return `<div class="situation">${ico('flagge')}<span>${esc(SIT[L.lk.n - 1])}</span></div>`; }
+const hoerRund = en => `<div class="rundrow"><button class="rund gross" data-say="${esc(en)}" aria-label="Noch mal hören"><span>${ico('play')}</span>Hören</button><button class="rund" data-say="${esc(en)}" data-slow="1"><span>${ico('langsam')}</span>Langsam</button></div>`;
+const klangBox = s => (s.laut || s.tip) ? `<div class="klangbox">${s.laut ? `<div class="laut"><span>${esc(fill(s.laut))}</span></div>` : ''}${s.tip ? `<p class="tipklein">${esc(s.tip)}</p>` : ''}</div>` : '';
+const deTr = s => `<p class="de tr" data-act="de-zeig">${esc(fill(s.de))}</p>`;
+function sitHtml() { if (!L || !L.lk || !SIT[L.lk.n - 1]) return ''; return `<p class="situation">${ico('flagge')}<span>${esc(SIT[L.lk.n - 1])}</span></p>`; }
 let LEISE = false;
-function kopfTipp(typ, text) { const [ic, lab] = TYP[typ]; return `<div class="step">${ico(ic)}${lab}</div><div class="lead-row"><p class="lead">${text}</p>${L.ok ? '' : `<button class="tippbtn" data-act="tipp" aria-label="Tipp: eine Hilfe zeigen">${ico('lampe')}</button>`}</div>`; }
-function kopf(typ, text) { const [ic, lab] = TYP[typ]; return `<div class="step">${ico(ic)}${lab}</div><p class="lead">${text}</p>`; }
+function kopf(typ, extra = '') { const [ic, lab] = TYP[typ]; return `<div class="step">${ico(ic)}<span>${lab}</span>${extra}</div>`; }
+function kopfTipp(typ, extra = '') { return `<div class="step-row">${kopf(typ, extra)}${L.ok ? '' : `<button class="tippbtn" data-act="tipp" aria-label="Tipp: eine Hilfe zeigen">${ico('lampe')}</button>`}</div>`; }
+async function richtigWeiter(en) {
+  const i = L.i; L.ok = true; setAktion(weiterBtn());
+  await Promise.race([speak(en, false), new Promise(r => setTimeout(r, 4500))]);
+  setTimeout(() => { if (L && L.i === i && L.ok && !sheet.hidden) lWeiter(); }, 700);
+}
 function opts(list, act) { return `<div class="opts">${list.map((o, i) => `<button class="opt" data-act="${act}" data-i="${i}"${o.en ? ' lang="en"' : ''}>${esc(o.txt)}</button>`).join('')}</div>`; }
 function lRender() {
   lFort();
   const sc = L.st[L.i], s = byId(sc.id), en = enOf(s);
   let h = '', ak = weiterBtn(), auto = false;
   if (sc.t === 'neu') {
-    h = kopf('neu', 'Hör dir den Satz an. Gern mehrmals, auch langsam.') + `${sitHtml()}${satzHtml(s)}${deTr(s)}${lautHtml(s)}${rundRow(en)}${s.tip ? `<div class="tip">${esc(s.tip)}</div>` : ''}`;
+    h = kopf('neu') + sitHtml() + `${satzHtml(s)}${deTr(s)}${klangBox(s)}${rundRow(en, { de: 1, klang: 1, s })}`;
     auto = true;
   } else if (sc.t === 'sprechen') {
     const n = Math.min(L.laut, 3);
-    h = kopf('sprechen', LEISE ? 'Ohne Mikro: Hör zu und sprich in Gedanken mit. Lippen bewegen hilft auch.' : 'Tipp auf „Sprechen“. Der Satz läuft, du sprichst laut mit. Dreimal.') + `${sitHtml()}${satzHtml(s, { klein: false })}${deTr(s)}${lautHtml(s)}${rundRow(en)}
-    ${LEISE ? '' : `<div class="punkte" aria-label="Laut gesagt: ${n} von 3">${[0, 1, 2].map(i => `<i class="${i < n ? 'an' : ''}"></i>`).join('')}</div>`}
-    ${!LEISE && DICT ? `<button class="btn ghost full" data-act="pruef" data-id="${esc(s.id)}">${ico('mic')}Sprich und prüfe</button><div id="pruef"></div>` : ''}
-    ${LEISE ? '' : `<details class="card klappe"><summary><b>Dich selbst aufnehmen</b></summary><p class="muted">Nimm dich auf und vergleich deine Stimme mit dem Vorbild. Die Aufnahme bleibt auf deinem Gerät.</p>
-    ${kannAufnehmen() ? `<button class="btn sec" data-act="mr">${ico('mic')}Aufnahme starten</button>` : `<label class="btn sec">${ico('mic')}Aufnahme starten<input type="file" accept="audio/*" capture="user" data-act="aufnahme" hidden></label>`}<div id="rec"></div></details>`}`;
+    h = kopf('sprechen') + sitHtml() + `${satzHtml(s)}${deTr(s)}${klangBox(s)}
+    ${LEISE ? '<p class="muted mt8">In Gedanken mitsprechen</p>' : `<div class="punkte" aria-label="Laut gesagt: ${n} von 3">${[0, 1, 2].map(i => `<i class="${i < n ? 'an' : ''}"></i>`).join('')}</div>`}
+    ${rundRow(en, { klang: 1, s, auf: !LEISE, pruef: LEISE ? '' : s.id })}<div id="pruef"></div><div id="rec"></div>`;
     const leiseBtn = `<button class="rund" data-act="leise" aria-pressed="${LEISE}"><span>${ico('micaus')}</span>${LEISE ? 'Mikro an' : 'Ohne Mikro'}</button>`;
-    ak = LEISE ? `<div class="sprechleiste">${leiseBtn}<button class="btn gross sprech" data-act="weiter">Weiter</button></div>`
-      : n >= 3 ? `<div class="sprechleiste">${leiseBtn}<button class="btn gross sprech" data-act="weiter">${ico('check')}Weiter</button></div>`
-      : `<div class="sprechleiste">${leiseBtn}<button class="btn gross sprech" data-act="sprech">${ico('mic')}Sprechen ${n ? '(' + (n + 1) + ' von 3)' : ''}</button></div><button class="linkbtn mitte full" data-act="weiter">Überspringen</button>`;
+    ak = LEISE || n >= 3 ? `<div class="sprechleiste">${leiseBtn}<button class="btn gross sprech" data-act="weiter">${ico('check')}Weiter</button></div>`
+      : `<div class="sprechleiste">${leiseBtn}<button class="btn gross sprech" data-act="sprech">${ico('mic')}Sprechen${n ? ' ' + (n + 1) + '/3' : ''}</button></div><button class="linkbtn mitte full" data-act="weiter">Überspringen</button>`;
   } else if (sc.t === 'quiz') {
     if (!L.sub) { const o = shuffle([{ txt: fill(s.de), ok: 1 }].concat(andere(s, 2).map(x => ({ txt: fill(x.de) })))); L.sub = { o }; }
-    h = kopfTipp('quiz', 'Hör genau hin. Was heißt der Satz auf Deutsch?') + `<button class="hoerknopf" data-say="${esc(en)}">${ico('play')}<span>Noch mal hören</span></button>
-    <button class="linkbtn" data-say="${esc(en)}" data-slow="1">${ico('langsam')} Langsam hören</button>${opts(L.sub.o, 'wahl')}<div id="rueck"></div>`;
+    h = kopfTipp('quiz') + hoerRund(en) + opts(L.sub.o, 'wahl');
     ak = weiterBtn('Weiter', L.ok); auto = !L.ok;
   } else if (sc.t === 'finden') {
     if (!L.sub) { const o = shuffle([{ txt: en, ok: 1, en: 1 }].concat(andere(s, 2).map(x => ({ txt: enOf(x), en: 1 })))); L.sub = { o }; }
-    h = kopfTipp('finden', 'Hör zu. Welcher geschriebene Satz passt dazu?') + `<button class="hoerknopf" data-say="${esc(en)}">${ico('play')}<span>Noch mal hören</span></button>
-    <button class="linkbtn" data-say="${esc(en)}" data-slow="1">Langsam hören</button>${opts(L.sub.o, 'wahl')}<div id="rueck"></div>`;
+    h = kopfTipp('finden') + hoerRund(en) + opts(L.sub.o, 'wahl');
     ak = weiterBtn('Weiter', L.ok); auto = !L.ok;
   } else if (sc.t === 'legen') {
     if (!L.sub) { let p = shuffle(s.c.map((x, i) => i)); if (p.length > 1 && p.every((v, i) => v === i)) p = p.reverse(); L.sub = { pool: p, done: [], fehler: 0 }; }
     const lg = L.sub, fertig = lg.done.length === s.c.length;
-    h = (fertig ? kopf : kopfTipp)('legen', fertig ? 'Richtig gelegt. Stark.' : 'Tipp die Bausteine in der richtigen Reihenfolge an.') + `<p class="de">${esc(fill(s.de))}</p>
-    <div class="ziel" lang="en">${lg.done.map(i => `<span class="bs ${s.c[i][1]}">${esc(fill(s.c[i][0]))}<u>${esc(ROLES[s.c[i][1]].de)}</u></span>`).join('') || '<span class="muted">Hier entsteht dein Satz</span>'}</div>
+    h = (fertig ? kopf : kopfTipp)('legen') + `<p class="de">${esc(fill(s.de))}</p>
+    <div class="ziel${fertig ? ' fertig' : ''}" lang="en">${lg.done.map(i => `<span class="bs ${s.c[i][1]}">${esc(fill(s.c[i][0]))}<u>${esc(ROLES[s.c[i][1]].de)}</u></span>`).join('') || '&nbsp;'}</div>
     <div class="pool" lang="en"${fertig ? ' hidden' : ''}>${lg.pool.map(i => `<button class="bs ${s.c[i][1]}${lg.done.includes(i) ? ' used' : ''}" data-act="leg" data-i="${i}">${esc(fill(s.c[i][0]))}<u>${esc(ROLES[s.c[i][1]].de)}</u></button>`).join('')}</div>
-    <button class="linkbtn" data-say="${esc(en)}">${ico('play')} Satz als Hilfe anhören</button>`;
+    ${fertig ? '' : `<div class="rundrow"><button class="rund" data-say="${esc(en)}"><span>${ico('play')}</span>Anhören</button></div>`}`;
     ak = weiterBtn('Weiter', fertig);
   } else if (sc.t === 'luecke') {
     if (!L.sub) {
@@ -580,27 +589,25 @@ function lRender() {
       L.sub = { k, o: shuffle([{ txt: fill(richtig), ok: 1, en: 1 }].concat(falsch.map(t => ({ txt: fill(t), en: 1 })))) };
     }
     const k = L.sub.k;
-    h = kopfTipp('luecke', 'Ein Baustein fehlt. Welcher passt in die Lücke?') + `<p class="de">${esc(fill(s.de))}</p>
-    <div class="satz" lang="en">${s.c.map((x, i) => i === k ? (L.ok ? `<span class="bs ${x[1]} hl">${esc(fill(x[0]))}<u>${esc(ROLES[x[1]].de)}</u></span>` : `<span class="bs luecke">?<u>${esc(ROLES[x[1]].de)}</u></span>`) : `<span class="bs ${x[1]}">${esc(fill(x[0]))}<u>${esc(ROLES[x[1]].de)}</u></span>`).join('')}</div>
-    ${L.ok ? `<div class="tip">${ico('check')} Richtig!</div>` : opts(L.sub.o, 'wahl')}<div id="rueck"></div>`;
+    h = kopfTipp('luecke') + `<div class="satz" lang="en">${s.c.map((x, i) => i === k ? (L.ok ? `<span class="bs ${x[1]} hl">${esc(fill(x[0]))}<u>${esc(ROLES[x[1]].de)}</u></span>` : `<span class="bs luecke">?</span>`) : `<span class="bs ${x[1]}">${esc(fill(x[0]))}<u>${esc(ROLES[x[1]].de)}</u></span>`).join('')}</div>
+    <p class="de">${esc(fill(s.de))}</p>${L.ok ? '' : opts(L.sub.o, 'wahl')}`;
     ak = weiterBtn('Weiter', L.ok);
   } else if (sc.t === 'muster') {
-    h = kopf('muster', 'Ein Baustein wechselt, der Rest bleibt gleich. Hör alle drei an und sprich sie laut nach.') + musterHtml(s) + `<div class="mt16">${figuren(L.i + S.days.length)}</div>`;
+    h = kopf('muster') + musterHtml(s);
   } else if (sc.t === 'farbe') {
     const roles = [...new Set(s.c.map(x => x[1]))], ziel = roles.includes('t') ? 't' : roles.find(r => r !== 'f') || roles[0];
-    const fr = { t: 'Welcher Baustein ist die Tätigkeit? Also: Was tut jemand?', w: 'Welcher Baustein sagt, wer?', o: 'Welcher Baustein sagt, was?', x: 'Welcher Baustein sagt wann, wo oder wie?', f: 'Welcher Baustein ist eine feste Floskel?' }[ziel];
-    h = kopfTipp('farbe', fr) + (L.ok ? satzHtml(s) + '<div class="tip">Genau. Achte beim nächsten Satz auf dieselbe Farbe.</div>' :
-      `<div class="satz" lang="en">${s.c.map((x, i) => `<button class="bs neutral" data-act="fc" data-i="${i}" data-ok="${x[1] === ziel ? 1 : 0}">${esc(fill(x[0]))}</button>`).join('')}</div><div id="rueck"></div>`) + `<div class="mt16">${figuren(L.i + S.days.length + 3)}</div>`;
+    h = kopfTipp('farbe', `<span class="bs mini ${ziel}">${esc(ROLES[ziel].de)}</span><span>?</span>`) + (L.ok ? `<div class="mitrollen">${satzHtml(s)}</div>` :
+      `<div class="satz" lang="en">${s.c.map((x, i) => `<button class="bs neutral" data-act="fc" data-i="${i}" data-ok="${x[1] === ziel ? 1 : 0}">${esc(fill(x[0]))}</button>`).join('')}</div>`) + `<p class="de">${esc(fill(s.de))}</p>`;
     ak = weiterBtn('Weiter', L.ok);
   } else if (sc.t === 'abrufen') {
-    h = kopf('abrufen', 'Lies den deutschen Satz. Sag ihn laut auf Englisch. Erst dann aufdecken.') + `<p class="de gross">${esc(fill(s.de))}</p>` +
-      (L.ok ? `${satzHtml(s)}${lautHtml(s)}${rundRow(en, false)}<p class="mitte"><b>Wie war's?</b></p>` : `<div class="verdeckt"><div class="satz mitte">${s.c.map(() => '<span class="bs f leer">&nbsp;<u>&nbsp;</u></span>').join('')}</div><p>${s.c.length} Bausteine</p></div>`);
-    ak = L.ok ? rateHtml() : `<button class="btn full gross" data-act="zeigen">Aufdecken und anhören</button>`;
+    h = kopf('abrufen') + `<p class="de gross">${esc(fill(s.de))}</p>` +
+      (L.ok ? `${satzHtml(s)}${klangBox(s)}${rundRow(en, { klang: 1, s })}` : `<div class="verdeckt"><div class="satz">${s.c.map(() => '<span class="bs f leer">&nbsp;</span>').join('')}</div></div>`);
+    ak = L.ok ? rateHtml() : `<button class="btn full gross" data-act="zeigen">${ico('play')}Aufdecken</button>`;
   }
-  setSheet(h, ak);
+  setSheet(`<div class="fokus">${h}</div>`, ak);
   if (auto) speak(en, false);
 }
-const rateHtml = () => `<div class="rate"><button class="r1" data-act="rate" data-r="1">Noch nicht<small>kommt bald wieder</small></button><button class="r2" data-act="rate" data-r="2">Fast<small>morgen wieder</small></button><button class="r3" data-act="rate" data-r="3">Konnte ich<small>später wieder</small></button></div>`;
+const rateHtml = () => `<div class="rate"><button class="r1" data-act="rate" data-r="1">Nochmal</button><button class="r2" data-act="rate" data-r="2">Fast</button><button class="r3" data-act="rate" data-r="3">${ico('check')}Gekonnt</button></div>`;
 function lWeiter() {
   L.i++; L.ok = false; L.sub = null; L.laut = 0;
   if (L.i >= L.st.length) { lFeier(); return; }
@@ -634,9 +641,9 @@ function wiederholStart(ids) {
 }
 function wRender() {
   const s = byId(R.q[R.i]), fi = $('#fort-i', sheet), t = $('#fort-t', sheet); if (fi) fi.style.width = (R.i / R.q.length * 100) + '%'; if (t) t.textContent = `${R.i + 1}/${R.q.length}`;
-  setSheet(kopf('abrufen', 'Sag den Satz laut auf Englisch. Dann aufdecken.') + `<p class="de gross">${esc(fill(s.de))}</p>` +
-    (R.shown ? `${satzHtml(s)}${lautHtml(s)}${playBtns(enOf(s))}<p class="mitte"><b>Wie war's?</b></p>` : `<div class="verdeckt"><div class="satz mitte">${s.c.map(() => '<span class="bs f leer">&nbsp;<u>&nbsp;</u></span>').join('')}</div><p>${s.c.length} Bausteine</p></div>`),
-    R.shown ? rateHtml() : `<button class="btn full gross" data-act="w-zeigen">Aufdecken und anhören</button>`);
+  setSheet(`<div class="fokus">${kopf('abrufen')}<p class="de gross">${esc(fill(s.de))}</p>` +
+    (R.shown ? `${satzHtml(s)}${klangBox(s)}${rundRow(enOf(s), { klang: 1, s })}` : `<div class="verdeckt"><div class="satz">${s.c.map(() => '<span class="bs f leer">&nbsp;</span>').join('')}</div></div>`) + '</div>',
+    R.shown ? rateHtml() : `<button class="btn full gross" data-act="w-zeigen">${ico('play')}Aufdecken</button>`);
 }
 function wFertig() {
   const t = $('#fort-t', sheet), fi = $('#fort-i', sheet); if (fi) fi.style.width = '100%'; if (t) t.textContent = 'Geschafft';
@@ -655,8 +662,7 @@ function quizStart() {
 function qRender() {
   const s = byId(Q.q[Q.i]), en = enOf(s), fi = $('#fort-i', sheet), t = $('#fort-t', sheet); if (fi) fi.style.width = (Q.i / Q.q.length * 100) + '%'; if (t) t.textContent = `${Q.i + 1}/${Q.q.length}`;
   if (!Q.o) Q.o = shuffle([{ txt: fill(s.de), ok: 1 }].concat(andere(s, 2).map(x => ({ txt: fill(x.de) }))));
-  setSheet(`${Q.hinweis && Q.i === 0 ? `<div class="tip">${esc(Q.hinweis)}</div>` : ''}` + kopf('quiz', 'Hör genau hin. Was heißt der Satz auf Deutsch?') + `<button class="hoerknopf" data-say="${esc(en)}">${ico('play')}<span>Noch mal hören</span></button>
-  <button class="linkbtn" data-say="${esc(en)}" data-slow="1">Langsam hören</button>${opts(Q.o, 'qwahl')}<div id="rueck"></div>`,
+  setSheet(`<div class="fokus">${kopf('quiz')}${hoerRund(en)}${opts(Q.o, 'qwahl')}</div>`,
     `<button class="btn full gross" data-act="q-weiter"${Q.done ? '' : ' disabled'}>Weiter</button>`);
   if (!Q.done) speak(en, false);
 }
@@ -984,6 +990,7 @@ function setSheetUi() {
   <label class="f">Schriftgröße</label>${seg('size', [['normal', 'Normal'], ['gross', 'Groß'], ['sehrgross', 'Sehr groß']])}
   <label class="f">Abstände zwischen Buchstaben und Zeilen</label>${seg('weit', [['nein', 'Normal'], ['ja', 'Weit']])}
   <label class="f">Lautschrift „So klingt es“</label>${seg('laut', [['ja', 'Zeigen'], ['nein', 'Ausblenden']])}
+  <label class="f">Wortart unter den Bausteinen („wer“, „tut“ …)</label>${seg('rollen', [['ja', 'Zeigen'], ['nein', 'Ausblenden']])}
   <label class="f">Farbige Bausteine</label>${seg('farben', [['ja', 'Farbig'], ['nein', 'Einfarbig']])}
   <label class="f">Sprechtempo „Anhören“</label>${seg('rate', [[1, 'Normal'], [0.95, 'Etwas ruhiger'], [0.85, 'Ruhig']])}
   <label class="f">Stimme</label>${seg('voice', [['buttery', 'Stimme 1'], ['airy', 'Stimme 2'], ['glassy', 'Stimme 3'], ['rounded', 'Stimme 4']])}
@@ -1028,11 +1035,9 @@ function wahl(a, o, onOk) {
   const i = +a.dataset.i, rueck = $('#rueck', sheet);
   if (o[i].ok) {
     a.classList.add('richtig'); $$('.opt', sheet).forEach(b => b.disabled = true);
-    if (rueck) rueck.innerHTML = `<div class="tip">${ico('check')} Richtig!</div>`;
     onOk(true);
   } else {
     a.classList.add('falsch'); a.disabled = true; wackel(a);
-    if (rueck) rueck.innerHTML = '<p class="muted">Fast. Hör noch einmal hin und probier es weiter.</p>';
     onOk(false);
   }
 }
@@ -1072,6 +1077,7 @@ document.addEventListener('click', async ev => {
     case 'laut': L.laut++; lRender(); break;
     case 'sprech': { const en = enOf(byId(L.st[L.i].id)); L.laut++; lRender(); speak(en, L.laut === 1); break; }
     case 'leise': LEISE = !LEISE; lRender(); break;
+    case 'klang': S.set.laut = S.set.laut === 'ja' ? 'nein' : 'ja'; save(); applySet(); $$('[data-act="klang"]', sheet).forEach(b => b.setAttribute('aria-pressed', S.set.laut === 'ja')); break;
     case 'de-toggle': S.set.deAus = S.set.deAus === 'ja' ? 'nein' : 'ja'; save(); applySet(); $$('[data-act="de-toggle"]', sheet).forEach(b => b.setAttribute('aria-pressed', S.set.deAus === 'ja' ? 'false' : 'true')); break;
     case 'de-zeig': if (S.set.deAus === 'ja') { a.classList.toggle('tr'); } break;
     case 'tipp': tippGeben(a); break;
@@ -1080,8 +1086,8 @@ document.addEventListener('click', async ev => {
     case 'ziel-save': { S.ziel = { t: ($('#z-t', sheet).value || '').trim().slice(0, 80), d: $('#z-d', sheet).value || '' }; save(); closeSheet(); render(); toast(S.ziel.t ? 'Ziel gespeichert.' : 'Ziel entfernt.'); break; }
     case 'd-kachel': openSheet('', 'Gespräch'); dStart(a.dataset.z); break;
     case 'zeigen': L.ok = true; lRender(); speak(enOf(byId(L.st[L.i].id)), false); break;
-    case 'wahl': { if (!L || !L.sub) break; wahl(a, L.sub.o, ok => { if (ok) { L.ok = true; setAktion(weiterBtn()); const sc = L.st[L.i]; if (sc.t === 'luecke') { lRender(); } speak(enOf(byId(sc.id)), false); } else { L.fehler++; stolperAdd(L.st[L.i].id); } }); break; }
-    case 'qwahl': { wahl(a, Q.o, ok => { if (ok) { if (!Q.versuch) Q.ok++; Q.done = true; setAktion(`<button class="btn full gross" data-act="q-weiter">Weiter</button>`); } else Q.versuch++; }); break; }
+    case 'wahl': { if (!L || !L.sub) break; wahl(a, L.sub.o, ok => { if (ok) { const sc = L.st[L.i]; if (sc.t === 'luecke') { L.ok = true; lRender(); } richtigWeiter(enOf(byId(sc.id))); } else { L.fehler++; stolperAdd(L.st[L.i].id); } }); break; }
+    case 'qwahl': { wahl(a, Q.o, async ok => { if (ok) { if (!Q.versuch) Q.ok++; Q.done = true; setAktion(`<button class="btn full gross" data-act="q-weiter">Weiter</button>`); const i = Q.i; await Promise.race([speak(enOf(byId(Q.q[i])), false), new Promise(r => setTimeout(r, 4500))]); setTimeout(() => { if (Q && Q.i === i && Q.done && !sheet.hidden) qWeiter(); }, 700); } else Q.versuch++; }); break; }
     case 'q-weiter': qWeiter(); break;
     case 'quiz': quizStart(); break;
     case 'aussprache': ausspracheSheet(); break;
@@ -1095,20 +1101,20 @@ document.addEventListener('click', async ev => {
     case 'w-zeigen': R.shown = true; wRender(); speak(enOf(byId(R.q[R.i])), false); break;
     case 'leg': {
       const s = byId(L.st[L.i].id), i = +a.dataset.i, lg = L.sub, need = lg.done.length;
-      if (s.c[i][0] === s.c[need][0]) { lg.done.push(i); lRender(); if (lg.done.length === s.c.length) speak(enOf(s), false); }
+      if (s.c[i][0] === s.c[need][0]) { lg.done.push(i); const fertig = lg.done.length === s.c.length; if (fertig) L.ok = true; lRender(); if (fertig) richtigWeiter(enOf(s)); }
       else { lg.fehler++; L.fehler++; if (lg.fehler === 1) stolperAdd(L.st[L.i].id); wackel(a); if (lg.fehler >= 2) { const right = $$('.pool .bs', sheet).find(b => !b.classList.contains('used') && s.c[+b.dataset.i][0] === s.c[need][0]); if (right) right.classList.add('hl'); } }
       break;
     }
-    case 'fc': { if (a.dataset.ok === '1') { L.ok = true; lRender(); } else { L.fehler++; wackel(a); const r = $('#rueck', sheet); if (r) r.innerHTML = '<p class="muted">Fast. Probier einen anderen Baustein.</p>'; } break; }
+    case 'fc': { if (a.dataset.ok === '1') { L.ok = true; lRender(); richtigWeiter(enOf(byId(L.st[L.i].id))); } else { L.fehler++; wackel(a); } break; }
     case 'sr-ok': S.set.sr = 'ja'; save(); a.closest('#pruef').innerHTML = ''; { const b = $('[data-act=pruef]', sheet); if (b) b.click(); } break;
     case 'mr': aufnahmeToggle(a); break;
     case 'pruef': {
       const s = byId(a.dataset.id), out = $('#pruef', sheet); if (!out) break;
       if (curDict) { try { await DICT.stop(); } catch (e) { } break; }
       if (DICT && DICT.web && S.set.sr !== 'ja') { out.innerHTML = `<div class="warn mt8">Für „Sprich und prüfe“ nutzt die Sprachwerkstatt die Spracherkennung deines Browsers. Je nach Gerät schickt dein Browser deine Stimme dafür an Apple oder Google. <div class="row mt8"><button class="btn" data-act="sr-ok">Einverstanden, starten</button></div></div>`; break; }
-      a.innerHTML = ico('mic') + 'Hört zu … tippen zum Stoppen'; out.innerHTML = '<p class="muted">Sprich jetzt den Satz.</p>';
+      knopf(a, 'x', 'Stopp'); out.innerHTML = '<p class="muted">Sprich jetzt den Satz.</p>';
       const show = (txt, fertig) => { const v = vergleich(enOf(s), txt); out.innerHTML = `<div class="worte" lang="en">${v.z.map((w, i) => `<span class="${v.marks[i] ? 'ok' : ''}">${esc(w)}</span>`).join('')}</div>${fertig ? `<p><b>${v.ok} von ${v.z.length} Wörtern erkannt.</b> ${v.ok === v.z.length ? 'Klasse.' : 'Hör dir den Satz noch mal an und versuch es wieder.'} <small class="muted">Die Erkennung ist nicht perfekt.</small></p>` : `<p class="muted">${esc(txt)}</p>`}`; };
-      const ok = dictStart(t => show(t, false), (fin, err) => { a.innerHTML = ico('mic') + 'Sprich und prüfe'; if (err === 'not_granted') out.innerHTML = '<p class="muted">Das Mikrofon ist nicht freigegeben. Nimm dich stattdessen auf.</p>'; else if (!fin) out.innerHTML = `<p class="muted">Ich habe nichts gehört. Tipp noch mal und sprich gleich danach los.${IOS ? ' Auf dem iPhone muss die Diktierfunktion an sein: Einstellungen, Allgemein, Tastatur, Diktierfunktion.' : ''}</p>`; else show(fin, true); });
+      const ok = dictStart(t => show(t, false), (fin, err) => { knopf(a, 'check', 'Prüfen'); if (err === 'not_granted') out.innerHTML = '<p class="muted">Das Mikrofon ist nicht freigegeben. Nimm dich stattdessen auf.</p>'; else if (!fin) out.innerHTML = `<p class="muted">Ich habe nichts gehört. Tipp noch mal und sprich gleich danach los.${IOS ? ' Auf dem iPhone muss die Diktierfunktion an sein: Einstellungen, Allgemein, Tastatur, Diktierfunktion.' : ''}</p>`; else show(fin, true); });
       if (!ok) a.hidden = true; break;
     }
     case 'zettel': zettelSheet(); break;
