@@ -229,7 +229,7 @@ function vLernen() {
   const own = ownNew().length;
   const tiles = `<div class="quick">
     <button class="qt" data-act="zettel">${ico('zettel')}<b>Termin vorbereiten</b><small>${own ? own + ' neue eigene Sätze' : 'Eigene Sätze'}</small></button>
-    <button class="qt k" data-act="gespraech">${ico('chat')}<b>Gespräch üben</b><small>Mit KI-Kollegen</small></button>
+    <button class="qt k" data-act="gespraech">${ico('chat')}<b>Gespräch üben</b><small>Business-Englisch</small></button>
     <button class="qt" data-act="hoer">${ico('kopfhoerer')}<b>Nachsprechen</b><small>Am Stück</small></button></div>`;
   const path = `<section class="card"><h2>Deine 8 Etappen</h2><p class="muted" style="margin-top:4px">Je 8 Sätze. Tipp auf eine Etappe, um alle Sätze zu sehen und zu hören.</p><ol class="path">${ETAPPEN.map(x => {
     const st = etStand(x.n), cls = st.seen === st.all ? 'done' : (x.n === e ? 'now' : '');
@@ -245,7 +245,7 @@ function vUeben() {
   ${due ? `<button class="due" data-act="wiederholen"><span class="num">${due}</span><span><b>Jetzt wiederholen</b><br><small>Deutsch lesen, Englisch sagen, dann anhören.</small></span><i class="chev"></i></button>`
       : `<section class="card"><b>Nichts fällig.</b> <span class="muted">Die nächsten Sätze melden sich von selbst, wenn sie dran sind.</span>${seenAll ? `<div class="row" style="margin-top:12px"><button class="btn sec" data-act="frei">Freiwillig 8 Sätze wiederholen</button></div>` : ''}</section>`}
   <div class="quick" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-    <button class="qt k" data-act="gespraech">${ico('chat')}<b>Gespräch üben</b><small>Ein KI-Kollege aus einem anderen Land fragt, du antwortest</small></button>
+    <button class="qt k" data-act="gespraech">${ico('chat')}<b>Gespräch üben</b><small>Ein Kollege aus einem anderen Land fragt, du antwortest laut</small></button>
     <button class="qt" data-act="zettel">${ico('zettel')}<b>Termin vorbereiten</b><small>Eigene Sätze für deinen nächsten Termin</small></button>
     <button class="qt" data-act="hoer">${ico('kopfhoerer')}<b>Nachsprechen</b><small>Hören und gleichzeitig mitsprechen</small></button>
     <button class="qt" data-act="muster">${ico('muster')}<b>Satzmuster</b><small>Ein Baustein wechselt, der Rest bleibt</small></button>
@@ -316,6 +316,7 @@ function vHilfe() {
   <section class="card"><h3>Für wen ist die Sprachwerkstatt?</h3><p>Für Erwachsene mit Legasthenie oder Dysgrammatismus, die Englisch im Beruf sprechen müssen. Und für alle, bei denen Vokabelpauken nie hängen geblieben ist. Keine weitere Vokabel-App: Du lernst ganze Sätze über Hören und Sprechen, Schritt für Schritt.</p></section>
   ${WEB ? `<section class="card"><h3>Als App auf dein Handy</h3><p><b>iPhone:</b> In Safari unten auf Teilen tippen, dann „Zum Home-Bildschirm“.<br><b>Android:</b> In Chrome oben rechts auf die drei Punkte, dann „App installieren“ oder „Zum Startbildschirm hinzufügen“.</p><p class="muted">Dann startet die Sprachwerkstatt wie eine eigene App. Dein Stand bleibt in diesem Browser.</p></section>` : ''}
   <section class="card"><h3>Die Farben</h3><p>Jeder Baustein hat immer dieselbe Farbe. So siehst du, wie ein Satz gebaut ist, ohne eine Regel zu lernen.</p><div class="satz">${rl}</div><p class="muted">Die Farben kannst du in den Einstellungen ausschalten.</p></section>
+  <details class="faq"><summary>Ist das Business-Englisch?</summary><div>Ja. Alle Sätze kommen aus dem Arbeitsalltag: Besprechung eröffnen, etwas vorstellen, Fristen nennen, nachfragen, Videocall, Chat. Unter „Gespräch üben“ fragt dich ein Kollege aus einem anderen Land, und du antwortest laut. Schulenglisch mit Grammatiktabellen gibt es hier nicht.</div></details>
   <details class="faq"><summary>Warum ganze Sätze statt Vokabeln?</summary><div>Einzelne Wörter musst du im Gespräch erst zusammensetzen. Mit Legasthenie und Dysgrammatismus kostet genau das viel Kraft. Feste Sätze holst du als Ganzes aus dem Kopf, so wie „Guten Morgen“. Forschung zum Lernen in festen Wortgruppen zeigt, dass sie das Kurzzeitgedächtnis entlasten und flüssigeres Sprechen ermöglichen.</div></details>
   <details class="faq"><summary>Warum hören, sprechen und legen?</summary><div>Für Legastheniker empfehlen Fachverbände einen Unterricht, der mehrere Sinne gleichzeitig nutzt, klar aufgebaut ist und viel wiederholt. Hier übernehmen das Ohr (anhören), der Mund (nachsprechen), die Hand (Bausteine legen) und der Kopf (abrufen).</div></details>
   <details class="faq"><summary>Was hat das mit Dysgrammatismus zu tun?</summary><div>Bei Dysgrammatismus erkennt das Gehirn Satzregeln schlechter von allein. In der Sprachtherapie hilft die „Kontextoptimierung“: dasselbe Muster sehr oft hören, nur ein Teil wechselt, dann selbst bilden und kurz darüber nachdenken. Das machen hier die Satzmuster und der Farb-Check. Der KI-Gesprächspartner korrigiert dich nie direkt, er wiederholt deinen Satz einfach richtig. Auch das ist eine Methode aus der Sprachtherapie.</div></details>
@@ -351,7 +352,7 @@ function openSheet(html, title, dots) {
   const f = sheet.querySelector('[autofocus]'); if (f) f.focus();
 }
 function setSheet(html) { $('#sb', sheet).innerHTML = html; sheet.scrollTop = 0; }
-function closeSheet() { L = null; R = null; G = null; stopSpeak(); hoerStop = true; atemStop = true; if (curDict) { try { DICT.stop(); } catch (e) { } } sheet.hidden = true; sheet.innerHTML = ''; document.body.style.overflow = ''; const cb = onSheetClose; onSheetClose = null; if (cb) cb(); render(); }
+function closeSheet() { L = null; R = null; G = null; D = null; stopSpeak(); hoerStop = true; atemStop = true; if (curDict) { try { DICT.stop(); } catch (e) { } } sheet.hidden = true; sheet.innerHTML = ''; document.body.style.overflow = ''; const cb = onSheetClose; onSheetClose = null; if (cb) cb(); render(); }
 
 /* ---------- Satzkarte ---------- */
 function satzKarte(id) {
@@ -587,16 +588,35 @@ function spickSheet() {
 /* ---------- Gesprächspartner ---------- */
 let G = null;
 function gespraechSheet() {
-  if (!SAMPLE) {
-    openSheet(`<h2 style="margin-top:16px">Gespräch üben</h2><p>${WEB ? 'Ein KI-Gesprächspartner ist für später geplant. Bis dahin übst du so:' : 'Der KI-Kollege braucht die Claude-App oder claude.ai mit eingeschalteter KI-Hilfe für diese Seite. Hier ist sie gerade nicht verfügbar.'}</p>
-    <p class="muted">Hör dir die erste Frage an und antworte laut mit einem deiner Sätze. Kein Satz passt? Dann nimm einen Rettungssatz aus dem Notfallkoffer.</p>
-    ${SZENEN.map(z => `<section class="card"><b>${esc(z.titel)}</b><p class="muted">${esc(z.sub)}</p><p lang="en"><b>${esc(z.start)}</b></p><button class="btn sec" data-say="${esc(z.start)}">${ico('play')}Anhören</button></section>`).join('')}`, 'Gespräch');
-    return;
-  }
-  openSheet(`<h2 style="margin-top:16px">Gespräch üben</h2><p class="muted">Ein KI-Kollege aus einem anderen Land spricht einfaches Englisch mit dir. Er korrigiert dich nie, er sagt deinen Satz nur einmal richtig zurück. Antworte laut und tipp oder sprich dann deine Antwort ein.</p>
+  const gef = `<h3 style="margin-top:16px">Geführte Gespräche</h3><p class="muted">Ein Kollege aus einem anderen Land fragt. Du antwortest laut auf Englisch. Danach zeigt dir die Sprachwerkstatt zwei passende Antworten zum Vergleichen.</p>
+  <div class="list" style="margin-top:8px">${DIALOGE.map(z => `<button class="item" data-act="d-start" data-z="${z.id}"><span><b>${esc(z.titel)}</b><small class="muted">${esc(z.sub)} · ${z.turns.length} Fragen</small></span><i class="chev"></i></button>`).join('')}</div>`;
+  const ki = SAMPLE ? `<h3 style="margin-top:22px">Freies Gespräch mit dem KI-Kollegen</h3><p class="muted">Er spricht einfaches Englisch und korrigiert dich nie. Er sagt deinen Satz nur einmal richtig zurück.</p>
   <label class="f" for="g-land">Der Kollege kommt aus</label><select id="g-land">${LAENDER.map(l => `<option>${esc(l)}</option>`).join('')}</select>
-  <h3 style="margin-top:16px">Wähl eine Szene</h3><div class="list" style="margin-top:8px">${SZENEN.map(z => `<button class="item" data-act="g-start" data-z="${z.id}"><span><b>${esc(z.titel)}</b><small class="muted">${esc(z.sub)}</small></span><i class="chev"></i></button>`).join('')}</div>
-  <div class="warn" style="margin-top:14px">Keine Firmennamen oder internen Inhalte eingeben. Das Gespräch ist eine Übung.</div>`, 'Gespräch');
+  <div class="list" style="margin-top:8px">${SZENEN.map(z => `<button class="item" data-act="g-start" data-z="${z.id}"><span><b>${esc(z.titel)}</b><small class="muted">${esc(z.sub)}</small></span><i class="chev"></i></button>`).join('')}</div>
+  <div class="warn" style="margin-top:14px">Keine Firmennamen oder internen Inhalte eingeben. Das Gespräch ist eine Übung.</div>` : '';
+  openSheet(`<h2 style="margin-top:16px">Gespräch üben</h2><p>Business-Englisch für Besprechung, Videocall und Telefon. Du sprichst, die Sprachwerkstatt hört nicht mit und bewertet nichts.</p>${gef}${ki}`, 'Gespräch');
+}
+let D = null;
+function dStart(id) { D = { z: DIALOGE.find(x => x.id === id), i: 0, auf: false }; dRender(); }
+function dAntwort(x) { if (typeof x === 'string') { const s = byId(x); return { en: enOf(s), de: fill(s.de), laut: fill(s.laut), s }; } return x; }
+function dRender() {
+  const t = D.z.turns[D.i];
+  setSheet(`<h2 style="margin-top:16px">${esc(D.z.titel)}</h2><p class="muted">Frage ${D.i + 1} von ${D.z.turns.length}</p>
+  <div class="chat"><div class="msg ai"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span lang="en" style="flex:1"><b>${esc(t.en)}</b></span><button class="pp" data-say="${esc(t.en)}" ${t.schnell ? '' : 'data-slow="1"'} aria-label="Anhören">${ico('play')}</button></div><details class="ue"><summary>Übersetzung</summary>${esc(t.de)}</details></div></div>
+  ${t.schnell ? '<div class="tip">Achtung, dieser Kollege spricht schnell. Genau dafür hast du Rettungssätze.</div>' : ''}
+  <p class="lead">Antworte laut auf Englisch. Erst dann die Antwortideen ansehen.</p>
+  ${D.auf ? `<div class="list">${t.a.map(dAntwort).map(a => `<div class="item"><button class="pp" data-say="${esc(a.en)}" aria-label="Anhören">${ico('play')}</button><span><b lang="en">${esc(a.en)}</b><small class="muted">${esc(a.de)}</small>${a.laut ? `<small class="laut" style="display:inline-flex;margin-top:4px"><b>SO KLINGT ES</b> ${esc(a.laut)}</small>` : ''}</span></div>`).join('')}</div>
+  <p class="muted">Hast du etwas anderes gesagt, das auch passt? Prima. Es gibt nicht die eine richtige Antwort.</p>
+  <button class="btn full" data-act="d-weiter">${D.i + 1 < D.z.turns.length ? 'Nächste Frage' : 'Gespräch beenden'}</button>`
+      : `<button class="btn full" data-act="d-auf">Antwortideen zeigen</button>`}`);
+  if (!D.auf) speak(t.en, !t.schnell);
+}
+function dWeiter() {
+  D.i++; D.auf = false;
+  if (D.i < D.z.turns.length) { dRender(); return; }
+  markDay(); save();
+  setSheet(`<div style="text-align:center;margin-top:20px"><img src="../lernwerkstatt/wurm-full.png" alt="Der Prozesswurm freut sich" style="width:160px;margin:0 auto" width="840" height="764"><h2 style="margin-top:12px">Gespräch geschafft.</h2><p>${D.z.turns.length} Antworten laut auf Englisch. Das zählt mehr als jede Vokabelliste.</p></div>
+  ${figuren(S.days.length + 5)}<div class="row"><button class="btn" data-act="gespraech">Noch ein Gespräch</button><button class="btn sec" data-act="zu">Fertig</button></div>`);
 }
 function gStart(zid) {
   const z = SZENEN.find(x => x.id === zid), land = $('#g-land', sheet).value;
@@ -818,6 +838,9 @@ document.addEventListener('click', async ev => {
     case 'spick': spickSheet(); break;
     case 'gespraech': gespraechSheet(); break;
     case 'g-start': gStart(a.dataset.z); break;
+    case 'd-start': dStart(a.dataset.z); break;
+    case 'd-auf': D.auf = true; dRender(); break;
+    case 'd-weiter': dWeiter(); break;
     case 'g-send': gSend(); break;
     case 'g-ende': gEnde(); break;
     case 'g-sugg': { const t = $('#g-in', sheet); if (t) { t.value = a.dataset.t; t.focus(); } break; }

@@ -143,3 +143,29 @@ const SZENEN = [
   { id: 'spontan', titel: 'Spontaner Anruf', sub: 'Jemand ruft unerwartet an und will schnell etwas klären.', start: 'Hi, sorry for calling so suddenly. Is the deadline still Friday?' },
   { id: 'frist', titel: 'Frist verschieben', sub: 'Ein Land braucht mehr Zeit für die Übersetzung.', start: 'Good morning. We need more time for the translation. Is that possible?' }
 ];
+
+/* Geführte Gespräche (Business-Englisch ohne KI): der Kollege fragt, du antwortest laut,
+   dann zeigt die Sprachwerkstatt passende Antworten aus deinen Sätzen. */
+const DIALOGE = [
+  { id: 'runde', titel: 'Vorstellungsrunde', sub: 'Du stellst ein neues Handbuch vor. Eine Kollegin aus einem anderen Land fragt nach.', turns: [
+    { en: 'Hi! Thanks for the invitation. What is the new handbook about?', de: 'Hallo! Danke für die Einladung. Worum geht es im neuen Handbuch?', a: ['e3d', 'e3a'] },
+    { en: 'Is it valid for my country too?', de: 'Gilt es auch für mein Land?', a: ['e3b', 'e6f'] },
+    { en: 'What is the biggest change?', de: 'Was ist die größte Änderung?', a: ['e3f', 'e3e'] },
+    { en: 'When do you need our feedback?', de: 'Wann braucht ihr unsere Rückmeldung?', a: ['e4c', 'e4d'] },
+    { en: 'Thank you, that was very clear.', de: 'Danke, das war sehr klar.', a: ['e8a', 'e8b'] } ] },
+  { id: 'rueckfrage', titel: 'Rückfrage aus einem Land', sub: 'Ein Kollege versteht ein Kapitel nicht und fragt nach.', turns: [
+    { en: 'Hello! I have a question about chapter three. Do you have a minute?', de: 'Hallo! Ich habe eine Frage zu Kapitel drei. Hast du eine Minute?', a: ['e6a', 'e1c'] },
+    { en: 'In our country we do it differently. Is that a problem?', de: 'In unserem Land machen wir das anders. Ist das ein Problem?', a: ['e4b', 'e5f'] },
+    { en: 'We check the goods in the evening, not in the morning.', de: 'Wir prüfen die Ware abends, nicht morgens.', a: ['e5b', 'e5d'] },
+    { en: 'Can you send me the answer in writing?', de: 'Kannst du mir die Antwort schriftlich schicken?', a: ['e5e', 'e1h'] } ] },
+  { id: 'spontan', titel: 'Spontaner Anruf', sub: 'Jemand ruft unerwartet an und spricht schnell.', turns: [
+    { en: 'Hi, sorry for calling so suddenly. Is the deadline still Friday?', de: 'Hallo, sorry für den spontanen Anruf. Ist die Frist noch Freitag?', a: ['e5c', 'e5d'] },
+    { en: 'We need to change the translation before the approval, is that okay with you or do we need to talk to the others first?', de: 'Wir müssen die Übersetzung vor der Freigabe ändern. Ist das okay oder müssen wir erst mit den anderen sprechen?', a: ['e1d', 'e1b'], schnell: true },
+    { en: 'We need to change the translation. Is that okay?', de: 'Wir müssen die Übersetzung ändern. Ist das okay?', a: ['e5d', 'e7b'] },
+    { en: 'Okay, thanks. Talk to you later.', de: 'Okay, danke. Bis später.', a: ['e8h', 'e8a'] } ] },
+  { id: 'frist', titel: 'Frist verschieben', sub: 'Ein Land braucht mehr Zeit für die Übersetzung.', turns: [
+    { en: 'Good morning. We need more time for the translation. Is that possible?', de: 'Guten Morgen. Wir brauchen mehr Zeit für die Übersetzung. Geht das?', a: ['e5a', 'e5d'] },
+    { en: 'Can we have two more weeks?', de: 'Können wir zwei Wochen mehr bekommen?', a: ['e5g', { en: 'I will ask and come back to you.', de: 'Ich frage nach und melde mich bei dir.', laut: 'Ai wil ask änd kam bäck tu ju.' }] },
+    { en: 'Great. Can we talk again tomorrow?', de: 'Super. Können wir morgen noch mal sprechen?', a: ['e7c', 'e7b'] },
+    { en: 'Perfect. Thank you!', de: 'Perfekt. Danke!', a: ['e8h', 'e8a'] } ] }
+];
