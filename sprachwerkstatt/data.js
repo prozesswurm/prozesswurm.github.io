@@ -169,3 +169,25 @@ const DIALOGE = [
     { en: 'Great. Can we talk again tomorrow?', de: 'Super. Können wir morgen noch mal sprechen?', a: ['e7c', 'e7b'] },
     { en: 'Perfect. Thank you!', de: 'Perfekt. Danke!', a: ['e8h', 'e8a'] } ] }
 ];
+
+/* Lektionen: je 2 Sätze, 4 Lektionen pro Etappe */
+const LEKTIONEN = [
+  ['Wenn ein Wort fehlt', 'e1a', 'e1b'], ['Zeit gewinnen', 'e1c', 'e1d'], ['Zeigen und ehrlich sein', 'e1e', 'e1f'], ['Geduld und Ausweg', 'e1g', 'e1h'],
+  ['Begrüßen', 'e2a', 'e2b'], ['Dich vorstellen', 'e2c', 'e2d'], ['Das Thema nennen', 'e2e', 'e2f'], ['Ablauf und Start', 'e2g', 'e2h'],
+  ['Was ersetzt wird', 'e3a', 'e3b'], ['Kapitel zeigen', 'e3c', 'e3d'], ['Was neu ist', 'e3e', 'e3f'], ['Wo es steht', 'e3g', 'e3h'],
+  ['Prüfen lassen', 'e4a', 'e4b'], ['Fristen nennen', 'e4c', 'e4d'], ['Freigabe und Übersetzung', 'e4e', 'e4f'], ['Wer ist zuständig?', 'e4g', 'e4h'],
+  ['Gute Frage!', 'e5a', 'e5b'], ['Nachfragen', 'e5c', 'e5d'], ['Später antworten', 'e5e', 'e5f'], ['Nachschauen und ergänzen', 'e5g', 'e5h'],
+  ['Danke für die Frage', 'e6a', 'e6b'], ['Was fehlt noch?', 'e6c', 'e6d'], ['Link und Antwort', 'e6e', 'e6f'], ['Verspätet antworten', 'e6g', 'e6h'],
+  ['Hörst du mich?', 'e7a', 'e7b'], ['Termin finden', 'e7c', 'e7d'], ['Bildschirm teilen', 'e7e', 'e7f'], ['Zusammenfassen', 'e7g', 'e7h'],
+  ['Danke sagen', 'e8a', 'e8b'], ['Wie es weitergeht', 'e8c', 'e8d'], ['Meinung sagen', 'e8e', 'e8f'], ['Gut verabschieden', 'e8g', 'e8h']
+].map((x, i) => ({ id: 'l' + (i + 1), n: i + 1, e: Math.floor(i / 4) + 1, t: x[0], s: [x[1], x[2]] }));
+
+const ABZEICHEN = ['Rettungs-Profi', 'Gastgeber', 'Kapitel-Kenner', 'Fristen-Fuchs', 'Nachfrage-Meister', 'Chat-Champion', 'Call-Kapitän', 'Abschluss-Ass'];
+
+/* Aussprache-Ecke: Laute, die für Deutsche schwer sind */
+const AUSSPRACHE = [
+  { id: 'th1', titel: 'Weiches th', wie: 'Zungenspitze locker zwischen die Zähne, dann summen. Klingt fast wie ein weiches „d“.', worte: ['the', 'this', 'that', 'then'], s: ['e2a', 'e3a', 'e1b', 'e4f'] },
+  { id: 'th2', titel: 'Hartes th', wie: 'Zungenspitze zwischen die Zähne, dann nur Luft pusten. Kein „s“ und kein „f“.', worte: ['thanks', 'three', 'thank you'], s: ['e2b', 'e3e', 'e8a'] },
+  { id: 'w', titel: 'Das englische w', wie: 'Lippen rund machen wie bei „u“, dann öffnen. Nicht wie das deutsche „w“ mit den Zähnen.', worte: ['we', 'work', 'week', 'will', 'what'], s: ['e8d', 'e7c', 'e5e', 'e1a'] },
+  { id: 'end', titel: 'Endungen hörbar machen', wie: 'Die letzten Buchstaben deutlich sprechen. „send“ endet mit einem weichen „d“, „need“ auch.', worte: ['send', 'need', 'find', 'mean'], s: ['e1h', 'e6h', 'e3g', 'e5c'] }
+];

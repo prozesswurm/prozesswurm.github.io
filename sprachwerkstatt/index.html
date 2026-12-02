@@ -174,7 +174,7 @@ audio{width:100%;margin:8px 0}
 /* Listen und Felder */
 .list{display:grid;gap:8px}
 .item{display:flex;gap:10px;align-items:center;background:var(--surface);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow);border:0;width:100%;text-align:left;color:var(--fg)}
-.item>span{flex:1}
+.item>span{flex:1}.item>.badge{flex:none}
 .item small{display:block}
 .pp{width:40px;height:40px;border-radius:50%;border:0;background:var(--worm);color:#fff;display:grid;place-items:center;flex:none}
 .pp .ico{width:18px;height:18px}
@@ -240,11 +240,92 @@ details.faq div{padding:0 16px 14px}
 .src{font-size:.85em}
 .src a{color:var(--worm-ink)}
 @media (max-width:380px){.quick{gap:8px}.qt small{display:none}.stat b{font-size:1.5rem}}
+
+/* Version 2: Lektionen, Übungen, Feier */
+.sprite{position:absolute}
+body.zu{overflow:hidden}
+.mt0{margin-top:0}.mt4{margin-top:4px}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt24{margin-top:24px}.mb0{margin-bottom:0}
+.mitte{text-align:center;justify-content:center}.flex1{flex:1}.nowrap{flex-wrap:nowrap!important;align-items:flex-start}
+.gross0{font-size:1.25em;font-weight:700;margin:0}.spick{font-size:1.5em;font-weight:700;line-height:1.35;margin:0}
+textarea.niedrig{min-height:70px}textarea.hoch{min-height:320px}
+details.klappe{padding:12px 16px}details.klappe summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.seitentitel{margin:4px 0 12px}.zw{margin:20px 0 8px;font-size:1rem;color:var(--muted)}
+.f.hell,.f.hell small{color:#fff}
+.hero .vorschau{font-weight:700;font-size:1.05em;opacity:1;background:rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.bar.grau{background:var(--sunk)}.bar.grau i{background:var(--worm)}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:700;box-shadow:var(--shadow)}
+.chip .ico{width:16px;height:16px;color:var(--worm)}
+.etappe{border-top:1px solid var(--line);padding:14px 0 6px}.etappe:first-of-type{border-top:0}
+.et-kopf{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.et-n{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;background:var(--sunk);flex:none}
+.etappe.fertig .et-n{background:var(--worm);color:#fff}
+.et-t{flex:1;display:flex;flex-direction:column}.et-t small{color:var(--muted);font-size:.85rem}
+.badge .ico{width:14px;height:14px;vertical-align:-2px;margin-right:3px}
+.lk-reihe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 4px}
+.lk{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:4px 0;color:var(--fg)}
+.lk-k{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.1rem;background:var(--sunk);border:3px solid transparent}
+.lk.ok .lk-k{background:var(--worm);color:#fff}.lk.jetzt .lk-k{background:var(--worm-soft);color:var(--worm-ink);border-color:var(--worm)}
+.lk-t{font-size:.72rem;line-height:1.2;text-align:center;color:var(--muted)}
+.lk.jetzt .lk-t{color:var(--worm-ink);font-weight:700}
+.linkbtn{background:none;border:0;color:var(--worm-ink);font-weight:700;text-decoration:underline;padding:8px 0;min-height:40px;display:inline-flex;gap:6px;align-items:center}
+.linkbtn .ico{width:16px;height:16px}
+.quick.zwei{grid-template-columns:repeat(2,minmax(0,1fr))}
+ol.liste{padding-left:22px;margin:0}ol.liste li{margin:0 0 8px}
+.card.lila{background:var(--kuddel-soft)}.card.gruen{background:var(--worm-soft)}
+.orden{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.orden-k{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:var(--muted);font-size:.72rem;text-align:center;line-height:1.2;padding:4px 0}
+.orden-i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--sunk);font-family:var(--display);font-weight:800}
+.orden-k.hat{color:var(--fg);font-weight:700}.orden-k.hat .orden-i{background:var(--gold-soft);color:var(--gold);box-shadow:0 0 0 3px var(--gold)}
+.tage{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));gap:3px;margin:8px 0 4px}.tage i{height:14px;border-radius:4px;background:var(--sunk)}.tage i.an{background:var(--worm)}
+.lg-g{background:var(--worm)}.lg-k{background:var(--kuddel)}
+.chart.klein{height:100px}
+.row>h3{flex:1 1 180px}
+.fort{flex:1;display:flex;gap:10px;align-items:center}.fort .bar{flex:1;margin:0}.fort small{font-weight:700;color:var(--muted);white-space:nowrap}
+#fort-i{width:0;transition:width .3s}
+.bar2-t{flex:1;font-family:var(--display)}
+.sheet{display:flex;flex-direction:column}
+.sheet #sb{flex:1;width:100%;padding-bottom:24px}
+.aktion{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));z-index:3}
+.aktion>*{max-width:608px;margin-left:auto;margin-right:auto}
+.aktion .rate{margin:0}
+.btn.gross{min-height:56px;font-size:1.08rem}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opt{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:14px 16px;min-height:56px;text-align:left;font-size:1.02em;color:var(--fg);box-shadow:var(--shadow)}
+.opt[lang=en]{font-weight:700}
+.opt.richtig{border-color:var(--worm);background:var(--worm-soft);color:var(--worm-ink)}
+.opt.falsch{border-color:var(--kuddel);background:var(--kuddel-soft);opacity:.75}
+.opt:disabled{cursor:default}
+.hoerknopf{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:90px;border:0;border-radius:20px;background:var(--worm);color:#fff;font-weight:800;font-size:1.1rem;margin:10px 0 4px}
+.hoerknopf .ico{width:34px;height:34px}
+.zaehler{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:60px;border:2px dashed var(--worm);border-radius:16px;background:var(--surface);font-weight:800;color:var(--worm-ink);margin:12px 0}
+.zaehler.voll{border-style:solid;background:var(--worm-soft)}
+.pkt{display:flex;gap:6px}.pkt i{width:14px;height:14px;border-radius:50%;background:var(--sunk);border:2px solid var(--worm)}.pkt i.an{background:var(--worm)}
+.bs.luecke{background:var(--gold-soft);color:var(--gold);border:2px dashed var(--gold);min-width:64px}
+.bs.neutral{background:var(--sunk);color:var(--fg);cursor:pointer;border:0}
+.bs.leer{min-width:48px}
+.de.gross{font-size:1.3em;font-weight:700}
+.feier{text-align:center;margin-top:8px;position:relative;z-index:1}
+.feier-img{width:170px;height:auto;margin:0 auto}
+.feier h2{font-size:1.7rem;margin-top:8px}
+.abz-neu{display:flex;gap:14px;align-items:center;text-align:left;background:var(--gold-soft);border:2px solid var(--gold);border-radius:18px;padding:14px 16px;margin:14px 0}
+.abz-neu .ico{width:44px;height:44px;color:var(--gold);flex:none}
+.abz-neu span{display:flex;flex-direction:column}.abz-neu b{font-family:var(--display);font-size:1.2rem}
+.konfetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.konfetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 2.6s ease-in forwards}
+.konfetti i.k0{background:#2E9A43}.konfetti i.k1{background:#7A4BB4}.konfetti i.k2{background:#F2C94C}.konfetti i.k3{background:#86E294}.konfetti i.k4{background:#C7A9F0}.konfetti i.k5{background:#E8833A}
+.konfetti i:nth-child(1){left:0%;animation-delay:0.00s;transform:rotate(0deg)}.konfetti i:nth-child(2){left:37%;animation-delay:0.12s;transform:rotate(29deg)}.konfetti i:nth-child(3){left:74%;animation-delay:0.24s;transform:rotate(58deg)}.konfetti i:nth-child(4){left:11%;animation-delay:0.36s;transform:rotate(87deg)}.konfetti i:nth-child(5){left:48%;animation-delay:0.48s;transform:rotate(116deg)}.konfetti i:nth-child(6){left:85%;animation-delay:0.60s;transform:rotate(145deg)}.konfetti i:nth-child(7){left:22%;animation-delay:0.72s;transform:rotate(174deg)}.konfetti i:nth-child(8){left:59%;animation-delay:0.84s;transform:rotate(203deg)}.konfetti i:nth-child(9){left:96%;animation-delay:0.00s;transform:rotate(232deg)}.konfetti i:nth-child(10){left:33%;animation-delay:0.12s;transform:rotate(261deg)}.konfetti i:nth-child(11){left:70%;animation-delay:0.24s;transform:rotate(290deg)}.konfetti i:nth-child(12){left:7%;animation-delay:0.36s;transform:rotate(319deg)}.konfetti i:nth-child(13){left:44%;animation-delay:0.48s;transform:rotate(348deg)}.konfetti i:nth-child(14){left:81%;animation-delay:0.60s;transform:rotate(377deg)}.konfetti i:nth-child(15){left:18%;animation-delay:0.72s;transform:rotate(406deg)}.konfetti i:nth-child(16){left:55%;animation-delay:0.84s;transform:rotate(435deg)}.konfetti i:nth-child(17){left:92%;animation-delay:0.00s;transform:rotate(464deg)}.konfetti i:nth-child(18){left:29%;animation-delay:0.12s;transform:rotate(493deg)}.konfetti i:nth-child(19){left:66%;animation-delay:0.24s;transform:rotate(522deg)}.konfetti i:nth-child(20){left:3%;animation-delay:0.36s;transform:rotate(551deg)}.konfetti i:nth-child(21){left:40%;animation-delay:0.48s;transform:rotate(580deg)}.konfetti i:nth-child(22){left:77%;animation-delay:0.60s;transform:rotate(609deg)}.konfetti i:nth-child(23){left:14%;animation-delay:0.72s;transform:rotate(638deg)}.konfetti i:nth-child(24){left:51%;animation-delay:0.84s;transform:rotate(667deg)}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+@media (prefers-reduced-motion:reduce){.konfetti{display:none}}
+mark{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 2px;font-weight:800}
+.item-t{flex:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:0;background:none;padding:0;color:var(--fg)}
+.lead{font-size:1.05em}
+.zurueck{margin:12px 0 0}.zurueck a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.9rem}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <p style="margin:12px 0 0"><a href="../" style="color:var(--muted);text-decoration:none;font-weight:700;font-size:.9rem">← prozesswurm.de</a></p>
+  <p class="zurueck"><a href="../">← prozesswurm.de</a></p>
   <header class="top">
     <img src="../lernwerkstatt/wurm.png" alt="Der Prozesswurm" width="64" height="58">
     <div class="t">
@@ -256,18 +337,18 @@ details.faq div{padding:0 16px 14px}
     <button class="iconbtn" id="b-set" aria-label="Einstellungen"><svg class="ico"><use href="#i-aa"/></svg></button>
   </header>
   <main id="view" aria-live="polite"><p class="muted">Die Sprachwerkstatt lädt …</p></main>
-  <p class="legal">Testphase. Ein Übungswerkzeug, kein Ersatz für Lerntherapie. Dein Stand bleibt in diesem Browser, ohne Konto und ohne Cookies. Figuren: Prozesswurm und Doktor Kuddelmuddel, Bilder mit KI erstellt.<br><a href="#hilfe">Hilfe</a> · <a href="../impressum/">Impressum</a> · <a href="../datenschutz/#sprachwerkstatt">Datenschutz</a></p>
+  <p class="legal">Testpilot. Ein Übungswerkzeug, kein Ersatz für Lerntherapie. Dein Stand bleibt in diesem Browser, ohne Konto und ohne Cookies. Figuren: Prozesswurm und Doktor Kuddelmuddel, Bilder mit KI erstellt.<br><a href="#hilfe">Hilfe</a> · <a href="../impressum/">Impressum</a> · <a href="../datenschutz/#sprachwerkstatt">Datenschutz</a></p>
 </div>
 <nav class="tabs" aria-label="Bereiche"><div class="in">
   <a href="#lernen" data-v="lernen"><svg class="ico"><use href="#i-buch"/></svg>Lernen</a>
-  <a href="#ueben" data-v="ueben"><svg class="ico"><use href="#i-karten"/></svg>Üben</a>
+  <a href="#entdecken" data-v="entdecken"><svg class="ico"><use href="#i-karten"/></svg>Entdecken</a>
   <a href="#notfall" data-v="notfall" class="k"><svg class="ico"><use href="#i-boje"/></svg>Notfall</a>
   <a href="#stand" data-v="stand"><svg class="ico"><use href="#i-person"/></svg>Mein Stand</a>
 </div></nav>
 <div id="sheet" class="sheet" hidden role="dialog" aria-modal="true"></div>
 <div id="toast" class="toast" hidden role="status"></div>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg width="0" height="0" class="sprite" aria-hidden="true">
  <symbol id="i-buch" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></symbol>
  <symbol id="i-karten" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></symbol>
  <symbol id="i-boje" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></symbol>
@@ -294,9 +375,14 @@ details.faq div{padding:0 16px 14px}
  <symbol id="i-kopfhoerer" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></symbol>
  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
  <symbol id="i-stift" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></symbol>
+ <symbol id="i-flamme" viewBox="0 0 24 24"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></symbol>
+ <symbol id="i-schatz" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 13h18M5 9V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v2M11 13v3h2v-3"/></symbol>
+ <symbol id="i-orden" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M8.5 9.5L6 3h4l2 4 2-4h4l-2.5 6.5M12 11.5l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 13.8l2-.3z"/></symbol>
+ <symbol id="i-mund" viewBox="0 0 24 24"><path d="M3 12c3-4 6-5 9-3 3-2 6-1 9 3-3 5-6 6-9 6s-6-1-9-6z"/><path d="M3 12h18"/></symbol>
  <symbol id="i-atmen" viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></symbol>
 </svg>
 <script src="data.js"></script>
+<script src="audio.js"></script>
 <script src="app.js"></script>
 <script data-goatcounter="https://prozesswurm.goatcounter.com/count" async src="/assets/js/zaehlen.js"></script>
 </body>
