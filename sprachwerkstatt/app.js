@@ -17,7 +17,7 @@ const LAENDER = ['Polen', 'Tschechien', 'der Slowakei', 'Rumänien', 'Bulgarien'
 
 /* ---------- Zustand ---------- */
 const KEY = 'sprechwerkstatt-v1';
-const DEF = { v: 1, upd: 0, start: null, name: '', set: { perDay: 2, size: 'normal', weit: 'nein', laut: 'ja', farben: 'ja', voice: 'buttery', rate: 0.95, theme: '' }, cards: {}, heute: { d: '', n: 0 }, days: [], diary: [], weekly: [], own: [], lekt: {}, abz: {} };
+const DEF = { v: 1, upd: 0, start: null, name: '', set: { perDay: 2, size: 'normal', weit: 'nein', laut: 'ja', farben: 'ja', voice: 'buttery', rate: 0.95, theme: '' }, cards: {}, heute: { d: '', n: 0 }, days: [], diary: [], weekly: [], own: [], lekt: {}, abz: {}, erin: '' };
 const merge = o => { const s = JSON.parse(JSON.stringify(DEF)); if (o && typeof o === 'object') { for (const k of Object.keys(DEF)) if (o[k] !== undefined) s[k] = o[k]; s.set = Object.assign({}, DEF.set, o.set || {}); } return s; };
 let S = (() => { try { const r = localStorage.getItem(KEY); if (r) return merge(JSON.parse(r)); } catch (e) { } return merge(null); })();
 let DB = null, UID = null, dbBusy = false, dbAgain = false, saveT = null;
@@ -309,6 +309,7 @@ function vNotfall() {
     const s = typeof it === 'string' ? byId(it) : null; const en = s ? enOf(s) : it.en, de = s ? fill(s.de) : it.de, laut = s ? fill(s.laut) : it.laut;
     return `<button class="nfb" data-say="${esc(en)}" data-slow="1"><span><b lang="en">${esc(en)}</b><small class="muted">${esc(de)}</small><span class="laut"><b>SO KLINGT ES</b><span>${esc(laut)}</span></span></span><span class="pp">${ico('play')}</span></button>`;
   }).join('')}</section>`).join('')}
+  <section class="card gruen"><b>Den Tag entlasten</b><p class="mt4">Leg vor und nach dem Englischtermin etwas Leichtes in den Kalender. Wer anstrengende und leichte Aufgaben abwechselt, hat weniger Stress. Das rät auch der Bundesverband Legasthenie.</p></section>
   <section class="card"><div class="row"><span><b>Spickzettel für deinen Termin</b><br><small>Deine eigenen Sätze groß, zum Ablesen im Termin.</small></span><button class="btn sec" data-act="spick">Öffnen</button></div></section>`;
 }
 
@@ -342,9 +343,17 @@ function vStand() {
   <div class="legend"><span><i class="lg-g"></i>vorbereitet oder Chat</span><span><i class="lg-k"></i>spontan</span></div>
   <p><b>Stress im Schnitt:</b> erste 3 Termine ${avg(diary.slice(0, 3))}, letzte 3 Termine ${avg(diary.slice(-3))}</p>` : '<p class="muted">Noch keine Termine eingetragen.</p>'}</section>
   ${wks.length ? `<section class="card"><h3>Sicherheit pro Woche</h3><div class="chart klein">${wks.map(x => `<button class="vorb" data-h="${x.v * 10}" data-week="${x.w}" aria-label="Woche ${x.w}: ${x.v}"></button>`).join('')}</div><div class="chart-x">${wks.map(x => `<span>W${x.w}</span>`).join('')}</div></section>` : ''}
+  ${erinKarte()}
   <section class="card"><h3>Bericht und Sicherung</h3><p class="muted">${esc(speicher)}</p>
   <div class="row"><button class="btn" data-act="bericht">Pilotbericht</button><button class="btn sec" data-act="sicherung">Sicherung</button></div></section>
   ${feedbackKarte()}`;
+}
+function erinKarte(kurz) {
+  const z = ['07', '08', '12', '18', '20'];
+  const knoepfe = `<div class="zeiten">${z.map(h => `<a class="btn ${S.erin === h ? '' : 'sec'}" href="erinnerung-${h}.ics" data-erin="${h}">${+h} Uhr</a>`).join('')}</div>`;
+  if (kurz) return `<section class="card gruen mt16"><h3>Morgen wieder?</h3><p>Lass dich jeden Tag erinnern. Tipp auf eine Uhrzeit, dann „Hinzufügen“.</p>${knoepfe}</section>`;
+  return `<section class="card"><h3>Tägliche Erinnerung</h3><p>${S.erin ? `Eingerichtet für ${+S.erin} Uhr. Ändern? Neue Zeit wählen und den alten Termin im Kalender löschen.` : 'Dein Handy erinnert dich jeden Tag. Tipp auf eine Uhrzeit, dann „Hinzufügen“.'}</p>${knoepfe}
+  <p class="muted mt8">Ohne Anmeldung, ohne Cookies. Es ist ein normaler Kalendertermin, der sich täglich wiederholt. Abstellen: Termin im Kalender löschen.</p></section>`;
 }
 function feedbackKarte() {
   return `<section class="card gruen"><h3>Sag uns, wie es läuft</h3><p>Die Sprachwerkstatt ist ein Testpilot. Jede Rückmeldung macht sie besser. Was hilft dir, was fehlt, wo hakt es?</p>
@@ -378,9 +387,18 @@ function vHilfe() {
   ${faq('Ich höre nichts', 'Auf dem iPhone: Stell den Schalter an der Seite auf laut und dreh die Lautstärke hoch. Die Sätze sind als Tonaufnahmen gespeichert und sollten überall spielen. Hilft das nicht, schreib uns an ' + FEEDBACK_MAIL + '.')}
   ${faq('Was ist die Lautschrift?', '„SO KLINGT ES“ zeigt den Satz so, wie ein Deutscher ihn lesen würde. Das ist eine Krücke, kein Ersatz fürs Anhören. „dh“ und „th“ heißen: Zungenspitze kurz zwischen die Zähne. In den Einstellungen (Aa) kannst du sie ausblenden.')}
   ${faq('Warum diese Schrift und so viel Abstand?', 'Die Schrift Atkinson Hyperlegible ist für gute Lesbarkeit gebaut. Wichtiger als die Schrift sind Abstände zwischen Buchstaben, Wörtern und Zeilen. Unter „Aa“ stellst du größere Schrift und weite Abstände ein.')}
+  ${faq('Wie werde ich ans Üben erinnert?', 'Unter Mein Stand, Tägliche Erinnerung, wählst du eine Uhrzeit. Dein Handy legt dann einen Kalendertermin an, der sich jeden Tag wiederholt und dich mit einem Hinweis erinnert. Dafür brauchst du kein Konto und keine Cookies. Abstellen: den Termin im Kalender löschen.')}
   ${faq('Wo liegen meine Daten?', WEB ? 'Nur in diesem Browser auf deinem Gerät. Es gibt kein Konto, nichts geht an uns. Unter Mein Stand, Sicherung, kannst du alles kopieren und wieder einspielen.' : 'Wenn du in Claude angemeldet bist, in deinem privaten Bereich dieser Seite. Den sieht niemand sonst. Sonst nur in diesem Browser.')}
   ${WEB ? faq('Was passiert bei „Sprich und prüfe“?', 'Dafür nutzt die Sprachwerkstatt die Spracherkennung deines Browsers. Je nach Gerät schickt dein Browser deine Stimme dafür an Apple oder Google. Das passiert nur, wenn du die Funktion antippst und einmal zustimmst.') : ''}
+  ${faq('Darf ich Firmeninhalte eintragen?', 'Lieber nicht. Schreib in Notizen und eigene Sätze nur allgemeine Dinge, keine Namen, Zahlen oder internen Themen. Auch der Ratgeber des Bundesverbands Legasthenie warnt davor, sensible Daten in KI-Werkzeuge einzugeben, solange der Datenschutz nicht geklärt ist.')}
+  ${faq('Warum genau so üben?', 'Kurz und jeden Tag, mit Wiederholungen in wachsenden Abständen, und mit Hören, Sprechen und Sehen zugleich. Genau das empfiehlt der Ratgeber des Bundesverbands Legasthenie für Erwachsene (Seite 38). Die Sprachwerkstatt überträgt es aufs Englischsprechen.')}
   ${faq('Ersetzt das eine Lerntherapie?', 'Nein. Die Sprachwerkstatt ist ein Übungswerkzeug und ein Testpilot. Beratung für Erwachsene mit Legasthenie gibt es beim Bundesverband Legasthenie und Dyskalkulie (bvl-legasthenie.de).')}
+  <section class="card lila"><h3>Hilfe außerhalb der App</h3><p>Der Bundesverband Legasthenie und Dyskalkulie berät Erwachsene, auch zum Beruf.</p><ul class="hilfeliste">
+   <li><a href="tel:+4915792517046">Beratungstelefon 01579 2517046</a><br><small class="muted">Di 10 bis 12 und 18 bis 20 Uhr, Mi 10 bis 12 Uhr</small></li>
+   <li><a href="mailto:erwachsene@bvl-legasthenie.de">erwachsene@bvl-legasthenie.de</a></li>
+   <li><a href="https://www.bvl-legasthenie.de/veranstaltungen-kursangebote.html" target="_blank" rel="noopener">Online-Austausch für Erwachsene, viermal im Jahr</a></li>
+   <li><a href="https://www.bvl-legasthenie.de/images/ratgeber/Erwachsene_Leg_Dysk.pdf" target="_blank" rel="noopener">Ratgeber für Erwachsene (PDF, kostenlos)</a></li>
+  </ul></section>
   <section class="card src"><h3>Quellen</h3><ul>
    ${src('International Dyslexia Association: Multisensory Structured Language Teaching', 'https://ak.dyslexiaida.org/wp-content/uploads/sites/35/2016/10/Multisensory_Structured_Language_Teaching_Fact_Sheet_11-03-08.pdf')}
    ${src('Nijakowska: Mehrsinnig strukturiertes Fremdsprachenlernen bei Legasthenie', 'https://doi.org/10.1007/978-3-319-00044-2_14')}
@@ -391,6 +409,7 @@ function vHilfe() {
    ${src('Studie: Shadowing und Sprechangst', 'https://jurnal.unissula.ac.id/index.php/elitation/article/view/48145')}
    ${src('Dyslexia Scotland: Legasthenie-freundliche Textgestaltung', 'https://dyslexiascotland.org.uk/dyslexia-friendly-typed-formats')}
    ${src('Bundesverband Legasthenie und Dyskalkulie', 'https://www.bvl-legasthenie.de')}
+   ${src('BVL: Legasthenie und Dyskalkulie im Erwachsenenalter (Ratgeber, S. 37 und 38)', 'https://www.bvl-legasthenie.de/images/ratgeber/Erwachsene_Leg_Dysk.pdf')}
    <li>Tonaufnahmen erzeugt mit Piper, Stimme aus dem Sprachkorpus LibriTTS (CC BY 4.0)</li>
   </ul></section>
   ${feedbackKarte()}`;
@@ -554,7 +573,7 @@ function lFeier() {
   <h2>${lk ? 'Lektion geschafft!' : 'Geschafft!'}</h2><p class="muted">${lk ? esc(lk.t) : ''}</p>
   <div class="chiprow mitte"><span class="chip">${ico('schatz')}${L.ids.length} ${L.ids.length === 1 ? 'Satz' : 'Sätze'} gelernt</span><span class="chip">${ico('check')}${L.fehler ? L.fehler + '× neu probiert' : 'Ohne Fehlversuch'}</span><span class="chip">${ico('flamme')}${serie()} ${serie() === 1 ? 'Tag' : 'Tage'} in Folge</span></div>
   ${neuAbz ? `<div class="abz-neu">${ico('orden')}<span><small>Neues Abzeichen</small><b>${esc(ABZEICHEN[neuAbz - 1])}</b><small>Etappe ${neuAbz} komplett</small></span></div>` : ''}
-  <p>Morgen kommen die Sätze zum ersten Mal zurück. Dann sitzen sie fester.</p></div>${figuren(S.days.length + 1)}`,
+  <p>Morgen kommen die Sätze zum ersten Mal zurück. Dann sitzen sie fester.</p></div>${S.erin ? figuren(S.days.length + 1) : erinKarte(true)}`,
     next && lk ? `<div class="row"><button class="btn sec" data-act="zu">Fertig</button><button class="btn" data-act="lektion" data-l="${next.id}">Nächste Lektion</button></div>` : `<div class="row">${due ? `<button class="btn" data-act="wiederholen">Jetzt ${due} wiederholen</button>` : ''}<button class="btn sec" data-act="zu">Fertig</button></div>`);
 }
 
@@ -950,6 +969,8 @@ function wahl(a, o, onOk) {
   }
 }
 document.addEventListener('click', async ev => {
+  const ea = ev.target.closest && ev.target.closest('a[data-erin]');
+  if (ea) { S.erin = ea.dataset.erin; save(); return; }
   const say = ev.target.closest('[data-say]');
   if (say) { ev.preventDefault(); speak(say.dataset.say, !!say.dataset.slow, say); return; }
   const et = ev.target.closest('[data-et]'); if (et) { etappeSheet(+et.dataset.et); return; }
