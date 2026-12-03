@@ -17,7 +17,7 @@ const LAENDER = ['Frankreich', 'Spanien', 'Italien', 'Schweden', 'den Niederland
 
 /* ---------- Zustand ---------- */
 const KEY = 'sprechwerkstatt-v1';
-const DEF = { v: 1, mig: 0, upd: 0, start: null, name: '', set: { perDay: 2, size: 'normal', weit: 'nein', laut: 'ja', farben: 'ja', voice: 'buttery', rate: 0.95, theme: '', deAus: 'nein', rollen: 'nein' }, cards: {}, heute: { d: '', n: 0 }, days: [], diary: [], weekly: [], own: [], lekt: {}, abz: {}, erin: '', stolper: {}, ziel: { t: '', d: '' }, drill: { d: '', n: 0, von: 0 } };
+const DEF = { v: 1, mig: 0, upd: 0, start: null, name: '', set: { perDay: 2, size: 'normal', weit: 'nein', laut: 'ja', farben: 'ja', voice: 'buttery', rate: 0.95, theme: '', deAus: 'nein', rollen: 'nein' }, cards: {}, heute: { d: '', n: 0 }, days: [], diary: [], weekly: [], own: [], lekt: {}, abz: {}, erin: '', stolper: {}, ziel: { t: '', d: '' }, drill: { d: '', n: 0, von: 0 }, mission: { d: '', id: '', ok: null, n: 0, gefragt: false } };
 const merge = o => { const s = JSON.parse(JSON.stringify(DEF)); if (o && typeof o === 'object') { for (const k of Object.keys(DEF)) if (o[k] !== undefined) s[k] = o[k]; s.set = Object.assign({}, DEF.set, o.set || {}); } return s; };
 let S = (() => { try { const r = localStorage.getItem(KEY); if (r) return merge(JSON.parse(r)); } catch (e) { } return merge(null); })();
 let DB = null, UID = null, dbBusy = false, dbAgain = false, saveT = null;
@@ -268,7 +268,7 @@ function vLernen() {
   if (!S.start) {
     hero = `<section class="hero"><div class="tag"><b>TESTPILOT</b> FÜR LEGASTHENIE UND DYSGRAMMATISMUS</div>
       <h2>Willkommen in der Sprachwerkstatt</h2>
-      <p>Business-Englisch in kurzen Lektionen. Jede Lektion hat zwei ganze Sätze, die du hörst, nachsprichst, zusammenlegst und aus dem Kopf abrufst. Ohne Grammatikregeln, ohne Vokabellisten.</p>
+      <p>Englisch sprechen, Satz für Satz. Ohne Grammatikregeln, ohne Vokabellisten.</p>
       <label class="f hell" for="w-name">Wie heißt du? <small>(nur für deinen Vorstellungssatz)</small></label>
       <input type="text" id="w-name" autocomplete="given-name" value="${esc(S.name)}" placeholder="Vorname">
       <button class="bigbtn mt12" data-act="start">Erste Lektion starten ${ico('play')}</button></section>`;
@@ -289,7 +289,7 @@ function vLernen() {
   const brauch = !S.start ? '' : `<section class="card brauch"><h2>Was brauchst du gerade?</h2><div class="quick zwei">
     ${K('wiederholen', 'karten', 'Wiederholen', due ? due + ' Sätze fällig' : 'Gerade nichts fällig', due ? ' heiss' : '')}
     ${K('drill', 'boje', 'Notfall-Training', S.drill.d === today() ? 'Heute geschafft' : '1 Minute', S.drill.d === today() ? '' : ' heiss')}
-    ${K('spick', 'zettel', 'Gleich ein Termin', 'Spickzettel')}
+    ${new Date().getHours() >= 19 || new Date().getHours() < 5 ? K('nacht', 'kopfhoerer', 'Gute-Nacht-Runde', '3 Minuten zuhören', ' heiss') : K('spick', 'zettel', 'Gleich ein Termin', 'Spickzettel')}
     ${K('stolper', 'lampe', 'Stolpersätze', st ? st + ' zum Nachüben' : 'Gerade keine')}
     </div></section>`;
   const FARBEN = 8;
@@ -298,7 +298,7 @@ function vLernen() {
   const zw = zielWochen();
   const zielHtml = !S.start ? '' : S.ziel.t ? `<button class="zielband" data-act="ziel">${ico('ziel')}<span>${esc(S.ziel.t)}${zw !== null ? `<br><small>${zw === 0 ? 'Es ist so weit. Du schaffst das.' : 'Noch ' + zw + (zw === 1 ? ' Woche' : ' Wochen')}</small>` : ''}</span></button>`
     : `<button class="zielband" data-act="ziel">${ico('ziel')}<span>Wofür übst du? Setz dir ein Ziel mit Datum.</span></button>`;
-  return hero + zielHtml + brauch + weg;
+  return hero + zielHtml + (S.start ? missionHtml() : '') + brauch + weg;
 }
 
 function vEntdecken() {
@@ -314,6 +314,7 @@ function vEntdecken() {
   <h3 class="zw">Sprechen üben</h3>
   <div class="quick zwei">
     ${T('drill', 'boje', 'Notfall-Training', '1 Minute unter Druck')}
+    ${T('nacht', 'kopfhoerer', 'Gute-Nacht-Runde', 'Nur zuhören')}
     ${T('stolper', 'lampe', 'Meine Stolpersätze', stolperIds().length ? stolperIds().length + ' Sätze zum Nachüben' : 'Gerade keine')}
     ${T('gespraech', 'chat', 'Gespräch üben', 'Ein Kollege fragt, du antwortest laut', ' k')}
     ${T('hoer', 'kopfhoerer', 'Nachsprechen', 'Hören und sofort mitsprechen')}
@@ -340,10 +341,13 @@ function vNotfall() {
   return `<h2 class="seitentitel">Notfallkoffer</h2>
   <button class="drillkarte" data-act="drill">${ico('boje')}<span><b>Notfall-Training</b><small>1 Minute · ${S.drill.d === today() ? 'heute geschafft' : 'heute noch offen'}</small></span>${ico('play')}</button>
   <section class="card lila"><div class="row"><span><b>1 Minute ruhig atmen</b><br><small>4 Sekunden ein, 6 Sekunden aus. Langes Ausatmen bremst den Puls.</small></span><button class="btn k" data-act="atmen">${ico('atmen')}Start</button></div></section>
-  ${NOTFALL.map(g => `<section class="card nf"><h3>${ico(g.ico)}${esc(g.titel)}</h3>${g.items.map(it => {
+  ${NOTFALL.map(g => `<section class="card nf"><h3>${ico(g.ico)}${esc(g.titel)}</h3><p class="zeichen">${ico('hand')}Zeichen: ${esc(g.zeichen)}</p>${g.items.map(it => {
     const s = typeof it === 'string' ? byId(it) : null; const en = s ? enOf(s) : it.en, de = s ? fill(s.de) : it.de, laut = s ? fill(s.laut) : it.laut;
     return `<button class="nfb" data-say="${esc(en)}" data-slow="1"><span><b lang="en">${esc(en)}</b><small class="muted">${esc(de)}</small><span class="laut"><b>SO KLINGT ES</b><span>${esc(laut)}</span></span></span><span class="pp">${ico('play')}</span></button>`;
   }).join('')}</section>`).join('')}
+  <section class="card ohrwurm"><h3>${ico('mund')}Ohrwurm</h3><p class="muted mt0">Die fünf wichtigsten Rettungssätze im Takt. Zweimal: erst langsam, dann normal. Sprich mit.</p>
+  <div class="ow-text" lang="en">${OHRWURM.map(id => `<p class="ow-zeile" data-ow="${id}">${esc(enOf(byId(id)))}</p>`).join('')}</div>
+  <div class="row"><button class="btn" data-act="ohrwurm">${ico('play')}Mitsprechen</button><button class="btn sec" data-act="ohrwurm-text">Text für Suno</button></div></section>
   <section class="card gruen"><b>Den Tag entlasten</b><p class="mt4">Leg vor und nach dem Englischtermin etwas Leichtes in den Kalender. Wer anstrengende und leichte Aufgaben abwechselt, hat weniger Stress. Das rät auch der Bundesverband Legasthenie.</p></section>
   <section class="card"><div class="row"><span><b>Spickzettel für deinen Termin</b><br><small>Deine eigenen Sätze groß, zum Ablesen im Termin.</small></span><button class="btn sec" data-act="spick">Öffnen</button></div></section>`;
 }
@@ -371,6 +375,7 @@ function vStand() {
   <div class="tage" aria-label="Übungstage der letzten 4 Wochen">${last28.map(d => `<i class="${S.days.includes(d) ? 'an' : ''}" title="${deDate(d)}"></i>`).join('')}</div>
   <small class="muted">Letzte 4 Wochen. Grün = geübt.</small>
   <p class="muted mt8">Pro Woche hast du ${RUHETAGE} Ruhetage. An diesen Tagen reißt deine Serie nicht.${S.start ? ' Diese Woche noch frei: ' + ruheFrei() + '.' : ''}</p></section>
+  ${S.mission.n ? `<section class="card"><b>${S.mission.n} ${S.mission.n === 1 ? 'Mission' : 'Missionen'} geschafft</b><p class="muted mt0">So oft hast du einen Satz im echten Leben benutzt.</p></section>` : ''}
   <section class="card"><div class="row"><h3>Dein Ziel</h3><button class="btn sec" data-act="ziel">${ico('ziel')}${S.ziel.t ? 'Ändern' : 'Festlegen'}</button></div>
   <p class="muted">${S.ziel.t ? esc(S.ziel.t) + (S.ziel.d ? ' · bis ' + deDate(S.ziel.d) : '') : 'Noch kein Ziel. Zum Beispiel: Erster Kick-off auf Englisch.'}</p></section>
   ${S.start && !wk ? `<section class="card gruen"><h3>Wochen-Check Woche ${w}</h3><p>Wie sicher fühlst du dich gerade beim Englischsprechen?</p><div class="scale" data-scale="weekly">${Array.from({ length: 10 }, (_, i) => `<button data-v="${i + 1}" aria-pressed="false">${i + 1}</button>`).join('')}</div><small class="muted">1 = gar nicht · 10 = ganz sicher</small></section>` : ''}
@@ -415,6 +420,13 @@ function vHilfe() {
   <h3 class="zw">Die Übungen</h3>
   ${faq('Neuer Satz', 'Du hörst den Satz, siehst ihn in farbigen Bausteinen, liest die deutsche Bedeutung und die Aussprachehilfe „So klingt es“.')}
   ${faq('Nachsprechen', 'Erst hörst du das Vorbild. Dann tippst du auf „Sprechen“ und sagst den Satz laut. Danach hörst du deine Stimme und gleich danach das Vorbild. So merkst du selbst, wo es noch anders klingt. Die Aufnahme bleibt auf deinem Gerät und wird nicht gespeichert.')}
+  ${faq('Ausblenden', 'Du sprichst den Satz, dann verschwindet ein Baustein. Du sprichst ihn wieder ganz, auch die Lücke. Am Ende sagst du ihn ohne Vorlage. Bei jeder Runde musst du weniger lesen. So lernen Schauspieler ihre Texte.')}
+  ${faq('Takt', 'Der Knopf „Takt“ klopft den Satz vor: laute Klicks für die betonten Wörter, leise für die kleinen. Klopf mit, dann sprich. Englisch lebt vom Rhythmus.')}
+  ${faq('Tausch den Teil', 'Ein Baustein wechselt, du sagst den neuen Satz laut. Danach hörst du das Vorbild. So lernst du einen Satzbau für viele Fälle.')}
+  ${faq('Handzeichen', 'Jede Gruppe im Notfallkoffer hat ein kleines Zeichen, zum Beispiel Hand hinters Ohr für „Can you say that again?“. Übst du Zeichen und Satz zusammen, hilft das Zeichen im Termin beim Erinnern. Im Notfall-Training kommt manchmal nur das Zeichen.')}
+  ${faq('Mission heute', 'Jeden Tag ein Satz, den du einmal im echten Leben sagst. Am nächsten Tag fragt die App, ob es geklappt hat.')}
+  ${faq('Gute-Nacht-Runde', 'Abends ein paar Minuten nur zuhören. Schlaf festigt, was du kurz davor wiederholt hast.')}
+  ${faq('Ohrwurm', 'Die wichtigsten Rettungssätze im Takt zum Mitsprechen. Mit „Text für Suno“ kannst du daraus einen eigenen Song machen.')}
   ${faq('Sag es auf Englisch', 'Hier deckst du erst auf, wenn du den Satz laut versucht hast. Abrufen aus dem Kopf ist das, was einen Satz wirklich festigt. Auch ein falscher Versuch hilft.')}
   ${faq('Aufwärmen', 'Jede Lektion beginnt mit bis zu vier Sätzen, die heute wieder dran sind. Erst Altes festigen, dann Neues lernen.')}
   ${faq('Notfall-Training', 'Ein Kollege spricht schnell oder du sollst sofort etwas sagen. Du hast vier Sekunden für einen Rettungssatz, laut. Danach siehst du passende Sätze. Eine Minute am Tag reicht.')}
@@ -475,7 +487,7 @@ function setSheet(html, aktion) {
   dyn(sheet);
 }
 function setAktion(html) { const ak = $('#ak', sheet); if (!ak) return; ak.innerHTML = html; ak.hidden = !html; }
-function closeSheet() { aufnahmeStopp(); micAus(); N = null; L = null; R = null; G = null; D = null; Q = null; stopSpeak(); hoerStop = true; atemStop = true; if (curDict) { try { DICT.stop(); } catch (e) { } } sheet.hidden = true; sheet.innerHTML = ''; document.body.classList.remove('zu'); render(); }
+function closeSheet() { sheet.classList.remove('nachtmodus'); aufnahmeStopp(); micAus(); N = null; L = null; R = null; G = null; D = null; Q = null; stopSpeak(); hoerStop = true; atemStop = true; if (curDict) { try { DICT.stop(); } catch (e) { } } sheet.hidden = true; sheet.innerHTML = ''; document.body.classList.remove('zu'); render(); }
 const weiterBtn = (txt = 'Weiter', an = true) => `<button class="btn full gross" data-act="weiter"${an ? '' : ' disabled'}>${txt}</button>`;
 
 /* ---------- Satzkarte, Etappe, Listen ---------- */
@@ -510,7 +522,7 @@ function etappeSheet(n) {
 let L = null;
 const TYP = {
   neu: ['ohr', 'Hören'], sprechen: ['mic', 'Nachsprechen'], quiz: ['ohr', 'Was heißt das?'], finden: ['ohr', 'Welcher Satz?'],
-  legen: ['muster', 'Satz legen'], luecke: ['stift', 'Was fehlt?'], muster: ['muster', 'Ein Teil wechselt'], farbe: ['frage', 'Wo ist'], abrufen: ['frage', 'Sag es auf Englisch'], warm: ['flamme', 'Von gestern: sag es auf Englisch']
+  legen: ['muster', 'Satz legen'], luecke: ['stift', 'Was fehlt?'], muster: ['muster', 'Ein Teil wechselt'], farbe: ['frage', 'Wo ist'], abrufen: ['frage', 'Sag es auf Englisch'], warm: ['flamme', 'Von gestern: sag es auf Englisch'], ausblenden: ['mic', 'Ausblenden: sag den Satz'], mtausch: ['muster', 'Tausch den Teil und sag es']
 };
 const nurFloskeln = s => s.c.every(x => x[1] === 'f');
 function andere(s, n) { const pool = SENT.filter(x => x.id !== s.id && x.e === s.e).concat(shuffle(SENT.filter(x => x.e !== s.e))); return shuffle(pool.slice(0, 7)).slice(0, n); }
@@ -519,10 +531,10 @@ function bauSchritte(ids) {
   if (ids.length === 2) {
     const [a, b] = ids, A = byId(a), B = byId(b);
     st.push({ t: 'neu', id: a }, { t: 'sprechen', id: a }, { t: 'neu', id: b }, { t: 'sprechen', id: b }, { t: 'quiz', id: a }, { t: 'legen', id: a });
-    st.push(nurFloskeln(B) ? { t: 'finden', id: b } : { t: 'luecke', id: b }, { t: 'finden', id: nurFloskeln(B) ? a : b });
+    st.push(nurFloskeln(B) ? { t: 'finden', id: b } : { t: 'luecke', id: b }, { t: 'ausblenden', id: a });
     const mu = A.muster ? a : (B.muster ? b : null);
     st.push(mu ? { t: 'muster', id: mu } : { t: 'farbe', id: nurFloskeln(B) ? a : b });
-    st.push({ t: 'legen', id: b }, { t: 'abrufen', id: a }, { t: 'abrufen', id: b });
+    st.push({ t: 'ausblenden', id: b }, { t: 'abrufen', id: a }, { t: 'abrufen', id: b });
   } else {
     for (const id of ids) { const s = byId(id); st.push({ t: 'neu', id }, { t: 'sprechen', id }, { t: 'legen', id }); if (!nurFloskeln(s)) st.push({ t: 'luecke', id }); st.push({ t: 'abrufen', id }); }
   }
@@ -556,7 +568,7 @@ const sprechDauer = en => Math.min(12000, 3000 + en.split(' ').length * 700);
 const pause = ms => new Promise(r => setTimeout(r, ms));
 const leiseKnopf = () => `<button class="rund" data-act="leise" aria-pressed="${LEISE}"><span>${ico('micaus')}</span>${LEISE ? 'Mikro an' : 'Ohne Mikro'}</button>`;
 const meineKnopf = url => url ? `<button class="rund" data-act="meine"><span>${ico('person')}</span>Du</button>` : '';
-function entsperren() { $$('[data-sperre]', sheet).forEach(b => { let n = 3; const t = () => { if (!b.isConnected) return; if (n <= 0) { b.disabled = false; b.innerHTML = b.dataset.sperre; return; } b.textContent = 'Erst laut versuchen … ' + n; n--; setTimeout(t, 1000); }; t(); }); }
+function entsperren() { $$('[data-sperre]', sheet).forEach(b => { let n = 3; const t = () => { if (!b.isConnected) return; if (n <= 0) { b.disabled = false; b.innerHTML = b.dataset.sperre; return; } b.textContent = 'Erst laut sagen · ' + n; n--; setTimeout(t, 1000); }; t(); }); }
 const sperrKnopf = (act, txt) => `<button class="btn full gross" data-act="${act}" data-sperre="${esc(txt)}" disabled>${esc(txt)}</button>`;
 async function abrufAufnahme(ctx) {
   // ctx: { get: () => state object, en, show: () => void, rerender: () => void }
@@ -569,9 +581,24 @@ async function abrufAufnahme(ctx) {
   if (url) { await spieleDatei(url); await pause(250); }
   if (ctx.get() === o) speak(en, false);
 }
+/* Takt: betonte Wörter groß, Funktionswörter klein (Satzbetonung auf Wortebene) */
+const KLEINWORT = new Set('a an the to of for in on at is are am be was were i you we it me my your our us he she they them his her its and or but so if as by with from that this these those can could will would do does did have has had not just there here than then let'.split(' '));
+function taktWorte(en) { return fill(en).replace(/[.,!?…“”„"]/g, '').split(/\s+/).filter(Boolean).map(w => ({ w, stark: !KLEINWORT.has(w.toLowerCase().replace(/'.*$/, '')) })); }
+let AC = null;
+function tick(t, stark) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = stark ? 880 : 560; g.gain.setValueAtTime(stark ? .35 : .15, AC.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, AC.currentTime + t + (stark ? .16 : .08)); o.connect(g).connect(AC.destination); o.start(AC.currentTime + t); o.stop(AC.currentTime + t + .2); } catch (e) { } }
+async function taktSpielen(en) {
+  const box = $('#takt', sheet); if (!box) return; box.hidden = false;
+  const ws = taktWorte(en), sp = $$('span', box); let t = 0;
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') await AC.resume(); } catch (e) { }
+  ws.forEach((w, i) => { tick(t, w.stark); setTimeout(() => { sp.forEach(x => x.classList.remove('an')); if (sp[i]) sp[i].classList.add('an'); }, t * 1000); t += w.stark ? .5 : .3; });
+  await pause(t * 1000 + 400); sp.forEach(x => x.classList.remove('an'));
+  await speak(en, true);
+}
+const taktHtml = en => `<div class="takt" id="takt" hidden lang="en">${taktWorte(en).map(w => `<span class="${w.stark ? 'st' : ''}"><i></i>${esc(w.w)}</span>`).join('')}</div>`;
 function rundRow(en, o = {}) {
   const b = (attr, ic, t, cls = '') => `<button class="rund${cls}" ${attr}><span>${ico(ic)}</span>${t}</button>`;
   let h = b(`data-say="${esc(en)}"`, 'play', 'Anhören') + (o.auf ? '' : b(`data-say="${esc(en)}" data-slow="1"`, 'langsam', 'Langsam'));
+  if (o.takt) h += b(`data-act="takt" data-en="${esc(en)}"`, 'flamme', 'Takt');
   if (o.de) h += b(`data-act="de-toggle" aria-pressed="${S.set.deAus === 'ja' ? 'false' : 'true'}"`, 'uebers', 'Deutsch');
   if (o.klang && o.s && (o.s.laut || o.s.tip)) h += b(`data-act="klang" aria-pressed="${S.set.laut === 'ja'}"`, 'mund', 'Klang');
   if (o.url) h += meineKnopf(o.url);
@@ -597,7 +624,7 @@ function lRender() {
   const sc = L.st[L.i], s = byId(sc.id), en = enOf(s);
   let h = '', ak = weiterBtn(), auto = false;
   if (sc.t === 'neu') {
-    h = kopf('neu') + sitHtml() + `${satzHtml(s)}${deTr(s)}${klangBox(s)}${rundRow(en, { de: 1, klang: 1, s })}`;
+    h = kopf('neu') + sitHtml() + `${satzHtml(s)}${taktHtml(en)}${deTr(s)}${klangBox(s)}${rundRow(en, { takt: 1, de: 1, klang: 1, s })}`;
     auto = true;
   } else if (sc.t === 'sprechen') {
     if (!L.sp) { L.sp = 'bereit'; auto = !LEISE; }
@@ -639,7 +666,17 @@ function lRender() {
     <p class="de">${esc(fill(s.de))}</p>${L.ok ? '' : opts(L.sub.o, 'wahl')}`;
     ak = weiterBtn('Weiter', L.ok);
   } else if (sc.t === 'muster') {
-    h = kopf('muster') + musterHtml(s);
+    const mu = s.muster; if (!L.sub) L.sub = { k: 0 };
+    const k = Math.min(L.sub.k, mu.vars.length - 1), alt = { ...s, c: s.c.map((x, j) => j === mu.slot ? [mu.vars[k], x[1]] : x) };
+    h = kopf('mtausch') + `<div class="punkte">${mu.vars.map((v, i) => `<i class="${i < L.sub.k ? 'an' : ''}"></i>`).join('')}</div>${satzHtml(alt, { hl: mu.slot })}<p class="de">${esc(mu.de[k] && mu.de[0] && fill(s.de).includes(fill(mu.de[0])) ? fill(s.de).replace(fill(mu.de[0]), fill(mu.de[k])) : (mu.de[k] ? '… ' + fill(mu.de[k]) : fill(s.de)))}</p>${rundRow(enOf(alt))}`;
+    ak = L.ok ? weiterBtn() : `<button class="btn full gross" data-act="mt-gesagt" data-en="${esc(enOf(alt))}">${ico('mic')}Gesagt</button>`;
+  } else if (sc.t === 'ausblenden') {
+    if (!L.sub) { let o = shuffle(s.c.map((x, i) => i)); L.sub = { o, h: 0 }; }
+    const n = s.c.length, weg = new Set(L.sub.o.slice(0, L.sub.h));
+    h = kopf('ausblenden') + `<div class="punkte">${Array.from({ length: n + 1 }, (_, i) => `<i class="${i < L.sub.h || L.ok ? 'an' : ''}"></i>`).join('')}</div>
+    <div class="satz" lang="en">${s.c.map((x, i) => weg.has(i) && !L.ok ? `<span class="bs ${x[1]} weg-bs">${esc(fill(x[0]))}</span>` : `<span class="bs ${x[1]}">${esc(fill(x[0]))}<u>${esc(ROLES[x[1]].de)}</u></span>`).join('')}</div>
+    <p class="de">${esc(fill(s.de))}</p>${L.ok ? rundRow(en) : `<p class="sprechinfo">${L.sub.h === 0 ? 'Sag den ganzen Satz laut.' : L.sub.h >= n ? 'Jetzt ganz aus dem Kopf.' : 'Sag ihn wieder ganz, auch die Lücken.'}</p>`}`;
+    ak = L.ok ? weiterBtn() : `<button class="btn full gross" data-act="ab-gesagt">${ico('mic')}Gesagt</button>`;
   } else if (sc.t === 'farbe') {
     const roles = [...new Set(s.c.map(x => x[1]))], ziel = roles.includes('t') ? 't' : roles.find(r => r !== 'f') || roles[0];
     h = kopfTipp('farbe', `<span class="bs mini ${ziel}">${esc(ROLES[ziel].de)}</span><span>?</span>`) + (L.ok ? `<div class="mitrollen">${satzHtml(s)}</div>` :
@@ -668,7 +705,8 @@ async function sprechRunde() {
 /* Notfall-Training: schnelle Lage, drei Sekunden, Rettungssatz laut */
 let N = null, drillT = null;
 function drillStart() {
-  N = { q: shuffle(DRILL).slice(0, 5), i: 0, ok: 0 };
+  const zr = shuffle(NOTFALL.map((g, i) => ({ g: i, cue: 'Dein Zeichen: ' + g.zeichen, en: '', zeichen: 1 }))).slice(0, 2);
+  N = { q: shuffle(shuffle(DRILL).slice(0, 3).concat(zr)), i: 0, ok: 0 };
   openSheet('', '', `<div class="fort"><div class="bar grau"><i id="fort-i"></i></div><small id="fort-t"></small></div>`);
   drillRunde();
 }
@@ -691,7 +729,7 @@ function drillAuf() {
   if (!N || N.auf) return; clearTimeout(drillT); N.auf = true; stopSpeak();
   const d = N.q[N.i], g = NOTFALL[d.g];
   const items = g.items.map(it => { const x = typeof it === 'string' ? byId(it) : null; return x ? { en: enOf(x), de: fill(x.de) } : it; });
-  setSheet(`<div class="fokus drill"><div class="step">${ico(g.ico)}<span>${esc(g.titel)}</span></div><p class="drill-lage klein">${esc(d.cue)}</p>
+  setSheet(`<div class="fokus drill"><div class="step">${ico(g.ico)}<span>${esc(g.titel)}</span></div><p class="drill-lage klein">${esc(d.cue)}</p><p class="zeichen mitte">${ico('hand')}Zeichen: ${esc(g.zeichen)}</p>
     <div class="list">${items.map(it => `<button class="item nfb" data-say="${esc(it.en)}"><span><b lang="en">${esc(it.en)}</b><small class="muted">${esc(it.de)}</small></span><span class="pp">${ico('play')}</span></button>`).join('')}</div></div>`,
     `<div class="rate zwei"><button class="r1" data-act="drill-rate" data-r="1">Nochmal</button><button class="r3" data-act="drill-rate" data-r="3">${ico('check')}War parat</button></div>`);
 }
@@ -699,6 +737,43 @@ function drillEnde() {
   markDay(); S.drill = { d: today(), n: N.ok, von: N.q.length }; save();
   setSheet(`<div class="feier">${konfetti()}<img src="../lernwerkstatt/wurm-full.png" alt="Der Prozesswurm freut sich" class="feier-img" width="840" height="764"><h2>${N.ok} von ${N.q.length} sofort parat</h2><p>Jeden Tag eine Minute. So sitzt der Rettungssatz, wenn es zählt.</p></div>`,
     `<div class="row"><button class="btn sec" data-act="zu">Fertig</button><button class="btn" data-act="drill">Noch eine Runde</button></div>`);
+}
+/* Tagesmission: ein gelernter Satz, einmal im echten Leben sagen */
+function missionHeute() {
+  const gel = SENT.filter(x => seen(x.id) && !enOf(x).includes('{name}')); if (!gel.length) return null;
+  if (S.mission.d !== today()) {
+    const alt = S.mission.d && S.mission.id && !S.mission.gefragt ? { ...S.mission } : null;
+    let h = 0; for (const ch of today()) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    S.mission = { d: today(), id: gel[h % gel.length].id, ok: null, n: S.mission.n || 0, gefragt: false, alt: alt ? alt.id : '' }; save();
+  }
+  return S.mission;
+}
+function missionHtml() {
+  const m = missionHeute(); if (!m) return '';
+  if (m.alt && !m.gefragt) { const a = byId(m.alt); if (a) return `<section class="card mission"><b>Mission von gestern</b><p class="mt4" lang="en">„${esc(enOf(a))}“</p><p class="muted mt0">Hast du den Satz einmal im echten Leben gesagt?</p><div class="row"><button class="btn sec" data-act="mission" data-ok="0">Nein</button><button class="btn" data-act="mission" data-ok="1">${ico('check')}Ja</button></div></section>`; }
+  const s = byId(m.id);
+  return `<section class="card mission"><div class="row"><span><b>Mission heute</b><br><span lang="en" class="mission-en">„${esc(enOf(s))}“</span><br><small class="muted">Einmal im echten Leben sagen: im Auto, zu Siri, im Chat.</small></span><button class="pp" data-say="${esc(enOf(s))}" aria-label="Anhören">${ico('play')}</button></div></section>`;
+}
+/* Gute-Nacht-Runde: nur zuhören, ruhig, vor dem Schlafen */
+function nachtSheet() {
+  const ids = [...stolperIds(), ...dueIds(), ...SENT.filter(x => seen(x.id)).map(x => x.id)].filter((v, i, a) => a.indexOf(v) === i).slice(0, 8);
+  if (!ids.length) { toast('Lern erst ein paar Sätze. Dann gibt es eine Gute-Nacht-Runde.'); return; }
+  openSheet(`<div class="nacht" id="nacht"><p class="muted">Gute-Nacht-Runde · nur zuhören</p><div id="n-satz"></div></div>`, 'Gute Nacht');
+  sheet.classList.add('nachtmodus');
+  setAktion(`<button class="btn sec full" data-act="nacht-stopp">Beenden</button>`);
+  (async () => { hoerStop = false;
+    for (let k = 0; k < ids.length && !hoerStop; k++) { const s = byId(ids[k]), b = $('#n-satz', sheet); if (!b) return;
+      b.innerHTML = `<p class="n-en" lang="en">${esc(enOf(s))}</p><p class="n-de">${esc(fill(s.de))}</p><p class="muted">${k + 1} von ${ids.length}</p>`;
+      await speak(enOf(s), true); if (hoerStop) return; await pause(1800); if (hoerStop) return; await speak(enOf(s), false); if (hoerStop) return; await pause(2500); }
+    const b = $('#n-satz', sheet); if (b && !hoerStop) b.innerHTML = '<p class="n-en">Gute Nacht.</p><p class="n-de">Dein Kopf übt jetzt im Schlaf weiter.</p>'; hoerStop = true; })();
+}
+/* Ohrwurm: Rettungssätze im Takt zum Mitsprechen, Text für einen eigenen Song */
+function ohrwurmText() { return 'Prozesswurm Ohrwurm (Rettungssätze)\n\n' + OHRWURM.map(id => enOf(byId(id))).join('\n') + '\n\n' + OHRWURM.map(id => enOf(byId(id))).join('\n') + '\n\nStil: fröhlicher Mitsing-Pop, langsam, sehr deutliche Aussprache, 90 BPM, jede Zeile einmal gesungen und einmal gesprochen'; }
+async function ohrwurmSpielen() {
+  hoerStop = false;
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') await AC.resume(); } catch (e) { }
+  for (let r = 0; r < 2 && !hoerStop; r++) for (const id of OHRWURM) { if (hoerStop) return; const el = $(`[data-ow="${id}"]`); $$('.ow-zeile').forEach(x => x.classList.remove('an')); if (el) el.classList.add('an'); for (let i = 0; i < 4; i++) tick(i * .4, i === 0); await pause(1600); await speak(enOf(byId(id)), r === 0); await pause(700); }
+  $$('.ow-zeile').forEach(x => x.classList.remove('an')); hoerStop = true;
 }
 function abrufAktion(o) {
   if (LEISE || !kannAufnehmen()) return `<div class="sprechleiste">${kannAufnehmen() ? leiseKnopf() : ''}${sperrKnopf(o === L ? 'zeigen' : 'w-zeigen', 'Aufdecken')}</div>`;
@@ -917,7 +992,7 @@ function spickSheet() {
 /* ---------- Gesprächspartner ---------- */
 let G = null;
 function gespraechSheet() {
-  const gef = `<h3 class="mt16">Geführte Gespräche</h3><p class="muted">Ein Kollege aus einem anderen Land fragt. Du antwortest laut auf Englisch. Danach zeigt dir die Sprachwerkstatt zwei passende Antworten zum Vergleichen.</p>
+  const gef = `<h3 class="mt16">Geführte Gespräche</h3><p class="muted">Ein Kollege aus einem anderen Team fragt. Du antwortest laut auf Englisch. Danach zeigt dir die Sprachwerkstatt zwei passende Antworten zum Vergleichen.</p>
   <div class="list mt8">${DIALOGE.map(z => `<button class="item" data-act="d-start" data-z="${z.id}"><span><b>${esc(z.titel)}</b><small class="muted">${esc(z.sub)} · ${z.turns.length} Fragen</small></span><i class="chev"></i></button>`).join('')}</div>`;
   const ki = SAMPLE ? `<h3 class="mt24">Freies Gespräch mit dem KI-Kollegen</h3><p class="muted">Er spricht einfaches Englisch und korrigiert dich nie. Er sagt deinen Satz nur einmal richtig zurück.</p>
   <label class="f" for="g-land">Der Kollege kommt aus</label><select id="g-land">${LAENDER.map(l => `<option>${esc(l)}</option>`).join('')}</select>
@@ -1182,6 +1257,14 @@ document.addEventListener('click', async ev => {
     case 'drill-auf': drillAuf(); break;
     case 'drill-rate': { if (+a.dataset.r === 3) N.ok++; N.i++; drillRunde(); break; }
     case 'leise': LEISE = !LEISE; lRender(); break;
+    case 'takt': taktSpielen(a.dataset.en); break;
+    case 'ab-gesagt': { const s = byId(L.st[L.i].id); if (L.sub.h >= s.c.length) { L.ok = true; lRender(); speak(enOf(s), false); } else { L.sub.h++; lRender(); } break; }
+    case 'mt-gesagt': { const i0 = L.i, en = a.dataset.en; a.disabled = true; await speak(en, false); if (!L || L.i !== i0) break; const mu = byId(L.st[L.i].id).muster; L.sub.k++; if (L.sub.k >= mu.vars.length) L.ok = true; lRender(); break; }
+    case 'mission': { S.mission.ok = a.dataset.ok === '1'; if (S.mission.ok) S.mission.n = (S.mission.n || 0) + 1; S.mission.gefragt = true; save(); render(); toast(S.mission.ok ? 'Stark. Genau so kommt Englisch in den Alltag.' : 'Kein Problem. Heute gibt es eine neue Mission.'); break; }
+    case 'nacht': nachtSheet(); break;
+    case 'nacht-stopp': hoerStop = true; stopSpeak(); closeSheet(); break;
+    case 'ohrwurm': ohrwurmSpielen(); break;
+    case 'ohrwurm-text': { const t = ohrwurmText(); try { await navigator.clipboard.writeText(t); toast('Text kopiert. In Suno einfügen.'); } catch (e) { toast('Kopieren ging nicht. Text steht im Feld.'); } break; }
     case 'klang': S.set.laut = S.set.laut === 'ja' ? 'nein' : 'ja'; save(); applySet(); $$('[data-act="klang"]', sheet).forEach(b => b.setAttribute('aria-pressed', S.set.laut === 'ja')); break;
     case 'de-toggle': S.set.deAus = S.set.deAus === 'ja' ? 'nein' : 'ja'; save(); applySet(); $$('[data-act="de-toggle"]', sheet).forEach(b => b.setAttribute('aria-pressed', S.set.deAus === 'ja' ? 'false' : 'true')); break;
     case 'de-zeig': if (S.set.deAus === 'ja') { a.classList.toggle('tr'); } break;

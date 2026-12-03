@@ -107,12 +107,12 @@ const SENT = [
 
 /* Notfallkoffer: Verweise auf Sätze oder eigene Zeilen */
 const NOTFALL = [
-  { titel: 'Ich verstehe nicht', ico: 'ohr', items: ['e1b', 'e1d', { en: "Sorry, I didn't catch that.", de: 'Entschuldigung, das habe ich nicht mitbekommen.', laut: 'ßorri, ai didnt kätsch dhät.' }, { en: 'What do you mean by that?', de: 'Was meinst du damit?', laut: 'Wot du ju mien bai dhät?' }, 'e5f'] },
-  { titel: 'Mir fehlt ein Wort', ico: 'frage', items: ['e1a', { en: 'How do you say that in English?', de: 'Wie sagt man das auf Englisch?', laut: 'Hau du ju ßej dhät in Inglisch?' }, "e1e", { en: "It's like …", de: 'Es ist so ähnlich wie …', laut: 'Its laik …' }, { en: 'I mean …', de: 'Ich meine …', laut: 'Ai mien …' }] },
-  { titel: 'Zeit gewinnen', ico: 'uhr', items: ['e1c', { en: "Good question. Let me think.", de: 'Gute Frage. Lass mich kurz nachdenken.', laut: 'Gud kwestschen. Let mi think.' }, 'e5d', 'e5g'] },
-  { titel: 'Der Ausweg', ico: 'tuer', items: ['e1h', 'e5e', { en: 'Can I write it in the chat?', de: 'Kann ich es in den Chat schreiben?', laut: 'Kän ai rait it in dhe tschät?' }, { en: 'Can we come back to that later?', de: 'Können wir später darauf zurückkommen?', laut: 'Kän wi kam bäck tu dhät lejta?' }, 'e7b'] },
-  { titel: 'Technik hakt', ico: 'kamera', items: ['e7a', 'e7f', { en: "You're on mute.", de: 'Du bist stummgeschaltet.', laut: 'Jor on mjut.' }, { en: 'I will call you back.', de: 'Ich rufe dich zurück.', laut: 'Ai wil kol ju bäck.' }] },
-  { titel: 'Offen sein', ico: 'herz', items: ['e1f', 'e1g', { en: 'English is not my first language.', de: 'Englisch ist nicht meine Muttersprache.', laut: 'Inglisch is not mai förßt länguidsch.' }, { en: "I'm a bit nervous.", de: 'Ich bin etwas nervös.', laut: 'Aim e bit nörwes.' }] }
+  { titel: 'Ich verstehe nicht', ico: 'ohr', zeichen: 'Hand hinters Ohr', items: ['e1b', 'e1d', { en: "Sorry, I didn't catch that.", de: 'Entschuldigung, das habe ich nicht mitbekommen.', laut: 'ßorri, ai didnt kätsch dhät.' }, { en: 'What do you mean by that?', de: 'Was meinst du damit?', laut: 'Wot du ju mien bai dhät?' }, 'e5f'] },
+  { titel: 'Mir fehlt ein Wort', ico: 'frage', zeichen: 'Finger an die Schläfe', items: ['e1a', { en: 'How do you say that in English?', de: 'Wie sagt man das auf Englisch?', laut: 'Hau du ju ßej dhät in Inglisch?' }, "e1e", { en: "It's like …", de: 'Es ist so ähnlich wie …', laut: 'Its laik …' }, { en: 'I mean …', de: 'Ich meine …', laut: 'Ai mien …' }] },
+  { titel: 'Zeit gewinnen', ico: 'uhr', zeichen: 'Zeigefinger hoch: Moment', items: ['e1c', { en: "Good question. Let me think.", de: 'Gute Frage. Lass mich kurz nachdenken.', laut: 'Gud kwestschen. Let mi think.' }, 'e5d', 'e5g'] },
+  { titel: 'Der Ausweg', ico: 'tuer', zeichen: 'Hand zeigt zur Seite', items: ['e1h', 'e5e', { en: 'Can I write it in the chat?', de: 'Kann ich es in den Chat schreiben?', laut: 'Kän ai rait it in dhe tschät?' }, { en: 'Can we come back to that later?', de: 'Können wir später darauf zurückkommen?', laut: 'Kän wi kam bäck tu dhät lejta?' }, 'e7b'] },
+  { titel: 'Technik hakt', ico: 'kamera', zeichen: 'Aufs Handgelenk tippen', items: ['e7a', 'e7f', { en: "You're on mute.", de: 'Du bist stummgeschaltet.', laut: 'Jor on mjut.' }, { en: 'I will call you back.', de: 'Ich rufe dich zurück.', laut: 'Ai wil kol ju bäck.' }] },
+  { titel: 'Offen sein', ico: 'herz', zeichen: 'Hand aufs Herz', items: ['e1f', 'e1g', { en: 'English is not my first language.', de: 'Englisch ist nicht meine Muttersprache.', laut: 'Inglisch is not mai förßt länguidsch.' }, { en: "I'm a bit nervous.", de: 'Ich bin etwas nervös.', laut: 'Aim e bit nörwes.' }] }
 ];
 
 /* Notfall-Training: Auslöser (g = Gruppe im Notfallkoffer), en wird schnell vorgespielt */
@@ -126,6 +126,9 @@ const DRILL = [
   { g: 4, cue: 'Die anderen hören dich nicht.', en: 'Hello? We cannot hear you. I think you are on mute.' },
   { g: 5, cue: 'Der Termin startet. Du bist nervös.', en: 'Hi everyone, let us get started. Who would like to begin?' }
 ];
+
+/* Ohrwurm: die wichtigsten Rettungssätze als Mitsing-Text (Reihenfolge = Liedzeilen) */
+const OHRWURM = ['e1a', 'e1b', 'e1d', 'e1c', 'e1g'];
 
 /* Doktor Kuddelmuddel und der Prozesswurm */
 const KUDDEL = [
