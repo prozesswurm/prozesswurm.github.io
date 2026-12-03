@@ -251,7 +251,7 @@ async function initCaps() {
 /* ---------- Ansichten ---------- */
 const view = $('#view');
 function route() { const r = (location.hash || '#lernen').slice(1) || 'lernen'; return r === 'ueben' ? 'entdecken' : r; }
-function dyn(root) { $$('[data-w]', root).forEach(e => e.style.width = e.dataset.w + '%'); $$('[data-h]', root).forEach(e => e.style.height = e.dataset.h + '%'); }
+function dyn(root) { $$('[data-w]', root).forEach(e => e.style.width = e.dataset.w + '%'); $$('[data-h]', root).forEach(e => e.style.height = e.dataset.h + '%'); $$('[data-left]', root).forEach(e => e.style.left = e.dataset.left + '%'); }
 function render() {
   const r = route();
   $$('nav.tabs a').forEach(a => { if (a.dataset.v === r) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -274,26 +274,31 @@ function vLernen() {
       <button class="bigbtn mt12" data-act="start">Erste Lektion starten ${ico('play')}</button></section>`;
   } else if (next) {
     const s0 = byId(next.s[0]);
-    hero = `<section class="hero"><div class="tag"><b>E${next.e}</b> ETAPPE ${next.e} · LEKTION ${next.n} VON ${LEKTIONEN.length}</div>
+    const etN = LEKTIONEN.filter(l => l.e === next.e), etDone = etN.filter(l => lDone(l.id)).length;
+    hero = `<section class="hero"><div class="hero-top"><span class="hero-badge">${next.e}</span><span class="hero-eyebrow">${doneN ? 'Weiter geht’s' : 'Hier startest du'} · ${esc(ETAPPEN[next.e - 1].title)}</span></div>
       <h2>${esc(next.t)}</h2>
       <p class="vorschau" lang="en">„${esc(enOf(s0))}“</p>
-      ${bar(doneN, LEKTIONEN.length)}
-      <button class="bigbtn" data-act="lektion" data-l="${next.id}">${doneN ? 'Lektion starten' : 'Erste Lektion starten'} ${ico('play')}</button></section>`;
+      <div class="hero-meta"><span>Lektion ${next.n} von ${LEKTIONEN.length}</span><span>6 Minuten</span></div>
+      <div class="hero-bar" role="img" aria-label="Etappe ${next.e}: ${etDone} von 4 geschafft"><i data-w="${Math.round(etDone / 4 * 100)}"></i></div>
+      <button class="bigbtn" data-act="lektion" data-l="${next.id}">${doneN ? 'Weiterlernen' : 'Erste Lektion starten'} →</button></section>`;
   } else {
     hero = `<section class="hero"><div class="tag"><b>${ico('check')}</b> ALLE 32 LEKTIONEN</div><h2>Alles geschafft</h2><p>Jetzt hält das Wiederholen die Sätze frisch. Eigene Sätze für deine Termine legst du unter Entdecken an.</p><button class="bigbtn" data-act="zettel">Eigene Sätze anlegen ${ico('stift')}</button></section>`;
   }
-  const chips = S.start ? `<div class="chiprow"><span class="chip">${ico('flamme')}${serie()} ${serie() === 1 ? 'Tag' : 'Tage'} in Folge</span><span class="chip">${ico('schatz')}${SENT.filter(s => seen(s.id)).length} von ${SENT.length} Sätzen</span><span class="chip">${ico('orden')}${Object.keys(S.abz).length} von 8 Abzeichen</span></div>` : '';
-  const dueHtml = due && S.start ? `<button class="due" data-act="wiederholen"><span class="num">${due}</span><span><b>Wiederholen</b></span><i class="chev"></i></button>` : '';
-  const weg = `<section class="card"><h2>Dein Weg</h2>
-  ${ETAPPEN.map(et => { const ls = LEKTIONEN.filter(l => l.e === et.n), fertig = ls.every(l => lDone(l.id));
-    return `<div class="etappe${fertig ? ' fertig' : ''}"><div class="et-kopf"><span class="et-n">${fertig ? ico('check') : et.n}</span><span class="et-t"><b>${esc(et.title)}</b></span>${S.abz[et.n] ? `<span class="badge g">${ico('orden')}${esc(ABZEICHEN[et.n - 1])}</span>` : ''}<button class="iconbtn klein" data-et="${et.n}" aria-label="Alle Sätze der Etappe ${et.n} anhören">${ico('ohr')}</button></div>
-    <div class="lk-reihe">${ls.map(l => `<button class="lk${lDone(l.id) ? ' ok' : ''}${next && next.id === l.id ? ' jetzt' : ''}" data-act="lektion" data-l="${l.id}" aria-label="Lektion ${l.n}: ${esc(l.t)}${lDone(l.id) ? ', geschafft' : ''}"><span class="lk-k">${lDone(l.id) ? ico('check') : l.n}</span><span class="lk-t">${esc(l.t)}</span></button>`).join('')}</div></div>`; }).join('')}</section>`;
+  const st = stolperIds().length;
+  const K = (act, icon, t, sub, cls = '') => `<button class="qt${cls}" data-act="${act}">${ico(icon)}<b>${t}</b><small>${sub}</small></button>`;
+  const brauch = !S.start ? '' : `<section class="card brauch"><h2>Was brauchst du gerade?</h2><div class="quick zwei">
+    ${K('wiederholen', 'karten', 'Wiederholen', due ? due + ' Sätze fällig' : 'Gerade nichts fällig', due ? ' heiss' : '')}
+    ${K('drill', 'boje', 'Notfall-Training', S.drill.d === today() ? 'Heute geschafft' : '1 Minute', S.drill.d === today() ? '' : ' heiss')}
+    ${K('spick', 'zettel', 'Gleich ein Termin', 'Spickzettel')}
+    ${K('stolper', 'lampe', 'Stolpersätze', st ? st + ' zum Nachüben' : 'Gerade keine')}
+    </div></section>`;
+  const FARBEN = 8;
+  const weg = `<h2 class="section-title">Alle Etappen</h2><div class="ladder">${ETAPPEN.map(et => { const ls = LEKTIONEN.filter(l => l.e === et.n), dn = ls.filter(l => lDone(l.id)).length, hier = next && next.e === et.n;
+    return `<button class="layer${dn === ls.length ? ' fertig' : ''}" data-etappe="${et.n}" data-l="${(et.n - 1) % FARBEN}" aria-label="Etappe ${et.n}: ${esc(et.title)}, ${dn} von ${ls.length} geschafft"><span class="code">${dn === ls.length ? ico('check') : et.n}</span><span class="body"><b>${esc(et.title)}</b><span class="row"><span class="bar wbar"><i data-w="${Math.round(dn / ls.length * 100)}"></i>${hier ? `<img src="../lernwerkstatt/wurm.png" width="26" height="24" alt="" class="bar-worm" data-left="${Math.round(dn / ls.length * 100)}">` : ''}</span><span>${dn} / ${ls.length}</span></span>${S.abz[et.n] ? `<span class="layer-orden">${ico('orden')}</span>` : ''}</span></button>`; }).join('')}</div>`;
   const zw = zielWochen();
   const zielHtml = !S.start ? '' : S.ziel.t ? `<button class="zielband" data-act="ziel">${ico('ziel')}<span>${esc(S.ziel.t)}${zw !== null ? `<br><small>${zw === 0 ? 'Es ist so weit. Du schaffst das.' : 'Noch ' + zw + (zw === 1 ? ' Woche' : ' Wochen')}</small>` : ''}</span></button>`
     : `<button class="zielband" data-act="ziel">${ico('ziel')}<span>Wofür übst du? Setz dir ein Ziel mit Datum.</span></button>`;
-  const st = stolperIds().length;
-  const stolperHtml = st && S.start ? `<button class="due" data-act="stolper"><span class="num">${st}</span><span><b>Meine Stolpersätze</b></span><i class="chev"></i></button>` : '';
-  return hero + zielHtml + chips + dueHtml + stolperHtml + weg;
+  return hero + zielHtml + brauch + weg;
 }
 
 function vEntdecken() {
@@ -400,9 +405,9 @@ function vHilfe() {
   const faq = (q, a) => `<details class="faq"><summary>${q}</summary><div>${a}</div></details>`;
   return `<h2 class="seitentitel">Hilfe</h2>
   <section class="card"><h3>So geht's</h3><ol class="liste mt8">
-   <li><b>Lektion starten.</b> Auf „Lernen“ tippst du auf den großen grünen Knopf. Jede Lektion hat zwei Sätze und etwa zwölf kurze Übungen.</li>
+   <li><b>Lektion starten.</b> Auf „Lernen“ tippst du in der grünen Karte auf „Weiterlernen“. Unter „Alle Etappen“ kannst du jede Etappe öffnen und eine Lektion gezielt wählen. Jede Lektion hat zwei Sätze und etwa zwölf kurze Übungen.</li>
    <li><b>Unten auf „Weiter“.</b> Der Knopf unten führt dich zum nächsten Schritt. Hast du richtig getippt, geht es nach dem Vorlesen von selbst weiter.</li>
-   <li><b>Wiederholen.</b> Gelernte Sätze kommen nach 1, 2, 4, 7, 14 und 30 Tagen zurück. Die gelbe Karte zeigt, wann es so weit ist.</li>
+   <li><b>Wiederholen.</b> Gelernte Sätze kommen nach 1, 2, 4, 7, 14 und 30 Tagen zurück. Unter „Was brauchst du gerade?“ siehst du, wie viele Sätze fällig sind. Jede Lektion beginnt außerdem mit bis zu vier davon.</li>
    <li><b>Entdecken.</b> Dort findest du Gespräche, Hörquiz, Aussprache-Ecke und deinen Sprechzettel für Termine.</li></ol></section>
   <section class="card"><h3>Für wen ist die Sprachwerkstatt?</h3><p>Für Erwachsene mit Legasthenie oder Dysgrammatismus, die Englisch im Beruf sprechen müssen. Und für alle, bei denen Vokabelpauken nie hängen geblieben ist. Keine weitere Vokabel-App: Du lernst ganze Sätze über Hören und Sprechen, Schritt für Schritt.</p></section>
   ${WEB ? `<section class="card"><h3>Als App auf dein Handy</h3><p><b>iPhone:</b> In Safari unten auf Teilen tippen, dann „Zum Home-Bildschirm“.<br><b>Android:</b> In Chrome oben rechts auf die drei Punkte, dann „App installieren“.</p></section>` : ''}
@@ -494,10 +499,11 @@ function listItem(s) {
   return `<div class="item"><button class="pp" data-say="${esc(enOf(s))}" aria-label="Anhören">${ico('play')}</button><button class="item-t" data-satz="${esc(s.id)}"><b lang="en">${esc(enOf(s))}</b><small class="muted">${esc(fill(s.de))}</small></button>${b}</div>`;
 }
 function etappeSheet(n) {
-  const et = ETAPPEN[n - 1], l = SENT.filter(s => s.e === n);
-  openSheet(`<h2 class="mt16">${esc(et.title)}</h2><p class="muted">${esc(et.sub)}${S.abz[n] ? ' · Abzeichen „' + esc(ABZEICHEN[n - 1]) + '“' : ''}</p>
-  <div class="row mt12"><button class="btn sec" data-act="hoer-et" data-n="${n}">${ico('kopfhoerer')}Alle nachsprechen</button></div>
-  <div class="list mt12">${l.map(listItem).join('')}</div>`, 'Etappe ' + n);
+  const et = ETAPPEN[n - 1], ls = LEKTIONEN.filter(l => l.e === n), dn = ls.filter(l => lDone(l.id)).length, next = nextLektion();
+  openSheet(`<div class="lvl-head"><span class="lvl-badge" data-l="${(n - 1) % 8}">${n}</span><div><h2>${esc(et.title)}</h2><p class="muted">${esc(et.sub)} · ${dn} von ${ls.length} geschafft${S.abz[n] ? ' · ' + esc(ABZEICHEN[n - 1]) : ''}</p></div></div>
+  <button class="btn sec full mt8" data-act="hoer-et" data-n="${n}">${ico('kopfhoerer')}Alle Sätze nachsprechen</button>
+  <ol class="pfad">${ls.map(l => { const ok = lDone(l.id), jetzt = next && next.id === l.id;
+    return `<li class="${ok ? 'ok' : ''}${jetzt ? ' jetzt' : ''}"><span class="pf-n">${ok ? ico('check') : l.n}</span><button class="pf-karte" data-act="lektion" data-l="${l.id}"><b>${esc(l.t)}</b><small>${esc(SIT[l.n - 1] || '')}</small><span class="pf-en" lang="en">„${esc(enOf(byId(l.s[0])))}“</span><span class="pf-chips"><span class="chip">6 Min.</span>${jetzt ? '<span class="chip gruen">als Nächstes</span>' : ok ? '<span class="chip gruen">geschafft</span>' : ''}</span></button></li>`; }).join('')}</ol>`, 'Etappe ' + n);
 }
 
 /* ---------- Lektion: abwechselnde Übungen ---------- */
@@ -1138,7 +1144,7 @@ document.addEventListener('click', async ev => {
   if (ea) { S.erin = ea.dataset.erin; save(); return; }
   const say = ev.target.closest('[data-say]');
   if (say) { ev.preventDefault(); speak(say.dataset.say, !!say.dataset.slow, say); return; }
-  const et = ev.target.closest('[data-et]'); if (et) { etappeSheet(+et.dataset.et); return; }
+  const et = ev.target.closest('[data-et],[data-etappe]'); if (et) { etappeSheet(+(et.dataset.et || et.dataset.etappe)); return; }
   const sz = ev.target.closest('[data-satz]'); if (sz) { satzKarte(sz.dataset.satz); return; }
   const entry = ev.target.closest('[data-entry]'); if (entry) { terminSheet(entry.dataset.entry); return; }
   const wkb = ev.target.closest('[data-week]'); if (wkb) { toast(`Woche ${wkb.dataset.week}: Sicherheit ${(S.weekly.find(x => x.w === +wkb.dataset.week) || {}).v}`); return; }
