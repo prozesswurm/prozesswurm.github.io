@@ -1,5 +1,5 @@
 # Meldet neue und geänderte Seiten per IndexNow an Bing und andere Suchen.
-# Bei jedem Push auf main: nur die geänderten Seiten. Von Hand gestartet: alle Seiten aus beiden Sitemaps.
+# Bei jedem Push auf main: nur die geänderten Seiten (aus allen Commits des Pushes). Von Hand gestartet: alle Seiten aus beiden Sitemaps.
 name: IndexNow
 on:
   push:
@@ -13,12 +13,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
       - name: Warten, bis GitHub Pages die neue Fassung zeigt
         run: sleep 120
       - name: Seiten melden
         env:
           ALLE: ${{ github.event_name == 'workflow_dispatch' }}
+          VORHER: ${{ github.event.before }}
         run: |
           python3 - <<'PY'
           import json, os, re, subprocess, urllib.request
@@ -28,7 +29,11 @@ jobs:
           for f in ("sitemap.xml", "lernwerkstatt/sitemap.xml"):
               urls += re.findall(r"<loc>([^<]+)</loc>", open(f, encoding="utf-8").read())
           if os.environ.get("ALLE") != "true":
-              geaendert = subprocess.run(["git", "diff", "--name-only", "HEAD~1", "HEAD"], capture_output=True, text=True).stdout.split()
+              # Alle Commits dieses Pushes, nicht nur den letzten. Fallback: letzter Commit.
+              vorher = os.environ.get("VORHER", "")
+              gibt_es = vorher and set(vorher) != {"0"} and subprocess.run(["git", "cat-file", "-e", vorher + "^{commit}"]).returncode == 0
+              geaendert = subprocess.run(["git", "diff", "--name-only", vorher if gibt_es else "HEAD~1", "HEAD"],
+                                         capture_output=True, text=True).stdout.split()
               def pfad(u):
                   p = u[len(SITE) + 1:]
                   return p + "index.html" if p == "" or p.endswith("/") else p

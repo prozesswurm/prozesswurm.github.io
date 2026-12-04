@@ -811,18 +811,26 @@ def bauen():
     zeilen += ["", "## Montags-Wurm", ""]
     zeilen += [f"- [{a['titel']}]({DOMAIN}montags-wurm/{a['pfad']}/) ({a['datum']}): {a['teaser']}" for a in daten("ausgaben.json")]
     zeilen += ["", "## Optional", "",
-               f"- [Über uns]({DOMAIN}ueber-uns/)", f"- [Datenschutz]({DOMAIN}datenschutz/)",
+               f"- [Über uns]({DOMAIN}ueber-uns/)", f"- [Barrierefreiheit]({DOMAIN}barrierefreiheit/)",
+               f"- [Sprachwerkstatt (App, Testphase)]({DOMAIN}sprachwerkstatt/): Englisch-Übungs-App zur Infoseite Englisch mit Legasthenie",
+               f"- [Datenschutz]({DOMAIN}datenschutz/)",
                *[f"- [{k[1]}]({k[3]}): {k[2]}" for k in KANAELE], ""]
     open(os.path.join(HAUPT, "llms.txt"), "w", encoding="utf-8").write("\n".join(zeilen))
     print("gebaut: robots.txt, llms.txt")
 
     # Seitenverzeichnis für Suchmaschinen
     urls = [(s["pfad"], s["_quelle"]) for s in seiten if not s.get("verstecken") and not s["pfad"].endswith(".html")]
+    # Eigenständige Apps außerhalb von seiten/ (die Lernwerkstatt hat ihre eigene Sitemap)
+    urls += [("sprachwerkstatt/", os.path.join("..", "..", "..", "sprachwerkstatt", "index.html"))]
 
     def geaendert(quelle):
-        """Letzte Änderung der Quelldatei laut Git, sonst heute (für das Feld lastmod)."""
+        """Letzte Änderung der Quelldatei laut Git, sonst heute (für das Feld lastmod).
+        Noch nicht committete Änderungen zählen als heute."""
+        datei = os.path.normpath(os.path.join(QUELLE, quelle))
         try:
-            tag = subprocess.run(["git", "log", "-1", "--format=%cs", "--", os.path.join(QUELLE, quelle)],
+            offen = subprocess.run(["git", "status", "--porcelain", "--", datei],
+                                   cwd=HAUPT, capture_output=True, text=True, check=True).stdout.strip()
+            tag = "" if offen else subprocess.run(["git", "log", "-1", "--format=%cs", "--", datei],
                                  cwd=HAUPT, capture_output=True, text=True, check=True).stdout.strip()
         except (OSError, subprocess.CalledProcessError):
             tag = ""

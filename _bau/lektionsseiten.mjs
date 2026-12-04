@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { execFileSync } from 'node:child_process';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'lernwerkstatt');
 const BASE = 'https://www.prozesswurm.de/lernwerkstatt/';
@@ -173,10 +174,21 @@ ${helpGroups.map(g => `<h2 id="${slug(g)}">${esc(g)}</h2>\n` + help.filter(h => 
 fs.writeFileSync(path.join(ROOT, 'hilfe.html'), helpPage);
 
 // Sitemap und robots.txt
+// lastmod: Tag der letzten echten Änderung laut Git. Nur wenn die Datei gerade neu erzeugt
+// und noch nicht committet ist, gilt heute. So meldet die Sitemap nicht bei jedem Bau alles als neu.
+function lastmod(u) {
+  const rel = path.join('lernwerkstatt', u.slice(BASE.length) || 'index.html');
+  const cwd = path.dirname(ROOT);
+  try {
+    const offen = execFileSync('git', ['status', '--porcelain', '--', rel], { cwd, encoding: 'utf8' }).trim();
+    if (offen) return today;
+    return execFileSync('git', ['log', '-1', '--format=%cs', '--', rel], { cwd, encoding: 'utf8' }).trim() || today;
+  } catch { return today; }
+}
 const urls = [BASE, `${BASE}lektionen.html`, `${BASE}hilfe.html`, ...order.map(id => `${BASE}lektion/${id}.html`)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+${urls.map(u => `  <url><loc>${u}</loc><lastmod>${lastmod(u)}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n`);
