@@ -17,7 +17,7 @@ const LAENDER = ['Frankreich', 'Spanien', 'Italien', 'Schweden', 'den Niederland
 
 /* ---------- Zustand ---------- */
 const KEY = 'sprechwerkstatt-v1';
-const DEF = { v: 1, mig: 0, upd: 0, start: null, name: '', set: { perDay: 2, size: 'normal', weit: 'nein', laut: 'ja', farben: 'ja', voice: 'buttery', rate: 0.95, theme: '', deAus: 'nein', rollen: 'nein' }, cards: {}, heute: { d: '', n: 0 }, days: [], diary: [], weekly: [], own: [], lekt: {}, abz: {}, erin: '', stolper: {}, ziel: { t: '', d: '' }, drill: { d: '', n: 0, von: 0 }, mission: { d: '', id: '', ok: null, n: 0, gefragt: false } };
+const DEF = { v: 1, mig: 0, upd: 0, start: null, name: '', set: { perDay: 2, size: 'normal', weit: 'nein', laut: 'ja', farben: 'ja', voice: 'buttery', rate: 0.95, theme: '', deAus: 'nein', rollen: 'nein' }, cards: {}, heute: { d: '', n: 0 }, days: [], diary: [], weekly: [], own: [], lekt: {}, abz: {}, erin: '', stolper: {}, ziel: { t: '', d: '' }, drill: { d: '', n: 0, von: 0 }, mission: { d: '', id: '', ok: null, n: 0, gefragt: false }, bild: {}, check: null };
 const merge = o => { const s = JSON.parse(JSON.stringify(DEF)); if (o && typeof o === 'object') { for (const k of Object.keys(DEF)) if (o[k] !== undefined) s[k] = o[k]; s.set = Object.assign({}, DEF.set, o.set || {}); } return s; };
 let S = (() => { try { const r = localStorage.getItem(KEY); if (r) return merge(JSON.parse(r)); } catch (e) { } return merge(null); })();
 let DB = null, UID = null, dbBusy = false, dbAgain = false, saveT = null;
@@ -43,7 +43,7 @@ const byId = id => allSent().find(s => s.id === id);
 const enOf = s => fill(s.c.map(x => x[0]).join(' '));
 const card = id => S.cards[id];
 const seen = id => !!(S.cards[id] && S.cards[id].seen);
-const sicher = id => !!(S.cards[id] && S.cards[id].box >= 4);
+const sicher = id => !!(S.cards[id] && S.cards[id].box >= 4 && (S.cards[id].tage || []).length >= 3);
 const dueIds = () => allSent().filter(s => { const c = S.cards[s.id]; return c && c.seen && c.due <= today(); }).map(s => s.id);
 const newToday = () => (S.heute.d === today() ? S.heute.n : 0);
 const nextNew = n => SENT.filter(s => !seen(s.id)).slice(0, n).map(s => s.id);
@@ -75,7 +75,7 @@ function rate(id, r) {
   const c = S.cards[id] || { box: 0, seen: 0, ok: 0, fast: 0, nicht: 0 };
   const neu = !c.seen;
   c.seen = (c.seen || 0) + 1;
-  if (r === 3) { c.box = Math.min((c.box || 0) + 1, 6); c.ok = (c.ok || 0) + 1; c.due = addDays(today(), INTERVALS[c.box]); }
+  if (r === 3) { c.box = Math.min((c.box || 0) + 1, 6); c.ok = (c.ok || 0) + 1; c.due = addDays(today(), INTERVALS[c.box]); c.tage = [...new Set([...(c.tage || []), today()])].slice(-6); }
   else if (r === 2) { c.box = Math.max(1, c.box || 0); c.fast = (c.fast || 0) + 1; c.due = addDays(today(), 1); }
   else { c.box = 1; c.nicht = (c.nicht || 0) + 1; c.due = today(); }
   c.last = today();
@@ -251,7 +251,7 @@ async function initCaps() {
 /* ---------- Ansichten ---------- */
 const view = $('#view');
 function route() { const r = (location.hash || '#lernen').slice(1) || 'lernen'; return r === 'ueben' ? 'entdecken' : r; }
-function dyn(root) { $$('[data-w]', root).forEach(e => e.style.width = e.dataset.w + '%'); $$('[data-h]', root).forEach(e => e.style.height = e.dataset.h + '%'); $$('[data-left]', root).forEach(e => e.style.left = e.dataset.left + '%'); }
+function dyn(root) { $$('[data-w]', root).forEach(e => e.style.width = e.dataset.w + '%'); $$('[data-h]', root).forEach(e => e.style.height = e.dataset.h + '%'); $$('[data-left]', root).forEach(e => e.style.left = e.dataset.left + '%'); $$('[data-dauer]', root).forEach(e => e.style.setProperty('--dauer', e.dataset.dauer + 'ms')); }
 function render() {
   const r = route();
   $$('nav.tabs a').forEach(a => { if (a.dataset.v === r) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -298,7 +298,13 @@ function vLernen() {
   const zw = zielWochen();
   const zielHtml = !S.start ? '' : S.ziel.t ? `<button class="zielband" data-act="ziel">${ico('ziel')}<span>${esc(S.ziel.t)}${zw !== null ? `<br><small>${zw === 0 ? 'Es ist so weit. Du schaffst das.' : 'Noch ' + zw + (zw === 1 ? ' Woche' : ' Wochen')}</small>` : ''}</span></button>`
     : `<button class="zielband" data-act="ziel">${ico('ziel')}<span>Wofür übst du? Setz dir ein Ziel mit Datum.</span></button>`;
-  return hero + zielHtml + (S.start ? missionHtml() : '') + brauch + weg;
+  let check = '';
+  if (S.check && S.check.d === today() && S.check.ids && S.check.ids.length) {
+    const rest = Math.ceil((S.check.ab - Date.now()) / 60000);
+    check = rest <= 0 ? `<button class="due heiss" data-act="kurzcheck"><span class="num">${S.check.ids.length}</span><span><b>Kurz-Check</b><br><small>Sätze von vorhin aus dem Kopf. 1 Minute.</small></span><i class="chev"></i></button>`
+      : `<p class="muted mitte checkhinweis">${ico('uhr')} Kurz-Check in ${rest} Minuten</p>`;
+  }
+  return hero + check + zielHtml + (S.start ? missionHtml() : '') + brauch + weg;
 }
 
 function vEntdecken() {
@@ -420,6 +426,9 @@ function vHilfe() {
   <h3 class="zw">Die Übungen</h3>
   ${faq('Neuer Satz', 'Du hörst den Satz, siehst ihn in farbigen Bausteinen, liest die deutsche Bedeutung und die Aussprachehilfe „So klingt es“.')}
   ${faq('Nachsprechen', 'Erst hörst du das Vorbild. Dann tippst du auf „Sprechen“ und sagst den Satz laut. Danach hörst du deine Stimme und gleich danach das Vorbild. So merkst du selbst, wo es noch anders klingt. Die Aufnahme bleibt auf deinem Gerät und wird nicht gespeichert.')}
+  ${faq('Bis es sitzt', 'Tippst du „Nochmal“ oder „Fast“, kommt der Satz in derselben Runde wieder, bis du ihn einmal gekonnt hast. Als sicher gilt ein Satz erst, wenn du ihn an drei verschiedenen Tagen gekonnt hast. Die Forschung nennt das Successive Relearning.')}
+  ${faq('Kritzeln', 'Zu jedem neuen Satz kritzelst du mit dem Finger ein kleines Bild. Später siehst du beim Abrufen dein Bild statt des deutschen Satzes. Das heißt weniger Lesen. Zeichnen hilft dem Gedächtnis, zumindest bei Wörtern ist das gut belegt.')}
+  ${faq('Kurz-Check', 'Eine Stunde nach der Lektion erscheint auf „Lernen“ der Kurz-Check: die Sätze von vorhin noch einmal aus dem Kopf. Ein zusätzlicher Abruf am selben Tag hilft beim Behalten.')}
   ${faq('Ausblenden', 'Du sprichst den Satz, dann verschwindet ein Baustein. Du sprichst ihn wieder ganz, auch die Lücke. Am Ende sagst du ihn ohne Vorlage. Bei jeder Runde musst du weniger lesen. So lernen Schauspieler ihre Texte.')}
   ${faq('Takt', 'Der Knopf „Takt“ klopft den Satz vor: laute Klicks für die betonten Wörter, leise für die kleinen. Klopf mit, dann sprich. Englisch lebt vom Rhythmus.')}
   ${faq('Tausch den Teil', 'Ein Baustein wechselt, du sagst den neuen Satz laut. Danach hörst du das Vorbild. So lernst du einen Satzbau für viele Fälle.')}
@@ -482,11 +491,11 @@ function openSheet(html, title, kopf) {
   dyn(sheet);
 }
 function setSheet(html, aktion) {
-  $('#sb', sheet).innerHTML = html; sheet.scrollTop = 0;
+  const sb = $('#sb', sheet); sb.innerHTML = html; sheet.scrollTop = 0; sb.classList.remove('rein'); void sb.offsetWidth; sb.classList.add('rein');
   const ak = $('#ak', sheet); if (aktion) { ak.innerHTML = aktion; ak.hidden = false; } else { ak.innerHTML = ''; ak.hidden = true; }
   dyn(sheet);
 }
-function setAktion(html) { const ak = $('#ak', sheet); if (!ak) return; ak.innerHTML = html; ak.hidden = !html; }
+function setAktion(html) { const ak = $('#ak', sheet); if (!ak) return; ak.innerHTML = html; ak.hidden = !html; dyn(ak); }
 function closeSheet() { sheet.classList.remove('nachtmodus'); aufnahmeStopp(); micAus(); N = null; L = null; R = null; G = null; D = null; Q = null; stopSpeak(); hoerStop = true; atemStop = true; if (curDict) { try { DICT.stop(); } catch (e) { } } sheet.hidden = true; sheet.innerHTML = ''; document.body.classList.remove('zu'); render(); }
 const weiterBtn = (txt = 'Weiter', an = true) => `<button class="btn full gross" data-act="weiter"${an ? '' : ' disabled'}>${txt}</button>`;
 
@@ -522,7 +531,7 @@ function etappeSheet(n) {
 let L = null;
 const TYP = {
   neu: ['ohr', 'Hören'], sprechen: ['mic', 'Nachsprechen'], quiz: ['ohr', 'Was heißt das?'], finden: ['ohr', 'Welcher Satz?'],
-  legen: ['muster', 'Satz legen'], luecke: ['stift', 'Was fehlt?'], muster: ['muster', 'Ein Teil wechselt'], farbe: ['frage', 'Wo ist'], abrufen: ['frage', 'Sag es auf Englisch'], warm: ['flamme', 'Von gestern: sag es auf Englisch'], ausblenden: ['mic', 'Ausblenden: sag den Satz'], mtausch: ['muster', 'Tausch den Teil und sag es']
+  legen: ['muster', 'Satz legen'], luecke: ['stift', 'Was fehlt?'], muster: ['muster', 'Ein Teil wechselt'], farbe: ['frage', 'Wo ist'], abrufen: ['frage', 'Sag es auf Englisch'], warm: ['flamme', 'Von gestern: sag es auf Englisch'], nochmal: ['karten', 'Noch einmal, bis es sitzt'], kritzeln: ['stift', 'Kritzel ein Bild dazu'], ausblenden: ['mic', 'Ausblenden: sag den Satz'], mtausch: ['muster', 'Tausch den Teil und sag es']
 };
 const nurFloskeln = s => s.c.every(x => x[1] === 'f');
 function andere(s, n) { const pool = SENT.filter(x => x.id !== s.id && x.e === s.e).concat(shuffle(SENT.filter(x => x.e !== s.e))); return shuffle(pool.slice(0, 7)).slice(0, n); }
@@ -530,7 +539,7 @@ function bauSchritte(ids) {
   const st = [];
   if (ids.length === 2) {
     const [a, b] = ids, A = byId(a), B = byId(b);
-    st.push({ t: 'neu', id: a }, { t: 'sprechen', id: a }, { t: 'neu', id: b }, { t: 'sprechen', id: b }, { t: 'quiz', id: a }, { t: 'legen', id: a });
+    st.push({ t: 'neu', id: a }, { t: 'sprechen', id: a }, { t: 'kritzeln', id: a }, { t: 'neu', id: b }, { t: 'sprechen', id: b }, { t: 'kritzeln', id: b }, { t: 'quiz', id: a }, { t: 'legen', id: a });
     st.push(nurFloskeln(B) ? { t: 'finden', id: b } : { t: 'luecke', id: b }, { t: 'ausblenden', id: a });
     const mu = A.muster ? a : (B.muster ? b : null);
     st.push(mu ? { t: 'muster', id: mu } : { t: 'farbe', id: nurFloskeln(B) ? a : b });
@@ -550,21 +559,21 @@ function lektionStart(lk, ids) {
   lRender();
 }
 function lFort() { const p = L.i / L.st.length * 100, i = $('#fort-i', sheet), t = $('#fort-t', sheet); if (i) i.style.width = p + '%'; if (t) t.textContent = `${L.i + 1}/${L.st.length}`; }
-let MIC = null, REC = null;
-async function micStream() { if (MIC && MIC.active) return MIC; MIC = await navigator.mediaDevices.getUserMedia({ audio: true }); return MIC; }
+let MIC = null, REC = null; const BLOBS = {};
+async function micStream() { if (MIC && MIC.active) return MIC; MIC = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); return MIC; }
 function micAus() { if (MIC) { try { MIC.getTracks().forEach(t => t.stop()); } catch (e) { } MIC = null; } }
 function aufnehmen(maxMs) {
   return new Promise(async res => {
     let st, mr; const chunks = [];
     try { st = await micStream(); mr = new MediaRecorder(st); } catch (e) { res(null); return; }
     mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
-    mr.onstop = () => { if (REC) clearTimeout(REC.t); REC = null; res(chunks.length ? URL.createObjectURL(new Blob(chunks, { type: mr.mimeType || 'audio/mp4' })) : null); };
+    mr.onstop = () => { if (REC) clearTimeout(REC.t); REC = null; if (!chunks.length) { res(null); return; } const bl = new Blob(chunks, { type: mr.mimeType || 'audio/mp4' }), u = URL.createObjectURL(bl); BLOBS[u] = bl; res(u); };
     REC = { mr, t: setTimeout(() => { if (mr.state === 'recording') mr.stop(); }, maxMs) };
     try { mr.start(); } catch (e) { REC = null; res(null); }
   });
 }
 function aufnahmeStopp() { if (REC && REC.mr.state === 'recording') REC.mr.stop(); }
-const sprechDauer = en => Math.min(12000, 3000 + en.split(' ').length * 700);
+const sprechDauer = en => Math.min(15000, 4500 + en.split(' ').length * 900);
 const pause = ms => new Promise(r => setTimeout(r, ms));
 const leiseKnopf = () => `<button class="rund" data-act="leise" aria-pressed="${LEISE}"><span>${ico('micaus')}</span>${LEISE ? 'Mikro an' : 'Ohne Mikro'}</button>`;
 const meineKnopf = url => url ? `<button class="rund" data-act="meine"><span>${ico('person')}</span>Du</button>` : '';
@@ -578,7 +587,7 @@ async function abrufAufnahme(ctx) {
   const url = await aufnehmen(sprechDauer(en));
   if (ctx.get() !== o) return;
   o.ab = null; o.url = url; ctx.show();
-  if (url) { await spieleDatei(url); await pause(250); }
+  if (url) { await spieleAufnahme(url); await pause(250); }
   if (ctx.get() === o) speak(en, false);
 }
 /* Takt: betonte Wörter groß, Funktionswörter klein (Satzbetonung auf Wortebene) */
@@ -614,9 +623,12 @@ let LEISE = false;
 function kopf(typ, extra = '') { const [ic, lab] = TYP[typ]; return `<div class="step">${ico(ic)}<span>${lab}</span>${extra}</div>`; }
 function kopfTipp(typ, extra = '') { return `<div class="step-row">${kopf(typ, extra)}${L.ok ? '' : `<button class="tippbtn" data-act="tipp" aria-label="Tipp: eine Hilfe zeigen">${ico('lampe')}</button>`}</div>`; }
 async function richtigWeiter(en) {
-  const i = L.i; L.ok = true; setAktion(weiterBtn());
+  const i = L.i; L.ok = true;
+  setAktion(`<button class="btn full gross richtig" data-act="weiter">${ico('check')}Richtig · weiter</button>`);
   await Promise.race([speak(en, false), new Promise(r => setTimeout(r, 4500))]);
-  setTimeout(() => { if (L && L.i === i && L.ok && !sheet.hidden) lWeiter(); }, 700);
+  if (!L || L.i !== i) return;
+  const b = $('#ak .richtig', sheet); if (b) b.classList.add('laeuft');
+  setTimeout(() => { if (L && L.i === i && L.ok && !sheet.hidden) lWeiter(); }, 1600);
 }
 function opts(list, act) { return `<div class="opts">${list.map((o, i) => `<button class="opt" data-act="${act}" data-i="${i}"${o.en ? ' lang="en"' : ''}>${esc(o.txt)}</button>`).join('')}</div>`; }
 function lRender() {
@@ -633,7 +645,7 @@ function lRender() {
     h = kopf('sprechen') + sitHtml() + `${satzHtml(s)}${deTr(s)}${klangBox(s)}<p class="sprechinfo${st === 'nimmt' ? ' an' : ''}">${info}</p>${rundRow(en, { klang: 1, s, url: L.url })}`;
     const weiter = `<button class="btn gross sprech" data-act="weiter">${ico('check')}Weiter</button>`;
     ak = st === 'leise' ? `<div class="sprechleiste">${leiseKnopf()}${weiter}</div>`
-      : st === 'nimmt' ? `<div class="sprechleiste">${leiseKnopf()}<button class="btn gross sprech aufnahme" data-act="sprech-stopp">${ico('x')}Fertig</button></div>`
+      : st === 'nimmt' ? `<div class="sprechleiste">${leiseKnopf()}<button class="btn gross sprech aufnahme" data-act="sprech-stopp" data-dauer="${sprechDauer(en)}">${ico('x')}Fertig</button></div>`
       : st === 'hoert' ? `<div class="sprechleiste">${leiseKnopf()}<button class="btn gross sprech" disabled>${ico('ohr')}Hör zu …</button></div>`
       : st === 'fertig' || st === 'aus' ? `<div class="sprechleiste"><button class="rund" data-act="sprech"><span>${ico('mic')}</span>Nochmal</button>${weiter}</div>`
       : `<div class="sprechleiste">${leiseKnopf()}<button class="btn gross sprech" data-act="sprech">${ico('mic')}Sprechen</button></div><button class="linkbtn mitte full" data-act="weiter">Überspringen</button>`;
@@ -682,13 +694,29 @@ function lRender() {
     h = kopfTipp('farbe', `<span class="bs mini ${ziel}">${esc(ROLES[ziel].de)}</span><span>?</span>`) + (L.ok ? `<div class="mitrollen">${satzHtml(s)}</div>` :
       `<div class="satz" lang="en">${s.c.map((x, i) => `<button class="bs neutral" data-act="fc" data-i="${i}" data-ok="${x[1] === ziel ? 1 : 0}">${esc(fill(x[0]))}</button>`).join('')}</div>`) + `<p class="de">${esc(fill(s.de))}</p>`;
     ak = weiterBtn('Weiter', L.ok);
+  } else if (sc.t === 'kritzeln') {
+    if (!L.sub) L.sub = { strich: false };
+    h = kopf('kritzeln') + `${satzHtml(s)}<p class="de">${esc(fill(s.de))}</p><canvas id="kritzel" class="kritzel" aria-label="Zeichenfläche"></canvas><p class="sprechinfo">Ein paar Striche reichen. Kunst ist egal. Sag den Satz dabei laut.</p>`;
+    ak = `<div class="row"><button class="btn sec" data-act="kritzel-neu">Neu</button><button class="btn" data-act="kritzel-ok" disabled>${ico('check')}Fertig</button></div><button class="linkbtn mitte full" data-act="weiter">Überspringen</button>`;
   } else if (sc.t === 'abrufen') {
-    h = kopf(sc.warm ? 'warm' : 'abrufen') + `<p class="de gross">${esc(fill(s.de))}</p>` +
+    h = kopf(sc.nochmal ? 'nochmal' : sc.warm ? 'warm' : 'abrufen') + bildHinweis(s) +
       (L.ok ? `${satzHtml(s)}${klangBox(s)}${rundRow(en, { klang: 1, s, url: L.url })}` : `<div class="verdeckt${L.ab === 'nimmt' ? ' nimmt' : ''}"><div class="satz">${s.c.map(() => '<span class="bs f leer">&nbsp;</span>').join('')}</div></div>${L.ab === 'nimmt' ? '<p class="sprechinfo an">Ich höre zu … sag es jetzt</p>' : ''}`);
     ak = L.ok ? rateHtml() : abrufAktion(L);
   }
-  setSheet(`<div class="fokus">${h}</div>`, ak); entsperren();
+  setSheet(`<div class="fokus">${h}</div>`, ak); entsperren(); if (sc.t === 'kritzeln') kritzelStart();
   if (auto) speak(en, false);
+}
+/* Eigene Aufnahme auf gleiche Lautstärke wie das Vorbild bringen */
+async function spieleAufnahme(url) {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') await AC.resume();
+    if (!BLOBS[url]) throw new Error('kein Blob'); const ab = await BLOBS[url].arrayBuffer(); const buf = await new Promise((ok, no) => AC.decodeAudioData(ab, ok, no));
+    let peak = 0; for (let c = 0; c < buf.numberOfChannels; c++) { const d = buf.getChannelData(c); for (let i = 0; i < d.length; i += 4) { const v = Math.abs(d[i]); if (v > peak) peak = v; } }
+    const src = AC.createBufferSource(), comp = AC.createDynamicsCompressor(), g = AC.createGain();
+    src.buffer = buf; comp.threshold.value = -30; comp.ratio.value = 4; g.gain.value = Math.min(8, Math.max(1, .9 / (peak || .1))) * 1.4;
+    src.connect(comp).connect(g).connect(AC.destination);
+    return await new Promise(res => { src.onended = () => res(true); src.start(); setTimeout(() => res(true), buf.duration * 1000 + 500); });
+  } catch (e) { return spieleDatei(url); }
 }
 async function sprechRunde() {
   const i = L.i, en = enOf(byId(L.st[i].id)), noch = () => L && L.i === i;
@@ -698,7 +726,7 @@ async function sprechRunde() {
   if (!noch()) return;
   if (!url) { L.sp = 'aus'; lRender(); speak(en, true); return; }
   L.url = url; L.sp = 'hoert'; lRender();
-  await spieleDatei(url); await pause(300); if (!noch()) return;
+  await spieleAufnahme(url); await pause(300); if (!noch()) return;
   await speak(en, false); if (!noch()) return;
   L.sp = 'fertig'; L.laut++; lRender();
 }
@@ -775,9 +803,34 @@ async function ohrwurmSpielen() {
   for (let r = 0; r < 2 && !hoerStop; r++) for (const id of OHRWURM) { if (hoerStop) return; const el = $(`[data-ow="${id}"]`); $$('.ow-zeile').forEach(x => x.classList.remove('an')); if (el) el.classList.add('an'); for (let i = 0; i < 4; i++) tick(i * .4, i === 0); await pause(1600); await speak(enOf(byId(id)), r === 0); await pause(700); }
   $$('.ow-zeile').forEach(x => x.classList.remove('an')); hoerStop = true;
 }
+/* Kritzeln: eigene Zeichnung als Abrufhinweis (weniger Lesen) */
+function bildHinweis(s) {
+  const b = S.bild && S.bild[s.id];
+  if (!b) return `<p class="de gross">${esc(fill(s.de))}</p>`;
+  return `<img class="kritzel-bild" src="${b}" alt="Deine Zeichnung zu diesem Satz" width="180" height="180"><p class="de zu" data-act="zeig-de" title="Antippen zeigt den deutschen Satz">${esc(fill(s.de))}</p>`;
+}
+function kritzelStart() {
+  const cv = $('#kritzel', sheet); if (!cv) return;
+  const ctx = cv.getContext('2d'), r = devicePixelRatio || 1, w = cv.clientWidth;
+  cv.width = w * r; cv.height = w * r; ctx.scale(r, r); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 5;
+  ctx.strokeStyle = getComputedStyle(document.body).color || '#222';
+  let an = false; const pt = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  cv.onpointerdown = e => { an = true; cv.setPointerCapture(e.pointerId); const [x, y] = pt(e); ctx.beginPath(); ctx.moveTo(x, y); L.sub.strich = true; const b = $('#ak [data-act="kritzel-ok"]', sheet); if (b) b.disabled = false; };
+  cv.onpointermove = e => { if (!an) return; const [x, y] = pt(e); ctx.lineTo(x, y); ctx.stroke(); };
+  cv.onpointerup = cv.onpointercancel = () => { an = false; };
+}
+function kritzelSpeichern(id) {
+  const cv = $('#kritzel', sheet); if (!cv) return;
+  const k = document.createElement('canvas'); k.width = 180; k.height = 180; const c = k.getContext('2d');
+  c.fillStyle = '#fffdf7'; c.fillRect(0, 0, 180, 180);
+  const t = document.createElement('canvas'); t.width = cv.width; t.height = cv.height; const tc = t.getContext('2d'); tc.drawImage(cv, 0, 0);
+  const d = tc.getImageData(0, 0, t.width, t.height); for (let i = 0; i < d.data.length; i += 4) if (d.data[i + 3] > 0) { d.data[i] = 34; d.data[i + 1] = 40; d.data[i + 2] = 36; } tc.putImageData(d, 0, 0);
+  c.drawImage(t, 0, 0, 180, 180);
+  S.bild = S.bild || {}; S.bild[id] = k.toDataURL('image/jpeg', .7); save();
+}
 function abrufAktion(o) {
   if (LEISE || !kannAufnehmen()) return `<div class="sprechleiste">${kannAufnehmen() ? leiseKnopf() : ''}${sperrKnopf(o === L ? 'zeigen' : 'w-zeigen', 'Aufdecken')}</div>`;
-  if (o.ab === 'nimmt') return `<div class="sprechleiste">${leiseKnopf()}<button class="btn gross sprech aufnahme" data-act="abruf-stopp">${ico('x')}Fertig</button></div>`;
+  if (o.ab === 'nimmt') { const en = enOf(byId(o === L ? L.st[L.i].id : R.q[R.i])); return `<div class="sprechleiste">${leiseKnopf()}<button class="btn gross sprech aufnahme" data-act="abruf-stopp" data-dauer="${sprechDauer(en)}">${ico('x')}Fertig</button></div>`; }
   return `<div class="sprechleiste">${leiseKnopf()}<button class="btn gross sprech" data-act="${o === L ? 'abruf' : 'w-abruf'}">${ico('mic')}Sag es laut</button></div>`;
 }
 const rateHtml = () => `<div class="rate"><button class="r1" data-act="rate" data-r="1">Nochmal</button><button class="r2" data-act="rate" data-r="2">Fast</button><button class="r3" data-act="rate" data-r="3">${ico('check')}Gekonnt</button></div>`;
@@ -789,6 +842,7 @@ function lWeiter() {
 function konfetti() { return `<div class="konfetti" aria-hidden="true">${Array.from({ length: 24 }, (_, i) => `<i class="k${i % 6}"></i>`).join('')}</div>`; }
 function lFeier() {
   const lk = L.lk; let neuAbz = null;
+  if (L.ids && L.ids.length) { S.check = { ids: L.ids.slice(), ab: Date.now() + 60 * 60 * 1000, d: today() }; save(); }
   if (lk) {
     S.lekt[lk.id] = today();
     const et = lk.e; if (!S.abz[et] && LEKTIONEN.filter(l => l.e === et).every(l => lDone(l.id))) { S.abz[et] = today(); neuAbz = et; }
@@ -800,7 +854,7 @@ function lFeier() {
   <h2>${lk ? 'Lektion geschafft!' : 'Geschafft!'}</h2><p class="muted">${lk ? esc(lk.t) : ''}</p>
   <div class="chiprow mitte"><span class="chip">${ico('schatz')}${L.ids.length} ${L.ids.length === 1 ? 'Satz' : 'Sätze'} gelernt</span><span class="chip">${ico('check')}${L.fehler ? L.fehler + '× neu probiert' : 'Ohne Fehlversuch'}</span><span class="chip">${ico('flamme')}${serie()} ${serie() === 1 ? 'Tag' : 'Tage'} in Folge</span></div>
   ${neuAbz ? `<div class="abz-neu">${ico('orden')}<span><small>Neues Abzeichen</small><b>${esc(ABZEICHEN[neuAbz - 1])}</b><small>Etappe ${neuAbz} komplett</small></span></div>` : ''}
-  <p>Morgen kommen die Sätze zurück. Dann sitzen sie fester.</p>${S.drill.d === today() ? '' : `<button class="drillkarte mt12" data-act="drill">${ico('boje')}<span><b>Noch 1 Minute Notfall-Training</b></span>${ico('play')}</button>`}</div>${S.erin ? figuren(S.days.length + 1) : erinKarte(true)}`,
+  <p>In einer Stunde gibt es einen Kurz-Check, morgen kommen die Sätze wieder.</p>${S.drill.d === today() ? '' : `<button class="drillkarte mt12" data-act="drill">${ico('boje')}<span><b>Noch 1 Minute Notfall-Training</b></span>${ico('play')}</button>`}</div>${S.erin ? figuren(S.days.length + 1) : erinKarte(true)}`,
     next && lk ? `<div class="row"><button class="btn sec" data-act="zu">Fertig</button><button class="btn" data-act="lektion" data-l="${next.id}">Nächste Lektion</button></div>` : `<div class="row">${due ? `<button class="btn" data-act="wiederholen">Jetzt ${due} wiederholen</button>` : ''}<button class="btn sec" data-act="zu">Fertig</button></div>`);
 }
 
@@ -814,7 +868,7 @@ function wiederholStart(ids) {
 }
 function wRender() {
   const s = byId(R.q[R.i]), fi = $('#fort-i', sheet), t = $('#fort-t', sheet); if (fi) fi.style.width = (R.i / R.q.length * 100) + '%'; if (t) t.textContent = `${R.i + 1}/${R.q.length}`;
-  setSheet(`<div class="fokus">${kopf('abrufen')}<p class="de gross">${esc(fill(s.de))}</p>` +
+  setSheet(`<div class="fokus">${kopf('abrufen')}${bildHinweis(s)}` +
     (R.shown ? `${satzHtml(s)}${klangBox(s)}${rundRow(enOf(s), { klang: 1, s, url: R.url })}` : `<div class="verdeckt${R.ab === 'nimmt' ? ' nimmt' : ''}"><div class="satz">${s.c.map(() => '<span class="bs f leer">&nbsp;</span>').join('')}</div></div>${R.ab === 'nimmt' ? '<p class="sprechinfo an">Ich höre zu … sag es jetzt</p>' : ''}`) + '</div>',
     R.shown ? rateHtml() : abrufAktion(R)); entsperren();
 }
@@ -1248,18 +1302,22 @@ document.addEventListener('click', async ev => {
     case 'frei': wiederholStart(shuffle(allSent().filter(s => seen(s.id)).map(s => s.id)).slice(0, 8)); break;
     case 'weiter': lWeiter(); break;
     case 'laut': L.laut++; lRender(); break;
-    case 'sprech': sprechRunde(); break;
+    case 'sprech': try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) { } sprechRunde(); break;
     case 'sprech-stopp': case 'abruf-stopp': aufnahmeStopp(); break;
-    case 'abruf': { const en = enOf(byId(L.st[L.i].id)); abrufAufnahme({ get: () => L && L.st[L.i] ? L : null, en, rerender: lRender, show: () => { L.ok = true; lRender(); } }); break; }
-    case 'w-abruf': { const en = enOf(byId(R.q[R.i])); abrufAufnahme({ get: () => R, en, rerender: wRender, show: () => { R.shown = true; wRender(); } }); break; }
-    case 'meine': { const u = (L && L.url) || (R && R.url); if (u) spieleDatei(u); break; }
+    case 'abruf': { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) { } const en = enOf(byId(L.st[L.i].id)); abrufAufnahme({ get: () => L && L.st[L.i] ? L : null, en, rerender: lRender, show: () => { L.ok = true; lRender(); } }); break; }
+    case 'w-abruf': { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) { } const en = enOf(byId(R.q[R.i])); abrufAufnahme({ get: () => R, en, rerender: wRender, show: () => { R.shown = true; wRender(); } }); break; }
+    case 'meine': { const u = (L && L.url) || (R && R.url); if (u) spieleAufnahme(u); break; }
     case 'drill': drillStart(); break;
     case 'drill-auf': drillAuf(); break;
     case 'drill-rate': { if (+a.dataset.r === 3) N.ok++; N.i++; drillRunde(); break; }
     case 'leise': LEISE = !LEISE; lRender(); break;
     case 'takt': taktSpielen(a.dataset.en); break;
+    case 'zeig-de': a.classList.toggle('zu'); break;
+    case 'kritzel-neu': L.sub = null; lRender(); break;
+    case 'kritzel-ok': kritzelSpeichern(L.st[L.i].id); toast('Gespeichert. Das Bild hilft dir später beim Erinnern.'); lWeiter(); break;
+    case 'kurzcheck': { const ids = (S.check && S.check.ids || []).filter(byId); S.check = null; save(); if (ids.length) wiederholStart(ids); break; }
     case 'ab-gesagt': { const s = byId(L.st[L.i].id); if (L.sub.h >= s.c.length) { L.ok = true; lRender(); speak(enOf(s), false); } else { L.sub.h++; lRender(); } break; }
-    case 'mt-gesagt': { const i0 = L.i, en = a.dataset.en; a.disabled = true; await speak(en, false); if (!L || L.i !== i0) break; const mu = byId(L.st[L.i].id).muster; L.sub.k++; if (L.sub.k >= mu.vars.length) L.ok = true; lRender(); break; }
+    case 'mt-gesagt': { const i0 = L.i, en = a.dataset.en; a.disabled = true; await Promise.race([speak(en, false), pause(4500)]); if (!L || L.i !== i0) break; const mu = byId(L.st[L.i].id).muster; L.sub.k++; if (L.sub.k >= mu.vars.length) L.ok = true; lRender(); break; }
     case 'mission': { S.mission.ok = a.dataset.ok === '1'; if (S.mission.ok) S.mission.n = (S.mission.n || 0) + 1; S.mission.gefragt = true; save(); render(); toast(S.mission.ok ? 'Stark. Genau so kommt Englisch in den Alltag.' : 'Kein Problem. Heute gibt es eine neue Mission.'); break; }
     case 'nacht': nachtSheet(); break;
     case 'nacht-stopp': hoerStop = true; stopSpeak(); closeSheet(); break;
@@ -1275,15 +1333,15 @@ document.addEventListener('click', async ev => {
     case 'd-kachel': openSheet('', 'Gespräch'); dStart(a.dataset.z); break;
     case 'zeigen': L.ok = true; lRender(); speak(enOf(byId(L.st[L.i].id)), false); break;
     case 'wahl': { if (!L || !L.sub) break; wahl(a, L.sub.o, ok => { if (ok) { const sc = L.st[L.i]; if (sc.t === 'luecke') { L.ok = true; lRender(); } richtigWeiter(enOf(byId(sc.id))); } else { L.fehler++; stolperAdd(L.st[L.i].id); } }); break; }
-    case 'qwahl': { wahl(a, Q.o, async ok => { if (ok) { if (!Q.versuch) Q.ok++; Q.done = true; setAktion(`<button class="btn full gross" data-act="q-weiter">Weiter</button>`); const i = Q.i; await Promise.race([speak(enOf(byId(Q.q[i])), false), new Promise(r => setTimeout(r, 4500))]); setTimeout(() => { if (Q && Q.i === i && Q.done && !sheet.hidden) qWeiter(); }, 700); } else Q.versuch++; }); break; }
+    case 'qwahl': { wahl(a, Q.o, async ok => { if (ok) { if (!Q.versuch) Q.ok++; Q.done = true; setAktion(`<button class="btn full gross richtig" data-act="q-weiter">${ico('check')}Richtig · weiter</button>`); const i = Q.i; await Promise.race([speak(enOf(byId(Q.q[i])), false), new Promise(r => setTimeout(r, 4500))]); if (!Q || Q.i !== i) return; const qb = $('#ak .richtig', sheet); if (qb) qb.classList.add('laeuft'); setTimeout(() => { if (Q && Q.i === i && Q.done && !sheet.hidden) qWeiter(); }, 1600); } else Q.versuch++; }); break; }
     case 'q-weiter': qWeiter(); break;
     case 'quiz': quizStart(); break;
     case 'aussprache': ausspracheSheet(); break;
     case 'bibliothek': bibliothekSheet(); break;
     case 'rate': {
       const r = +a.dataset.r;
-      if (L) { rate(L.st[L.i].id, r); lWeiter(); }
-      else if (R) { const id = R.q[R.i]; rate(id, r); R.n++; if (r === 1 && !R.again.has(id)) { R.again.add(id); R.q.push(id); } R.i++; R.shown = false; R.url = null; R.ab = null; if (R.i >= R.q.length) wFertig(); else wRender(); }
+      if (L) { const sc = L.st[L.i]; rate(sc.id, r); if (r < 3) { L.again = L.again || {}; if ((L.again[sc.id] || 0) < 2) { L.again[sc.id] = (L.again[sc.id] || 0) + 1; L.st.splice(Math.min(L.i + 3, L.st.length), 0, { t: 'abrufen', id: sc.id, warm: sc.warm, nochmal: 1 }); } } lWeiter(); }
+      else if (R) { const id = R.q[R.i]; rate(id, r); R.n++; if (r < 3) { R.cnt = R.cnt || {}; if ((R.cnt[id] || 0) < 3) { R.cnt[id] = (R.cnt[id] || 0) + 1; R.q.splice(Math.min(R.i + 3, R.q.length), 0, id); } } R.i++; R.shown = false; R.url = null; R.ab = null; if (R.i >= R.q.length) wFertig(); else wRender(); }
       break;
     }
     case 'w-zeigen': R.shown = true; wRender(); speak(enOf(byId(R.q[R.i])), false); break;
