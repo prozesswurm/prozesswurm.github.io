@@ -1,5 +1,6 @@
 # Meldet neue und geänderte Seiten per IndexNow an Bing und andere Suchen.
 # Bei jedem Push auf main: nur die geänderten Seiten (aus allen Commits des Pushes). Von Hand gestartet: alle Seiten aus beiden Sitemaps.
+# Steht im letzten Commit "[ohne IndexNow]", wird nichts gemeldet.
 name: IndexNow
 on:
   push:
@@ -9,6 +10,8 @@ permissions:
   contents: read
 jobs:
   melden:
+    # "[ohne IndexNow]" in der Commit-Nachricht: nichts melden (reine Technik, kein neuer Inhalt).
+    if: ${{ !contains(github.event.head_commit.message, '[ohne IndexNow]') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

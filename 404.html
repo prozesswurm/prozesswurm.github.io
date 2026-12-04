@@ -29,7 +29,7 @@
 <script src="/assets/js/theme.js?v=95141d8b"></script>
 <script src="/assets/js/main.js?v=18bb9beb" defer></script>
 <script type="speculationrules">
-{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/lernwerkstatt/*"}},{"not":{"href_matches":"/newsletter/*"}}]},"eagerness":"moderate"}]}
+{"prefetch":[{"where":{"and":[{"selector_matches":"a[href]:not([href^='http']):not([href^='mailto']):not([href^='#'])"},{"not":{"selector_matches":"a[href*='lernwerkstatt'], a[href*='newsletter']"}}]},"eagerness":"moderate"}]}
 </script>
 <script data-goatcounter="https://prozesswurm.goatcounter.com/count" async src="/assets/js/zaehlen.js"></script>
 </head>

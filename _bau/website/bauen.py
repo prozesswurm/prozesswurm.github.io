@@ -196,7 +196,8 @@ def kopf(seite, p):
     ] + ([f'<script src="{p}assets/js/weiche.js"></script>'] if seite.get("weiche") else []) + [
         f'<script src="{p}assets/js/main.js?v={STAND["main"]}" defer></script>',
         '<script type="speculationrules">',
-        '{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/lernwerkstatt/*"}},{"not":{"href_matches":"/newsletter/*"}}]},"eagerness":"moderate"}]}',
+        # Regel über CSS-Auswahl statt Adressmuster: Google las "/*" sonst als Links und meldete 404.
+        '{"prefetch":[{"where":{"and":[{"selector_matches":"a[href]:not([href^=\'http\']):not([href^=\'mailto\']):not([href^=\'#\'])"},{"not":{"selector_matches":"a[href*=\'lernwerkstatt\'], a[href*=\'newsletter\']"}}]},"eagerness":"moderate"}]}',
         "</script>",
     ] + strukturdaten(seite) + [
         '<script data-goatcounter="https://prozesswurm.goatcounter.com/count" async src="/assets/js/zaehlen.js"></script>',
