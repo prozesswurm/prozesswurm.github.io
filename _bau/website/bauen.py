@@ -10,6 +10,8 @@ Jede Quelldatei beginnt mit einer Kopfzeile in diesem Format:
 Neue Montags-Wurm-Ausgabe: Datei _bau/website/seiten/2x-mw-JJJJ-MM-TT.html anlegen,
 Eintrag oben in _bau/website/daten/ausgaben.json ergänzen, Skript laufen lassen.
 
+Optional "seitentitel": kürzerer Titel nur fürs Suchergebnis (<title>, og:title). Überschrift und Karten nutzen weiter "titel".
+
 Regeln seit 29.10.2026 (bitte einhalten):
 - ausgaben.json: jeder Eintrag hat zusätzlich "stichwort" (ein, zwei Wörter, z. B. "Zuständigkeit")
   und "bild" (Titelbild, z. B. "assets/img/mw-JJJJ-MM-TT-titel.webp"). Die neueste Ausgabe erscheint
@@ -150,7 +152,7 @@ STAND = {"css": _stand("assets/css/style.css"), "theme": _stand("assets/js/theme
 
 def kopf(seite, p):
     titel = seite["titel"]
-    voller_titel = STARTTITEL if seite["pfad"] == "" else f"{titel} – Prozesswurm"
+    voller_titel = STARTTITEL if seite["pfad"] == "" else f"{seite.get('seitentitel', titel)} – Prozesswurm"
     og_datei = vorschau_name(seite["pfad"])
     if seite["pfad"].startswith("montags-wurm/") and seite["pfad"] != "montags-wurm/" and "og_oben" not in seite:
         for a in daten("ausgaben.json"):

@@ -82,6 +82,10 @@ const picHeight = (pic, w = 1200) => { try { const b = fs.readFileSync(path.join
 // Titel fürs Suchergebnis: höchstens 65 Zeichen. Passt „einfach erklärt“ nicht mehr hinein, fällt es weg.
 const titleOf = t => { const a = `${t} – einfach erklärt | Prozesswurm`; return [...a].length <= 65 ? a : `${t} | Prozesswurm`; };
 // Eigene Beschreibung für Lektionen, deren Kurzbeschreibung plus Merksatz zu kurz für Suchergebnisse ist.
+// Eigene Titel fürs Suchergebnis (freigegeben), sonst gilt titleOf.
+const TITEL = {
+  b06: 'Prozesslandkarte mit Beispiel – einfach erklärt | Prozesswurm',
+};
 const DESC = {
   c03: 'Eine Annahme in der Praxis prüfen, statt lange zu diskutieren. Der Prozesswurm zeigt, wie ein kleiner Test Streit erspart. Testen statt streiten.',
   s07: 'Prozessorientierung als Kultur statt als Projekt mit Enddatum. Der Prozesswurm zeigt, wie daraus Alltag wird. Gewohnheit schlägt Großprojekt.',
@@ -126,7 +130,7 @@ for (const id of order) {
     crumbs([['Prozesswurm', 'https://www.prozesswurm.de/'], ['Lernwerkstatt', BASE], ['Alle Lektionen', `${BASE}lektionen.html`], [l.t, url]])] };
   const faq = (FRAGEN[id] || []).map(([q, a]) => ({ q, a }));
   if (faq.length) ld['@graph'].push({ '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
-  const page = head(titleOf(l.t), DESC[id] || cut(`${l.d} ${l.aha}`, 158), url, pic, ld) + `
+  const page = head(TITEL[id] || titleOf(l.t), DESC[id] || cut(`${l.d} ${l.aha}`, 158), url, pic, ld) + `
 ${pic ? `<img src="/lernwerkstatt/${pic}?v=1" alt="${esc(altOf(id))}" width="1200"${picHeight(pic) ? ` height="${picHeight(pic)}"` : ''} style="width:100%;height:auto;border-radius:16px;margin:12px 0 4px">` : ''}
 <p class="k">${esc(where)} · ${l.min} Minuten</p>
 <h1>${esc(l.t)}</h1>
