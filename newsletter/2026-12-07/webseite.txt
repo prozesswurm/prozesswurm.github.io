@@ -1,0 +1,64 @@
+<h1>Der Montags-Wurm · 7. Dezember 2026</h1>
+<h2>Die Zeit ist reif für die Nische</h2>
+<p><b>SALVE!</b> Diese Woche wird es persönlich. Der Prozesswurm startet einen Testpilot: die Sprachwerkstatt, Englisch zum Sprechen für Menschen mit Legasthenie und Dysgrammatismus. Warum ein Prozesswurm plötzlich Englisch macht? Weil die Zeit endlich reif ist, auch kleine Themen anzupacken. Und weil es mich selbst betrifft.</p>
+<p><b>Doktor Kuddelmuddel:</b> <i>„Englisch für eine Nische? Ich spreche fließend Durcheinander. Das versteht jede Zielgruppe.“</i></p>
+<h3>Neu: Die Sprachwerkstatt ist da, als Testpilot</h3>
+<p>Business-Englisch zum Sprechen, Satz für Satz. Ausgelegt auf Legasthenie und Dysgrammatismus. Kostenlos, ohne Anmeldung, ohne Cookies. Noch nicht fertig, und das mit Absicht: Sie wächst mit deinen Rückmeldungen.</p>
+<p><a href="https://www.prozesswurm.de/sprachwerkstatt/">Sprachwerkstatt ausprobieren →</a></p>
+<h3>1. Aktuelles aus dem Prozessmanagement</h3>
+<p><b>Warum ein Prozesswurm jetzt Englisch macht</b></p>
+<p><b>Kennst du das?</b></p>
+<p>Videocall auf Englisch. Du weißt genau, was du sagen willst. Aber die Wörter sind weg, der Satz fällt auseinander, und das Herz klopft bis zum Hals. Nach dem Call schreibst du lieber eine Mail. Die dauert dann eine Stunde, weil du jedes Wort dreimal prüfst.</p>
+<p>Ich kenne das seit Jahrzehnten. Ich habe selbst Legasthenie und Dysgrammatismus. Legasthenie heißt: Lesen und Rechtschreibung fallen schwer, obwohl man sonst gut mitdenkt. Dysgrammatismus heißt: Satzbau und Grammatikregeln wollen einfach nicht sitzen. In der eigenen Sprache findet man Umwege. In einer fremden Sprache gibt es kaum welche.</p>
+<p><b>Warum es dafür so wenig gibt</b></p>
+<p>Wer früher eine Englisch-App bauen wollte, hat zuerst gerechnet. Ein Team, ein Jahr Arbeit, viel Geld. Das lohnt sich nur, wenn Millionen mitmachen. Also bauen fast alle für die große Masse: Vokabeln, Punkte, Wiederholung. Wer anders lernt, fällt durchs Raster.</p>
+<p>Für Kinder mit Legasthenie gibt es inzwischen einige Übungsprogramme. Für Erwachsene, die im Job Englisch sprechen müssen, habe ich kaum etwas gefunden. Meist bleibt ein spezialisierter Einzelcoach. Gute Hilfe, aber nicht für jeden bezahlbar.</p>
+<p><b>Was sich gerade ändert</b></p>
+<p>Mit KI braucht ein kleines Werkzeug kein ganzes Team mehr. Du beschreibst in normaler Sprache, was du brauchst, und die KI schreibt den Programmcode. Fachleute nennen das Vibe Coding. Der Blog Netz-Barrierefrei hat im Februar vorgerechnet, dass schon kleine Anpassungen an Software bisher schnell mehrere hundert bis tausend Euro kosten. Er sieht in KI eine echte Chance für Menschen, die sich selbst helfen wollen. Und er warnt zu Recht: Ohne fachliche Prüfung schleichen sich Fehler ein. heise hat im August ausprobiert, ob ein Anfänger ohne Vorwissen so eine Sprachlern-App bauen kann.</p>
+<p>Quellen: <a href="https://www.netz-barrierefrei.de/wordpress/probleme-kuenstlicher-intelligenz-fuer-digitale-barrierefreiheit/">Netz-Barrierefrei, 28.2.2026</a> | <a href="https://www.heise.de/hintergrund/Vibe-Coding-im-Selbstversuch-Ein-Anfaenger-baut-eine-Sprachlern-App-11417568.html">heise, 19.8.2026</a></p>
+<p>Genau das ist die Chance. Plötzlich lohnt es sich, für kleine Gruppen zu bauen. Für Menschen mit Legasthenie. Für fünf Leute mit derselben seltenen Frage. Die Rechnung lautet nicht mehr „Bringt das Millionen?“. Sie lautet: Hilft es jemandem? Wissen gehört jedem. Und manchmal darf man den Menschen einfach etwas zurückgeben.</p>
+<p><b>Die Sprachwerkstatt: ein Testpilot</b></p>
+<p>Deshalb gibt es jetzt die <a href="https://www.prozesswurm.de/sprachwerkstatt/">Sprachwerkstatt</a>. Keine Vokabellisten, sondern ganze Sätze für Besprechung, Videocall und Chat. Jeder Satzbaustein hat immer dieselbe Farbe. So siehst du, wie ein Satz gebaut ist, ohne eine Regel zu pauken. Du hörst, sprichst nach, legst den Satz aus Bausteinen und holst ihn aus dem Kopf. Für den Ernstfall gibt es Rettungssätze wie „Sorry, what's the word?“.</p>
+<p>Sie ist noch nicht fertig. Ich teste sie selbst jeden Tag, acht bis zwölf Wochen lang. Und ich bin kein Lerntherapeut. Die Lösung für Englisch mit Legasthenie wollen wir mit den Menschen finden, die jeden Tag damit kämpfen. Ein Prozesswurm baut ja auch keinen Ablauf am grünen Tisch. Er fragt die, die ihn jeden Tag gehen. Mehr dazu steht auf der Seite <a href="https://www.prozesswurm.de/englisch-mit-legasthenie/">Englisch mit Legasthenie</a>.</p>
+<p><b>Handgriff der Woche: die Nischen-Probe</b></p>
+<ol><li><b>Die kleine Gruppe finden.</b> Wer fällt bei euch durchs Raster? Die Kollegin, die Formulare schwer lesen kann. Der Azubi, für den die Anleitung zu lang ist. Der Kunde, der nur Englisch spricht.</li><li><b>Klein bauen.</b> Mit KI eine einfache Hilfe entwerfen: eine Anleitung zum Vorlesen, eine Checkliste mit Bildern, ein paar Rettungssätze. Ein Nachmittag, kein Projekt.</li><li><b>Mit den Betroffenen testen.</b> Zwei Wochen ausprobieren lassen und fragen: Was hilft, was fehlt? Erst dann ausbauen.</li></ol>
+<p><b>Doktor Kuddelmuddel:</b> <i>„Für drei Leute was bauen? Ich baue lieber für alle. Dann passt es zwar keinem, aber es sind viele.“</i></p>
+<h3>2. Märkte und Nachrichten</h3>
+<p><b>Übersetzer im Ohr und ein Tag für Teilhabe</b></p>
+<p><b>Live übersetzen in unter zwei Sekunden.</b> Google hat am 2. Dezember Gemini 4 Live vorgestellt. Die Live-Übersetzung in der Übersetzer-App überträgt gesprochene Sprache in über 70 Sprachen und läuft mit beliebigen Kopfhörern. Bis die Übersetzung startet, vergeht laut Bericht jetzt weniger als zwei Sekunden.</p>
+<p>Quelle: <a href="https://digitaleprofis.de/die-ki-news-der-woche-vom-03-12-2026/">Digitale Profis, KI-News vom 3.12.2026</a></p>
+<p><b>Der 3. Dezember war Tag der Menschen mit Behinderung.</b> Die Vereinten Nationen haben den Aktionstag ausgerufen, seit 1993 gibt es ihn jedes Jahr. 2026 stand der 20. Jahrestag der UN-Behindertenrechtskonvention im Mittelpunkt. Darin geht es um Teilhabe, also darum, dass alle mitmachen können.</p>
+<p>Quelle: <a href="https://www.bpb.de/kurz-knapp/taegliche-dosis-politik/584048/internationaler-tag-der-menschen-mit-behinderung/">bpb, Tag der Menschen mit Behinderung</a></p>
+<p><b>Was das für dich heißt:</b> Übersetzer werden schneller und besser. Muss dann überhaupt noch jemand Englisch lernen? Der Prozesswurm meint: ja. Der Übersetzer hilft beim Verstehen. Wer im Videocall ein paar sichere Sätze selbst sagt, gehört dazu. Und dieses Gefühl liefert kein Kopfhörer.</p>
+<p><b>Doktor Kuddelmuddel:</b> <i>„Live-Übersetzung! Endlich versteht die ganze Welt mein Durcheinander. In über 70 Sprachen.“</i></p>
+<h3>3. Zahlen und Erkenntnisse</h3>
+<p><b>So klein ist die Nische gar nicht</b></p>
+<ul><li><b>Etwa 7 Prozent</b> der Bevölkerung haben eine Lese-Rechtschreib-Schwäche. Sie ist die häufigste Teilleistungsschwäche (TU Dresden, Forschung zu LRS). <i>Heißt:</i> In einem Team von 15 Leuten sitzt rechnerisch eine Person, der Texte schwerfallen. Oft weiß es keiner, weil sie es gut versteckt.</li><li><b>44 Prozent</b> der Beschäftigten in Deutschland brauchen im Job eine Fremdsprache, fast alle davon Englisch (Umfrage von Indeed und respondi unter 2.299 Beschäftigten, März 2018). <i>Heißt:</i> Englisch ist für viele Alltag, auch außerhalb großer Firmen.</li><li><b>58 Prozent</b> der Menschen ab 16 nutzen KI. 2024 waren es 40 Prozent (Bitkom Research, 1.003 Befragte, 2026). <i>Heißt:</i> Das Werkzeug ist bei den Leuten angekommen. Jetzt geht es darum, was wir damit bauen.</li></ul>
+<p>Quellen: <a href="https://tu-dresden.de/mn/psychologie/ifap/kknw/forschung/LRS">TU Dresden, Lese-Rechtschreib-Schwäche</a> | <a href="https://de.statista.com/infografik/13361/fremdsprachen-im-job">Indeed und respondi, März 2018, bei Statista</a> | <a href="https://www.bitkom.org/sites/main/files/2026-06/bitkom-studienbericht-ki-bevoelkerung.pdf">Bitkom Studienbericht KI in der Bevölkerung 2026</a></p>
+<p><b>Doktor Kuddelmuddel:</b> <i>„Sieben Prozent? Bei mir im Büro haben hundert Prozent Probleme mit meinen Texten. Liegt aber an den Lesern.“</i></p>
+<h3>4. Sehenswert</h3>
+<p><b>Die Folge der Woche: Macht uns Scheitern erfolgreicher? (ARTE, rund 28 Min.)</b></p>
+<p>Ein Testpilot ist geplantes Scheitern in kleinen Schritten. Dazu passt eine Folge der ARTE-Wissensreihe „42 - Die Antwort auf fast alles“. Sie fragt, ob uns Misserfolge weiterbringen. Ein Beispiel daraus: Hätte Alexander Fleming ordentlich aufgeräumt, gäbe es kein Penicillin. Dazu kommen Psychologie und Lernforschung zu Wort.</p>
+<p>Warum sich die halbe Stunde lohnt: Wer mit Legasthenie aufgewachsen ist, kennt Scheitern sehr gut. Rote Striche im Heft, Lachen beim Vorlesen. Selten hat es jemand als Lernschritt gesehen. Diese Folge zeigt, warum man das darf.</p>
+<p><b>Der Tipp vom Prozesswurm:</b> Schau sie in einer Mittagspause. Danach eine Frage ans Team: Was haben wir zuletzt ausprobiert, das nicht geklappt hat, und was haben wir dabei gelernt? Kostenlos in der Mediathek.</p>
+<p><a href="https://www.zdf.de/video/dokus/collection-index-page-artede-collection-artede-rc-021159-6102/page-video-artede-macht-uns-scheitern-erfolgreicher---42---die-antwort-auf-fast-alles-100">Zur Folge in der Mediathek →</a></p>
+<p><b>Doktor Kuddelmuddel:</b> <i>„Aus Fehlern lernen? Ich mache lieber neue. Die sind viel spannender.“</i></p>
+<h3>5. Aus der Lernwerkstatt</h3>
+<p><b>Testen statt streiten</b></p>
+<p>Zum Testpilot passt die Lektion <b>„Eine Hypothese testen, statt zu diskutieren“</b> aus der Vertiefung Veränderung in Stufe C1. Dauer: sieben Minuten. Ein kleiner Auszug:</p>
+<p><b>Zum Merken:</b> Testen statt streiten.</p>
+<p><b>Mini-Übung:</b> Schreib eine Vermutung aus deinem Alltag als Satz: „Wenn wir … ändern, passiert …“. Schreib dazu, wie du sie eine Woche lang ohne großen Aufwand ausprobieren könntest.</p>
+<p><b>Teste dich:</b> Was ist eine Hypothese? Die Auflösung steht in der Lektion.</p>
+<p><a href="https://www.prozesswurm.de/lernwerkstatt/#lektion=c03">Lektion öffnen →</a></p>
+<p><b>Am Ende wartet die Urkunde</b></p>
+<p>Wer eine Stufe geschafft hat, bekommt eine Abschlussurkunde. Zum Ausdrucken oder mit einem Klick fürs LinkedIn-Profil. Ehrlich gesagt ist sie eine Teilnahmebestätigung und keine geprüfte Qualifikation. Ein gutes Gefühl ist sie trotzdem. Und jeden Montag wartet auf der Startseite eine neue Lektion der Woche.</p>
+<p><a href="https://www.prozesswurm.de/lernwerkstatt/#lektion-der-woche">Zur Lektion der Woche →</a></p>
+<h3>6. Lied oder Kurzvideo der Woche</h3>
+<p><b>Lied: Gegen den Strom</b></p>
+<p>Der Titel sagt schon, worum es diese Woche geht. Wer für eine kleine Gruppe baut, schwimmt gegen den Strom der großen Zahlen. Das Lied vom Prozesswurm passt dazu, zum Hören auf dem Weg zur Arbeit.</p>
+<p><a href="https://suno.com/song/df4ecb7e-365b-4e39-8731-d1f9b8575e5d">Lied anhören →</a></p>
+<p>Alle Lieder und Videos findest du auf <a href="https://www.prozesswurm.de/hoeren-und-sehen/">prozesswurm.de unter „Hören und sehen“</a>.</p>
+<h3>7. Zum Schluss: Ein Satz zum Mitnehmen</h3>
+<p><i>„Die Grenzen meiner Sprache bedeuten die Grenzen meiner Welt.“</i></p><p>Ludwig Wittgenstein, österreichischer Philosoph, Logisch-philosophische Abhandlung, Satz 5.6 (1921)</p><p>Der Prozesswurm nickt: Jeder Satz, der sicher sitzt, schiebt die Grenze ein Stück weiter. Und wer eine Hilfe für eine kleine Gruppe baut, schiebt sie für andere gleich mit. Doktor Kuddelmuddel winkt ab: „Meine Welt hat keine Grenzen. Sie hat nur keinen Plan.“</p>
+<p>Dieser Newsletter erscheint weiterhin jeden Montag. Vielen Dank für deine Zeit. Feedback, Anmerkungen oder Themenvorschläge? Schreib mir gern an info@prozesswurm.de.</p><p><b>Dein Prozesswurm</b></p>
+<p><a href="https://www.prozesswurm.de/montags-wurm/">← Zur Übersicht aller Ausgaben</a></p>
