@@ -696,5 +696,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .pilot-mini .pilot-badge { flex: none; font-size: 0.7rem; padding: 4px 10px; }
 .pilot-mini-text { flex: 1; line-height: 1.35; }
 .pilot-mini-pfeil { flex: none; font-weight: 800; color: var(--kuddel); font-size: 1.2rem; }
+.article .prob-list { padding-left: 0; margin-block: 20px 28px; }
 @media (max-width: 520px) { .pilot-mini { flex-wrap: wrap; gap: 8px 10px; } .pilot-mini-text { flex-basis: 100%; order: 3; } .pilot-mini-pfeil { margin-left: auto; } }
 @media (max-width: 520px) { .pilot { grid-template-columns: 1fr; } .pilot > img { width: 84px; } }

@@ -263,6 +263,7 @@ def fuss(p):
       <h2 id="fuss-entdecken">Entdecken</h2>
       <ul>
         <li><a href="{p}{LERNWERKSTATT}">Lernwerkstatt</a></li>
+        <li><a href="{p}vorlagen/">Vorlagen</a></li>
         <li><a href="{p}englisch-mit-legasthenie/">Sprachwerkstatt</a></li>
         <li><a href="{p}lernwerkstatt/lektionen.html">Alle Lektionen</a></li>
         <li><a href="{p}fuer-teams/">Für Teams</a></li>
@@ -355,6 +356,31 @@ def baustein_probleme(p, seite=None):
 {karten(d["home"])}
 </ul>
 <button type="button" class="link-button" data-show-all="panel-job" hidden>Alle anzeigen</button>"""
+
+
+def baustein_vorlagen(p, seite=None):
+    """Seite /vorlagen/ (seit 07.12.2026): alle Druckvorlagen auf einen Blick.
+    Neue Ärgernis-Seiten mit {{vorlage:…}} und Feld "seite" in probleme.json erscheinen hier von selbst."""
+    d = daten("probleme.json")
+    namen = {}
+    ordner = os.path.join(os.path.dirname(os.path.abspath(__file__)), "seiten")
+    for datei in sorted(os.listdir(ordner)):
+        text = open(os.path.join(ordner, datei), encoding="utf-8").read()
+        m_pfad = re.search(r'"pfad":\s*"([^"]*)"', text)
+        m_vorlage = re.search(r"\{\{vorlage:([^|}]+)", text)
+        if m_pfad and m_vorlage:
+            namen[m_pfad.group(1)] = m_vorlage.group(1).strip()
+    out = []
+    for liste in (d["job"], d["home"]):
+        for x in liste:
+            if not x.get("seite") or x["seite"] not in namen:
+                continue
+            svg = x["svg"].replace('class="ico"', 'class="prob-ico"')
+            out.append(
+                f'<li><a class="prob-card" href="{p}{x["seite"]}">{svg}'
+                f'<span><b>{e(namen[x["seite"]])}</b><small>{e(x["t"])}</small></span><i aria-hidden="true">→</i></a></li>'
+            )
+    return '<ul class="prob-list">\n' + "\n".join(out) + "\n</ul>"
 
 
 def baustein_kanaele(p, seite=None):
@@ -643,6 +669,7 @@ def uebersichts_waechter():
 
 BAUSTEINE = {
     "probleme": baustein_probleme,
+    "vorlagen": baustein_vorlagen,
     "kanaele": baustein_kanaele,
     "newsletter": baustein_newsletter,
     "einstieg": baustein_einstieg,
