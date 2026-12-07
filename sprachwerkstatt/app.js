@@ -308,39 +308,32 @@ function vLernen() {
 }
 
 function vEntdecken() {
-  const due = dueIds().length;
-  const T = (act, icon, t, sub, k = '') => `<button class="qt${k}" data-act="${act}">${ico(icon)}<b>${t}</b><small>${sub}</small></button>`;
-  return `<h2 class="seitentitel">Entdecken</h2>
-  ${due ? `<button class="due" data-act="wiederholen"><span class="num">${due}</span><span><b>Jetzt wiederholen</b><br><small>Deutsch lesen, Englisch sagen, dann anhören.</small></span><i class="chev"></i></button>` : ''}
-  <h3 class="zw">Deine Lagen</h3>
-  <p class="muted mt0">Ein Kollege fragt, du antwortest laut. Danach siehst du zwei passende Antworten.</p>
-  <div class="quick zwei">
-    ${DIALOGE.map(z => `<button class="qt" data-act="d-kachel" data-z="${z.id}">${ico({ runde: 'flagge', rueckfrage: 'chat', spontan: 'kamera', frist: 'kalender' }[z.id] || 'chat')}<b>${esc(z.titel)}</b><small>${z.turns.length} Fragen</small></button>`).join('')}
-  </div>
-  <h3 class="zw">Sprechen üben</h3>
-  <div class="quick zwei">
-    ${T('drill', 'boje', 'Notfall-Training', '1 Minute unter Druck')}
-    ${T('nacht', 'kopfhoerer', 'Gute-Nacht-Runde', 'Nur zuhören')}
-    ${T('stolper', 'lampe', 'Meine Stolpersätze', stolperIds().length ? stolperIds().length + ' Sätze zum Nachüben' : 'Gerade keine')}
-    ${T('gespraech', 'chat', 'Gespräch üben', 'Ein Kollege fragt, du antwortest laut', ' k')}
-    ${T('hoer', 'kopfhoerer', 'Nachsprechen', 'Hören und sofort mitsprechen')}
-    ${T('aussprache', 'mund', 'Aussprache-Ecke', 'th, w und andere Stolpersteine')}
-    ${T('muster', 'muster', 'Satzmuster', 'Ein Baustein wechselt, der Rest bleibt')}
-  </div>
-  <h3 class="zw">Hören und verstehen</h3>
-  <div class="quick zwei">
-    ${T('quiz', 'ohr', 'Hörquiz', '10 Sätze hören und verstehen')}
-    ${T('bibliothek', 'buch', 'Alle Sätze', 'Suchen, filtern, anhören')}
-  </div>
-  <h3 class="zw">Für deinen Termin</h3>
-  <div class="quick zwei">
-    ${T('zettel', 'zettel', 'Termin vorbereiten', 'Eigene Sätze anlegen und üben')}
-    ${T('spick', 'karten', 'Spickzettel', 'Deine Sätze groß zum Ablesen')}
-  </div>
-  <section class="card mt16"><h3>So übst du am besten</h3><ol class="liste mt8">
-    <li><b>Erst selbst versuchen,</b> dann anhören. Abrufen aus dem Kopf wirkt stärker als Ablesen.</li>
-    <li><b>Immer laut sprechen.</b> Ohr, Mund und Kopf zusammen merken sich mehr.</li>
-    <li><b>Lieber täglich 5 Minuten</b> als einmal pro Woche eine Stunde.</li></ol></section>`;
+  const due = dueIds().length, st = stolperIds().length;
+  const K = (act, icon, farbe, t, sub, extra = '') => `<button class="ek" data-act="${act}"${extra}><span class="ek-t"><b>${t}</b><small>${sub}</small></span><span class="ek-i ${farbe}">${ico(icon)}</span></button>`;
+  const G = (icon, t) => `<h3 class="ek-gruppe">${ico(icon)}${t}</h3>`;
+  const hero = due
+    ? `<section class="ek-hero"><h2>Tägliches Training</h2><p>Hol die fälligen Sätze aus dem Kopf. So bleiben sie.</p><div class="row"><small>${due} ${due === 1 ? 'Satz' : 'Sätze'} fällig</small><button class="btn" data-act="wiederholen">Los geht’s</button></div></section>`
+    : `<section class="ek-hero"><h2>Notfall-Training</h2><p>Eine Minute unter Druck: Lage hören, Rettungssatz laut sagen.</p><div class="row"><small>${S.drill.d === today() ? 'Heute geschafft' : 'Heute noch offen'}</small><button class="btn" data-act="drill">Los geht’s</button></div></section>`;
+  return `<h2 class="seitentitel">Entdecken</h2>${hero}
+  ${G('mic', 'Sprechen')}
+  ${K('gespraech', 'chat', 'gruen', 'Gespräche üben', 'Kick-off, Rückfrage, Anruf, Frist. Ein Kollege fragt, du antwortest laut.')}
+  ${K('aussprache', 'mund', 'lila', 'Aussprache-Ecke', 'th, w und andere Stolpersteine')}
+  ${G('check', 'Festigen')}
+  ${K('stolper', 'lampe', 'gelb', 'Meine Stolpersätze', st ? st + (st === 1 ? ' Satz' : ' Sätze') + ' zum Nachüben' : 'Gerade keine. Stark.')}
+  ${K('hoeren', 'kopfhoerer', 'orange', 'Hören und nachsprechen', 'Nachsprechen, Hörquiz, Gute-Nacht-Runde')}
+  ${K('muster', 'muster', 'gruen', 'Satzmuster', 'Ein Baustein wechselt, der Rest bleibt')}
+  ${G('kalender', 'Für deinen Termin')}
+  ${K('zettel', 'zettel', 'lila', 'Termin vorbereiten', 'Eigene Sätze anlegen und üben')}
+  ${K('spick', 'karten', 'gelb', 'Spickzettel', 'Deine Sätze groß zum Ablesen')}
+  ${G('buch', 'Nachschlagen')}
+  ${K('bibliothek', 'suche', 'orange', 'Alle Sätze', 'Suchen, filtern, anhören')}
+  ${K('zu-hilfe', 'frage', 'gruen', 'Hilfe und Anleitung', 'So funktioniert die Sprachwerkstatt')}`;
+}
+function hoerenSheet() {
+  openSheet(`<h2 class="mt16">Hören und nachsprechen</h2><div class="mt12">
+    <button class="ek" data-act="hoer"><span class="ek-t"><b>Nachsprechen</b><small>Hören und sofort mitsprechen</small></span><span class="ek-i orange">${ico('kopfhoerer')}</span></button>
+    <button class="ek" data-act="quiz"><span class="ek-t"><b>Hörquiz</b><small>10 Sätze hören und verstehen</small></span><span class="ek-i gruen">${ico('ohr')}</span></button>
+    <button class="ek" data-act="nacht"><span class="ek-t"><b>Gute-Nacht-Runde</b><small>Abends nur zuhören</small></span><span class="ek-i lila">${ico('kopfhoerer')}</span></button></div>`, 'Hören');
 }
 
 function vNotfall() {
@@ -1336,6 +1329,7 @@ document.addEventListener('click', async ev => {
     case 'qwahl': { wahl(a, Q.o, async ok => { if (ok) { if (!Q.versuch) Q.ok++; Q.done = true; setAktion(`<button class="btn full gross richtig" data-act="q-weiter">${ico('check')}Richtig · weiter</button>`); const i = Q.i; await Promise.race([speak(enOf(byId(Q.q[i])), false), new Promise(r => setTimeout(r, 4500))]); if (!Q || Q.i !== i) return; const qb = $('#ak .richtig', sheet); if (qb) qb.classList.add('laeuft'); setTimeout(() => { if (Q && Q.i === i && Q.done && !sheet.hidden) qWeiter(); }, 1600); } else Q.versuch++; }); break; }
     case 'q-weiter': qWeiter(); break;
     case 'quiz': quizStart(); break;
+    case 'hoeren': hoerenSheet(); break;
     case 'aussprache': ausspracheSheet(); break;
     case 'bibliothek': bibliothekSheet(); break;
     case 'rate': {
