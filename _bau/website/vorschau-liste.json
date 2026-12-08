@@ -138,6 +138,12 @@
   "bild": "assets/img/titel-zukunftsstadt.webp"
  },
  {
+  "datei": "spiel",
+  "titel": "Schaffst du mehr Abläufe als ich?",
+  "oben": "Das Prozesswurm-Spiel",
+  "bild": "assets/img/nachher-prozesswurm.webp"
+ },
+ {
   "datei": "404",
   "titel": "Seite nicht gefunden",
   "oben": "Prozessmanagement einfach erklärt",

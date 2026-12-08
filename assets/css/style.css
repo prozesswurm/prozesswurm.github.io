@@ -699,3 +699,51 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .article .prob-list { padding-left: 0; margin-block: 20px 28px; }
 @media (max-width: 520px) { .pilot-mini { flex-wrap: wrap; gap: 8px 10px; } .pilot-mini-text { flex-basis: 100%; order: 3; } .pilot-mini-pfeil { margin-left: auto; } }
 @media (max-width: 520px) { .pilot { grid-template-columns: 1fr; } .pilot > img { width: 84px; } }
+
+/* ---------- Spiel: Prozesswurm gegen Kuddelmuddel (seit 08.12.2026) ---------- */
+.spiel { margin: 24px 0 32px; }
+.spiel-zahlen { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 0 12px; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--surface); }
+.spiel-zahlen div { padding: 6px 4px; text-align: center; }
+.spiel-zahlen div + div { border-left: 1px solid var(--line); }
+.spiel-zahlen dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.spiel-zahlen dd { margin: 2px 0 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.2rem, 5vw, 1.6rem); line-height: 1.1; }
+.spiel-ablauf { margin: 0 0 12px; }
+.spiel-ablauf-name { margin: 0 0 6px; font-size: 0.95rem; color: var(--fg-soft); }
+.spiel-ablauf-name b { color: var(--fg); }
+.article .spiel .spiel-schritte { display: flex; flex-direction: row; flex-wrap: nowrap; overflow: hidden; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.spiel .spiel-schritte li { flex: none; min-width: 30px; margin: 0; padding: 4px 10px; border-radius: 999px; background: var(--sunk); color: var(--fg-soft); font-size: 0.85rem; font-weight: 700; text-align: center; line-height: 1.4; }
+.spiel-schritte li.jetzt { background: var(--worm); color: var(--on-worm); font-weight: 700; }
+.spiel-schritte li.erledigt { text-decoration: line-through; opacity: 0.6; }
+.spiel-feld { position: relative; touch-action: none; user-select: none; -webkit-user-select: none; }
+.spiel-feld canvas { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--radius-l); border: 1px solid var(--line); }
+.spiel-feld canvas:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.spiel-tafel { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 6px; padding: 14px; text-align: center; border-radius: var(--radius-l); background: color-mix(in srgb, var(--bg) 90%, transparent); overflow-y: auto; }
+.spiel-tafel[hidden] { display: none; }
+.spiel-tafel h2 { margin: 2px 0 0; font-size: clamp(1.2rem, 4.6vw, 1.9rem); line-height: 1.15; }
+.spiel-tafel p { margin: 0; max-width: 30rem; color: var(--fg-soft); font-size: clamp(0.9rem, 3.6vw, 1.05rem); line-height: 1.4; }
+.spiel-gegner { display: flex; align-items: center; gap: 14px; }
+.spiel-gegner img { width: clamp(48px, 14vw, 72px); height: clamp(48px, 14vw, 72px); object-fit: cover; object-position: 96% 0; border-radius: 50%; background: #FFFFFF; border: 3px solid var(--worm); }
+.spiel-gegner img + span + img { object-position: 50% 0; }
+.spiel-gegner img + span + img { border-color: var(--kuddel); }
+.spiel-gegner span { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-size: 0.85rem; }
+.article .spiel .spiel-regeln { display: block; margin: 2px 0; padding: 0; list-style: none; text-align: left; font-size: clamp(0.8rem, 3.3vw, 0.95rem); line-height: 1.3; }
+.spiel .spiel-regeln li { display: flex; align-items: center; gap: 8px; margin: 2px 0; padding: 0; }
+.punkt { flex: none; width: 12px; height: 12px; border-radius: 50%; }
+.punkt-gruen { background: var(--worm); } .punkt-lila { background: var(--kuddel); } .punkt-gold { background: #E2B33C; } .punkt-rot { background: #D2504A; }
+.spiel-knoepfe { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 6px; }
+.spiel-tafel .spiel-hinweis, .spiel-tafel .spiel-weiter { font-size: 0.82rem; }
+.spiel-meldung { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); margin: 0; max-width: 90%; padding: 8px 14px; border-radius: 999px; background: var(--band); color: var(--band-fg); font-size: 0.9rem; text-align: center; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.spiel-meldung.sichtbar { opacity: 1; }
+.spiel-steuerung { display: grid; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(3, 56px); gap: 8px; justify-content: center; margin-top: 14px; }
+.spiel-taste { display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--surface); color: var(--fg); font: 700 0.8rem var(--font-body); letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; touch-action: manipulation; }
+.spiel-taste svg { width: 22px; height: 22px; fill: currentColor; }
+.spiel-taste:active { background: var(--worm-soft); }
+.spiel-taste[data-richtung="hoch"] { grid-column: 2; grid-row: 1; }
+.spiel-taste[data-richtung="links"] { grid-column: 1; grid-row: 2; }
+.spiel-taste-pause { grid-column: 2; grid-row: 2; }
+.spiel-taste[data-richtung="rechts"] { grid-column: 3; grid-row: 2; }
+.spiel-taste[data-richtung="runter"] { grid-column: 2; grid-row: 3; }
+.spiel-ton { text-align: center; margin: 10px 0 0; }
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) { .spiel-steuerung { display: none; } }
+@media (prefers-reduced-motion: reduce) { .spiel-meldung { transition: none; } }
+.spiel { scroll-margin-top: 84px; }

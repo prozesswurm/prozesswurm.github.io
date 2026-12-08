@@ -195,7 +195,9 @@ def kopf(seite, p):
         f'<link rel="preload" href="{p}assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>',
         f'<link rel="stylesheet" href="{p}assets/css/style.css?v={STAND["css"]}">',
         f'<script src="{p}assets/js/theme.js?v={STAND["theme"]}"></script>',
-    ] + ([f'<script src="{p}assets/js/weiche.js"></script>'] if seite.get("weiche") else []) + [
+    ] + ([f'<script src="{p}assets/js/weiche.js"></script>'] if seite.get("weiche") else []) + (
+        # Seiteneigenes Skript (z. B. das Spiel): "skript": "spiel.js" in der Kopfzeile, Datei liegt in assets/js/
+        [f'<script src="{p}assets/js/{seite["skript"]}?v={_stand("assets/js/" + seite["skript"])}" defer></script>'] if seite.get("skript") else []) + [
         f'<script src="{p}assets/js/main.js?v={STAND["main"]}" defer></script>',
         '<script type="speculationrules">',
         # Regel über CSS-Auswahl statt Adressmuster: Google las "/*" sonst als Links und meldete 404.
@@ -264,6 +266,7 @@ def fuss(p):
       <ul>
         <li><a href="{p}{LERNWERKSTATT}">Lernwerkstatt</a></li>
         <li><a href="{p}vorlagen/">Vorlagen</a></li>
+        <li><a href="{p}spiel/">Spiel: Prozesswurm gegen Kuddelmuddel</a></li>
         <li><a href="{p}englisch-mit-legasthenie/">Sprachwerkstatt</a></li>
         <li><a href="{p}lernwerkstatt/lektionen.html">Alle Lektionen</a></li>
         <li><a href="{p}fuer-teams/">Für Teams</a></li>
