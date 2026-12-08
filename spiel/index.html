@@ -24,9 +24,9 @@
 <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/favicon-180.png">
 <link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=7df69303">
+<link rel="stylesheet" href="../assets/css/style.css?v=12f385e2">
 <script src="../assets/js/theme.js?v=95141d8b"></script>
-<script src="../assets/js/spiel.js?v=1d1fd925" defer></script>
+<script src="../assets/js/spiel.js?v=9c92dd5f" defer></script>
 <script src="../assets/js/main.js?v=18bb9beb" defer></script>
 <script type="speculationrules">
 {"prefetch":[{"where":{"and":[{"selector_matches":"a[href]:not([href^='http']):not([href^='mailto']):not([href^='#'])"},{"not":{"selector_matches":"a[href*='lernwerkstatt'], a[href*='newsletter']"}}]},"eagerness":"moderate"}]}
@@ -70,20 +70,24 @@
 <main id="inhalt">
 <article class="article spiel-seite">
   <div class="wrap narrow">
-    <p class="eyebrow">Kleines Geschenk für die Pause</p>
+    <p class="eyebrow">Geschenk für die Pause</p>
     <h1>Prozesswurm gegen Kuddelmuddel</h1>
-    <p class="lead">Friss die Schritte in der richtigen Reihenfolge. Weich Doktor Kuddelmuddel aus. Klingt einfach. Ist es auch, bis er mehr wird.</p>
+    <p class="lead">Friss die Schritte der Reihe nach. Weich Doktor Kuddelmuddel aus.</p>
 
     <section class="spiel" id="spiel" aria-label="Spiel">
-      <dl class="spiel-zahlen">
-        <div><dt>Punkte</dt><dd id="sp-punkte">0</dd></div>
-        <div><dt>Abläufe</dt><dd id="sp-ablaeufe">0</dd></div>
-        <div><dt>Level</dt><dd id="sp-level">1</dd></div>
-        <div><dt>Bestwert</dt><dd id="sp-best">0</dd></div>
-      </dl>
+      <div class="spiel-kopf">
+        <dl class="spiel-zahlen">
+          <div><dt>Punkte</dt><dd id="sp-punkte">0</dd></div>
+          <div><dt>Abläufe</dt><dd id="sp-ablaeufe">0</dd></div>
+          <div><dt>Level</dt><dd id="sp-level">1</dd></div>
+          <div><dt>Bestwert</dt><dd id="sp-best">0</dd></div>
+        </dl>
+        <button type="button" class="spiel-klein" id="sp-ton" aria-pressed="true" aria-label="Ton an oder aus"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="welle" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+        <button type="button" class="spiel-klein" id="sp-zu" aria-label="Spiel schließen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
 
       <div class="spiel-ablauf">
-        <p class="spiel-ablauf-name"><span>Ablauf:</span> <b id="sp-ablauf-name">Kaffee kochen</b></p>
+        <p class="spiel-ablauf-name"><b id="sp-ablauf-name">Kaffee kochen</b></p>
         <ol class="spiel-schritte" id="sp-schritte"></ol>
       </div>
 
@@ -97,19 +101,17 @@
             <img src="../assets/img/kuddelmuddel.webp" width="196" height="240" alt="Doktor Kuddelmuddel">
           </div>
           <h2 id="sp-tafel-titel">Erst 1, dann 2, dann 3.</h2>
-          <p id="sp-tafel-text">Friss die fünf Schritte der Reihe nach.</p>
+          <p id="sp-tafel-text" hidden></p>
           <ul class="spiel-regeln" id="sp-regeln">
-            <li><i class="punkt punkt-gruen" aria-hidden="true"></i>Richtige Reihenfolge: Punkte</li>
-            <li><i class="punkt punkt-lila" aria-hidden="true"></i>Durcheinander: ein Kuddelmuddel mehr</li>
-            <li><i class="punkt punkt-gold" aria-hidden="true"></i>Goldene Idee: 50 Extrapunkte</li>
-            <li><i class="punkt punkt-rot" aria-hidden="true"></i>Wand, Kuddelmuddel, eigener Schwanz: vorbei</li>
+            <li><i class="punkt punkt-gruen" aria-hidden="true"></i>Der Reihe nach: Punkte</li>
+            <li><i class="punkt punkt-lila" aria-hidden="true"></i>Durcheinander: mehr Kuddelmuddel</li>
+            <li><i class="punkt punkt-rot" aria-hidden="true"></i>Wand oder Kuddelmuddel: vorbei</li>
           </ul>
           <div class="spiel-knoepfe">
             <button type="button" class="button button-primary" id="sp-start">Spielen</button>
-            <button type="button" class="button button-secondary" id="sp-teilen" hidden>Ergebnis teilen</button>
+            <button type="button" class="button button-secondary" id="sp-teilen" hidden>Teilen</button>
           </div>
-          <p class="spiel-hinweis" id="sp-hinweis">Wischen, Pfeile unten oder Pfeiltasten</p>
-          <p class="spiel-weiter" id="sp-weiter" hidden>Abläufe im echten Leben aufräumen? <a href="../lernwerkstatt/">Ab in die Lernwerkstatt</a></p>
+          <p class="spiel-weiter" id="sp-weiter" hidden><a href="../lernwerkstatt/">Abläufe im echten Leben aufräumen</a></p>
         </div>
 
         <p class="spiel-meldung" id="sp-meldung" aria-live="polite"></p>
@@ -122,22 +124,9 @@
         <button type="button" class="spiel-taste" data-richtung="rechts" aria-label="Nach rechts"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 12L7 19V5z"/></svg></button>
         <button type="button" class="spiel-taste" data-richtung="runter" aria-label="Nach unten"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 18L5 7h14z"/></svg></button>
       </div>
-      <p class="spiel-ton"><button type="button" class="button button-secondary" id="sp-ton" aria-pressed="true">Ton an</button></p>
     </section>
 
-    <aside class="kuddel"><img src="../assets/img/kuddelmuddel.webp" width="196" height="240" alt=""><p><b>Doktor Kuddelmuddel:</b> „Reihenfolge? Ich fang immer mit Schritt 4 an. Da ist es am spannendsten.“</p></aside>
-
-    <h2>Und im echten Leben?</h2>
-    <p>Im Spiel sind es fünf Punkte auf einem Feld. Im Büro sind es Übergaben, Einarbeitung und immer dieselben Fragen. In der Lernwerkstatt lernst du, wie du solche Abläufe aufräumst. Kostenlos und ohne Anmeldung.</p>
-    <p><a class="button button-primary" href="../lernwerkstatt/">Zur Lernwerkstatt</a></p>
-    <p>Gespeichert wird nichts. Dein Bestwert bleibt nur, bis du die Seite schließt.</p>
-    <div class="newsletter">
-  <div class="newsletter-text">
-    <h2 id="newsletter-titel">Den Montags-Wurm per E-Mail</h2>
-    <p>Jeden Montag in deinem Postfach. Du bekommst erst eine Bestätigungsmail, abmelden geht jederzeit mit einem Klick.</p>
-  </div>
-  <a class="button" href="https://f509acc4.sibforms.com/serve/MUIFAG7E7H_pxKUm92N5L95yq3kpYnnNVdWem9VyMNff-VNoTRBYAzOueDJjIsg2ujVdaPZ4yDhSMb-tlaIgg_-oOeSC1Ts4J1QHxs3_TwME7mZ5xJWayF2IRWz7kiKvsuT0zZwwbqN3QppFo8W1lraSVY3LeAKGHJrg5ju-T9oqiI7KnEBK0NfMHS_uS35AX1_lW6NGoTZMD-Yu9g==" rel="noopener">Kostenlos abonnieren <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-</div>
+    <p>Lust auf echte Ordnung im Alltag? <a href="../lernwerkstatt/">Zur Lernwerkstatt</a>. Kostenlos, ohne Anmeldung. Gespeichert wird beim Spielen nichts.</p>
   </div>
 </article>
 </main>

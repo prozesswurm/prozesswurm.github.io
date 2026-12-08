@@ -30,15 +30,15 @@
     punkte: $("sp-punkte"), ablaeufe: $("sp-ablaeufe"), level: $("sp-level"), best: $("sp-best"),
     name: $("sp-ablauf-name"), schritte: $("sp-schritte"), tafel: $("sp-tafel"),
     titel: $("sp-tafel-titel"), text: $("sp-tafel-text"), regeln: $("sp-regeln"),
-    start: $("sp-start"), teilen: $("sp-teilen"), hinweis: $("sp-hinweis"), weiter: $("sp-weiter"),
-    meldung: $("sp-meldung"), pause: $("sp-pause"), ton: $("sp-ton")
+    start: $("sp-start"), teilen: $("sp-teilen"), weiter: $("sp-weiter"),
+    meldung: $("sp-meldung"), pause: $("sp-pause"), ton: $("sp-ton"), zu: $("sp-zu"), bereich: $("spiel")
   };
 
   // Originalbilder der Figuren (nur ausgeschnitten, nie verändert)
   var bildWurm = new Image(); bildWurm.src = "../assets/img/prozesswurm.webp";
   var bildKuddel = new Image(); bildKuddel.src = "../assets/img/kuddelmuddel.webp";
 
-  var zustand = "bereit";        // bereit | laeuft | pause | vorbei
+  var zustand = "bereit";        // bereit | wartet | laeuft | pause | vorbei
   var wurm, richtung, warteschlange, schritte, naechster, kuddel, gold, punkte, ablaeufe, level, best = 0;
   var ablaufNr = 0, zuwachs = 0, takt = 0, letzterTakt = 0, gezaehlt = false, tonAn = true, audio = null;
 
@@ -79,11 +79,11 @@
   }
 
   var meldungUhr = 0;
-  function melden(text) {
+  function melden(text, dauer) {
     el.meldung.textContent = text;
     el.meldung.classList.add("sichtbar");
     clearTimeout(meldungUhr);
-    meldungUhr = setTimeout(function () { el.meldung.classList.remove("sichtbar"); }, 2200);
+    meldungUhr = setTimeout(function () { el.meldung.classList.remove("sichtbar"); }, dauer || 2200);
   }
 
   function zaehlen(pfad, titel) {
@@ -136,25 +136,42 @@
 
   function geschwindigkeit() { return Math.max(85, 200 - (level - 1) * 15); }
 
+  function vollbild(an) {
+    el.bereich.classList.toggle("vollbild", an);
+    document.documentElement.classList.toggle("spiel-offen", an);
+    requestAnimationFrame(messen);
+  }
+
   function starten() {
     if (!audio && tonAn) { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audio = null; } }
     neu();
-    zustand = "laeuft";
+    vollbild(true);
+    zustand = "wartet";               // läuft erst los, wenn du wischst oder einen Pfeil drückst
     el.tafel.hidden = true;
     el.pause.textContent = "Pause";
     letzterTakt = 0;
-    var bereich = document.getElementById("spiel");
-    if (bereich && (bereich.getBoundingClientRect().top < 0 || bereich.getBoundingClientRect().top > 120)) {
-      bereich.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    }
+    melden("Wisch oder tipp einen Pfeil", 4000);
     if (!gezaehlt) { zaehlen("spiel/gestartet", "Spiel gestartet"); gezaehlt = true; }
+  }
+
+  function schliessen() {
+    zustand = "bereit";
+    vollbild(false);
+    el.titel.textContent = "Erst 1, dann 2, dann 3.";
+    el.text.hidden = true;
+    el.regeln.hidden = false;
+    el.weiter.hidden = true;
+    el.teilen.hidden = true;
+    el.start.textContent = "Spielen";
+    el.tafel.hidden = false;
+    el.meldung.classList.remove("sichtbar");
   }
 
   function pause(an) {
     if (zustand === "laeuft" && an !== false) {
       zustand = "pause";
       el.pause.textContent = "Weiter";
-      melden("Pause. Kuddelmuddel wartet. Ungeduldig.");
+      melden("Pause", 100000);
     } else if (zustand === "pause" && an !== true) {
       zustand = "laeuft";
       el.pause.textContent = "Pause";
@@ -169,13 +186,12 @@
     if (punkte > best) best = punkte;
     anzeigen();
     el.titel.textContent = SPRUECHE_ENDE[grund];
-    el.text.textContent = punkte + " Punkte, " + ablaeufe + (ablaeufe === 1 ? " Ablauf" : " Abläufe") +
-      " sauber erledigt. Der Prozesswurm sagt: Nochmal. Diesmal der Reihe nach.";
+    el.text.textContent = punkte + " Punkte, " + ablaeufe + (ablaeufe === 1 ? " Ablauf" : " Abläufe") + " sauber erledigt.";
+    el.text.hidden = false;
     el.regeln.hidden = true;
-    el.hinweis.hidden = true;
     el.start.textContent = "Nochmal";
     el.teilen.hidden = false;
-    el.teilen.textContent = "Ergebnis teilen";
+    el.teilen.textContent = "Teilen";
     el.weiter.hidden = false;
     el.tafel.hidden = false;
     el.start.focus({ preventScroll: true });
@@ -201,7 +217,7 @@
     if (gold && gleich(gold, kopf)) {
       punkte += 50; zuwachs += 1; gold = null;
       ton(880, 0.12); setTimeout(function () { ton(1175, 0.18); }, 90);
-      melden("Goldene Idee. 50 Extrapunkte.");
+      melden("Goldene Idee: +50");
     }
 
     // Schritte
@@ -220,8 +236,8 @@
           ablaufNr++;
           ton(660, 0.12); setTimeout(function () { ton(990, 0.2); }, 110);
           melden(ablaeufe % 5 === 0
-            ? ablaeufe + " Abläufe sitzen. Der Prozesswurm träumt schon vom Schmetterling."
-            : "„" + name + "“ sitzt. 50 Extrapunkte. Level " + level + ".");
+            ? ablaeufe + " Abläufe! Fast schon Schmetterling."
+            : "„" + name + "“ sitzt. Level " + level);
           neuerAblauf();
           return;
         }
@@ -236,7 +252,7 @@
         var k = freiesFeld(4);
         if (k && kuddel.length < 14) kuddel.push({ x: k.x, y: k.y });
         ton(200, 0.2, "square");
-        melden("Erst Schritt " + naechster + ". Durcheinander ruft Kuddelmuddel.");
+        melden("Erst Schritt " + naechster + "! Kuddelmuddel +1");
       }
       anzeigen();
       break;
@@ -345,8 +361,15 @@
   var RICHTUNG = { hoch: { x: 0, y: -1 }, runter: { x: 0, y: 1 }, links: { x: -1, y: 0 }, rechts: { x: 1, y: 0 } };
   function lenken(name) {
     if (zustand === "pause") pause(false);
-    if (zustand !== "laeuft") return;
     var r = RICHTUNG[name];
+    if (zustand === "wartet") {
+      if (r.x === -richtung.x && r.y === -richtung.y) return;  // nicht rückwärts in den eigenen Schwanz
+      richtung = r; warteschlange = [];
+      zustand = "laeuft"; letzterTakt = 0;
+      el.meldung.classList.remove("sichtbar");
+      return;
+    }
+    if (zustand !== "laeuft") return;
     var letzte = warteschlange.length ? warteschlange[warteschlange.length - 1] : richtung;
     if ((r.x === letzte.x && r.y === letzte.y) || (r.x === -letzte.x && r.y === -letzte.y)) return;
     if (warteschlange.length < 3) warteschlange.push(r);
@@ -357,24 +380,29 @@
     if (ev.target && /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName)) return;
     if (document.querySelector("dialog[open]")) return;
     var name = TASTEN[ev.code];
-    if (name && (zustand === "laeuft" || zustand === "pause")) { ev.preventDefault(); lenken(name); return; }
+    if (ev.code === "Escape" && el.bereich.classList.contains("vollbild")) { schliessen(); return; }
+    if (name && (zustand === "laeuft" || zustand === "pause" || zustand === "wartet")) { ev.preventDefault(); lenken(name); return; }
     if ((ev.code === "Space" || ev.code === "KeyP") && (zustand === "laeuft" || zustand === "pause")) { ev.preventDefault(); pause(); }
   });
 
   Array.prototype.forEach.call(document.querySelectorAll(".spiel-taste[data-richtung]"), function (b) {
-    b.addEventListener("pointerdown", function (ev) { ev.preventDefault(); lenken(b.getAttribute("data-richtung")); });
+    b.addEventListener("pointerdown", function (ev) {
+      ev.preventDefault(); lenken(b.getAttribute("data-richtung"));
+      b.classList.add("gedrueckt"); setTimeout(function () { b.classList.remove("gedrueckt"); }, 120);
+    });
     b.addEventListener("click", function (ev) { if (ev.detail === 0) lenken(b.getAttribute("data-richtung")); }); // Tastatur
   });
   el.pause.addEventListener("click", function () { pause(); });
 
   var wisch = null;
-  var flaeche = feld.parentNode;
+  var flaeche = el.bereich;  // im Spielmodus kann man überall wischen, nicht nur auf dem Feld
+  var spielt = function () { return zustand === "laeuft" || zustand === "wartet" || zustand === "pause"; };
   flaeche.addEventListener("touchstart", function (ev) {
-    if (zustand !== "laeuft") return;
+    if (!spielt() || (ev.target.closest && ev.target.closest("button"))) return;
     var t = ev.changedTouches[0]; wisch = { x: t.clientX, y: t.clientY };
   }, { passive: true });
   flaeche.addEventListener("touchmove", function (ev) {
-    if (zustand === "laeuft") ev.preventDefault();
+    if (el.bereich.classList.contains("vollbild")) ev.preventDefault();
     if (!wisch) return;
     var t = ev.changedTouches[0], dx = t.clientX - wisch.x, dy = t.clientY - wisch.y;
     if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
@@ -387,8 +415,8 @@
   el.ton.addEventListener("click", function () {
     tonAn = !tonAn;
     el.ton.setAttribute("aria-pressed", tonAn ? "true" : "false");
-    el.ton.textContent = tonAn ? "Ton an" : "Ton aus";
   });
+  el.zu.addEventListener("click", schliessen);
 
   el.teilen.addEventListener("click", function () {
     var url = "https://www.prozesswurm.de/spiel/";
