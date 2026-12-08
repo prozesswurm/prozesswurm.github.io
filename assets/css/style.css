@@ -781,10 +781,15 @@ html.spiel-offen, html.spiel-offen body { overflow: hidden; overscroll-behavior:
 .ent-duell img { width: 34%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 96% 0; border-radius: 50%; background: #FFFFFF; border: 3px solid #86E294; }
 .ent-duell img + img { object-position: 50% 0; border-color: #C7A8F0; }
 
-.neu-wrap { padding-block: 4px; }
-.neu-zeile { display: flex; align-items: center; gap: 12px; margin: 0; padding: 10px 16px; border-radius: var(--radius-l); background: var(--kuddel-soft); color: var(--fg); line-height: 1.45; }
-.neu-zeile img { flex: none; width: 40px; height: auto; }
-.neu-zeile b { color: var(--kuddel); }
-.neu-zeile a { color: var(--fg); font-weight: 700; text-decoration-color: var(--kuddel); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-.neu-zeile a:hover { color: var(--kuddel); }
-@media (prefers-reduced-motion: reduce) { .ent { transition: none; } }
+/* Kuddelmuddel-Aufkleber am Titelbild: fordert zum Spiel heraus */
+.hero-sticker { position: absolute; left: 10px; bottom: 10px; z-index: 2; display: flex; align-items: center; gap: 6px; padding: 4px 12px 4px 4px; border-radius: 999px; background: var(--surface); color: var(--fg); font-weight: 700; font-size: 0.85rem; line-height: 1.2; text-decoration: none; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22); transform: rotate(-3deg); transition: transform .18s ease; }
+.hero-sticker:hover, .hero-sticker:focus-visible { transform: rotate(0deg) scale(1.05); color: var(--kuddel); }
+.ai-figure .hero-sticker img { width: 34px; height: 34px; object-fit: cover; object-position: 50% 0; border-radius: 50%; background: var(--kuddel-soft); border: 2px solid var(--kuddel); }
+.nav-neu { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--kuddel); color: #FFFFFF; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; vertical-align: 2px; }
+:root[data-theme="dark"] .nav-neu { color: #2D2340; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nav-neu { color: #2D2340; } }
+.ent { position: relative; }
+.ent-marke { position: absolute; top: 8px; right: 8px; padding: 2px 9px; border-radius: 999px; background: #86E294; color: #0E2A14; font-style: normal; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+.ent-marke-lila { background: var(--kuddel); color: #FFFFFF; }
+@media (prefers-reduced-motion: reduce) { .ent, .hero-sticker { transition: none; } }
+@media (min-width: 641px) { .hero-img .ai-note { top: 8px; bottom: auto; } }

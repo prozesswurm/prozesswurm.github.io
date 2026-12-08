@@ -86,6 +86,7 @@ MENUE = [
     ("teams", "Für Teams", "fuer-teams/"),
     ("montags-wurm", "Montags-Wurm", "montags-wurm/"),
 ]
+NEU_IM_MENUE = {"entdecken"}  # seit 08.12.2026 (Spiel); später wieder leeren: set()
 STARTTITEL = "Prozesswurm – Prozessmanagement einfach erklärt"
 FEEDBACK = ("mailto:info@prozesswurm.de?subject=" + "R%C3%BCckmeldung%20zur%20Website"
             + "&body=" + "Das%20gef%C3%A4llt%20mir%3A%0A%0ADas%20fehlt%20mir%3A%0A%0AHier%20hakt%20es%3A%0A")
@@ -214,7 +215,9 @@ def kopf(seite, p):
     for schluessel, name, ziel in MENUE:
         aktiv = ' aria-current="page"' if seite.get("menue") == schluessel else ""
         ziel_url = f"{p}{ziel}" if ziel else (p or "./")
-        menue.append(f'        <li><a href="{ziel_url}"{aktiv}>{name}</a></li>')
+        # Kleines „Neu“ am Reiter, solange es auf „Entdecken“ etwas Neues gibt (NEU_IM_MENUE leeren, wenn nicht mehr)
+        neu = '<span class="nav-neu">Neu</span>' if schluessel in NEU_IM_MENUE else ""
+        menue.append(f'        <li><a href="{ziel_url}"{aktiv}>{name}{neu}</a></li>')
     zeilen.append(f"""<header class="site-header">
   <div class="wrap">
     <a class="brand" href="{p or './'}" aria-label="Prozesswurm, zur Startseite">
