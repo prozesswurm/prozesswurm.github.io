@@ -79,11 +79,12 @@ KANAELE = [
     ("suno", "Suno", "Alle Lieder", "https://suno.com/@prozesswurm"),
 ]
 
+# Seit 08.12.2026 aufgeräumt: drei Reiter plus Lernwerkstatt. „Hören und sehen“, Spiel, Vorlagen und
+# Sprachwerkstatt sammelt die Seite „Entdecken“, „Über uns“ steht in der Fußzeile.
 MENUE = [
+    ("entdecken", "Entdecken", "entdecken/"),
     ("teams", "Für Teams", "fuer-teams/"),
     ("montags-wurm", "Montags-Wurm", "montags-wurm/"),
-    ("hoeren", "Hören und sehen", "hoeren-und-sehen/"),
-    ("ueber-uns", "Über uns", "ueber-uns/"),
 ]
 STARTTITEL = "Prozesswurm – Prozessmanagement einfach erklärt"
 FEEDBACK = ("mailto:info@prozesswurm.de?subject=" + "R%C3%BCckmeldung%20zur%20Website"
@@ -266,7 +267,7 @@ def fuss(p):
       <ul>
         <li><a href="{p}{LERNWERKSTATT}">Lernwerkstatt</a></li>
         <li><a href="{p}vorlagen/">Vorlagen</a></li>
-        <li><a href="{p}spiel/">Spiel: Prozesswurm gegen Kuddelmuddel</a></li>
+        <li><a href="{p}spiel/">Spiel</a></li>
         <li><a href="{p}englisch-mit-legasthenie/">Sprachwerkstatt</a></li>
         <li><a href="{p}lernwerkstatt/lektionen.html">Alle Lektionen</a></li>
         <li><a href="{p}fuer-teams/">Für Teams</a></li>

@@ -760,3 +760,35 @@ html.spiel-offen, html.spiel-offen body { overflow: hidden; overscroll-behavior:
 @media (max-height: 640px) { .spiel.vollbild .spiel-steuerung { grid-template-rows: repeat(3, 48px); } .spiel.vollbild .spiel-feld { width: min(100%, calc(100dvh - 290px)); } }
 @media (hover: hover) and (pointer: fine) { .spiel.vollbild .spiel-steuerung { display: none; } .spiel.vollbild .spiel-feld { width: min(100%, 34rem, calc(100dvh - 140px)); } }
 @media (prefers-reduced-motion: reduce) { .spiel-meldung { transition: none; } }
+
+/* ---------- Entdecken und Spiel-Banner (seit 08.12.2026) ---------- */
+.article .entdecken { list-style: none; margin: 24px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (min-width: 760px) { .article .entdecken { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+.article .entdecken li { margin: 0; padding: 0; }
+.ent { height: 100%; display: flex; flex-direction: column; gap: 2px; overflow: hidden; border-radius: var(--radius-l); background: var(--surface); border: 1px solid var(--line); color: var(--fg); text-decoration: none; box-shadow: var(--shadow); transition: transform .18s ease, border-color .18s ease; }
+.ent:hover { transform: translateY(-3px); border-color: var(--worm); color: var(--fg); }
+.ent-bild { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--worm-soft); margin-bottom: 8px; }
+.ent-bild img { width: 100%; height: 100%; object-fit: cover; }
+.ent b { padding: 0 12px; font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; line-height: 1.2; }
+.ent > span:last-child { padding: 2px 12px 12px; color: var(--fg-soft); font-size: 0.9rem; line-height: 1.35; }
+.ent-haupt { background: var(--worm); border-color: transparent; }
+.ent-haupt b, .ent-haupt > span:last-child { color: var(--on-worm); }
+.ent-pilot .ent-bild { background: var(--kuddel-soft); }
+.ent-pilot .ent-bild img, .ent:not(.ent-haupt) .ent-bild img[src*="prozesswurm-gross"] { object-fit: contain; padding: 10px; }
+.ent-spiel { background: #111713; border-color: transparent; }
+.ent-spiel b { color: #86E294; } .ent-spiel > span:last-child { color: #C8D2C9; }
+.ent-duell { display: flex; align-items: center; justify-content: center; gap: 8%; background: #1C2A1F; }
+.ent-duell img, .spiel-banner-duell img { width: 34%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 96% 0; border-radius: 50%; background: #FFFFFF; border: 3px solid #86E294; }
+.ent-duell img + img, .spiel-banner-duell img + img { object-position: 50% 0; border-color: #C7A8F0; }
+
+.spiel-banner { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; padding: 12px 16px; border-radius: var(--radius-l); background: #111713; color: #E7EDE5; text-decoration: none; box-shadow: var(--shadow); transition: transform .18s ease; }
+.spiel-banner:hover { transform: translateY(-2px); color: #E7EDE5; }
+.spiel-banner-duell { flex: none; display: flex; }
+.spiel-banner-duell img { width: 46px; }
+.spiel-banner-duell img + img { margin-left: -10px; }
+.spiel-banner-text { flex: 1; display: flex; flex-direction: column; line-height: 1.25; }
+.spiel-banner-neu { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #86E294; }
+.spiel-banner-text b { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; }
+.spiel-banner-knopf { flex: none; padding: 10px 16px; border-radius: 999px; background: #86E294; color: #0E2A14; font-weight: 800; font-size: 0.95rem; }
+@media (max-width: 520px) { .spiel-banner { flex-wrap: wrap; } .spiel-banner-knopf { flex-basis: 100%; text-align: center; } }
+@media (prefers-reduced-motion: reduce) { .ent, .spiel-banner { transition: none; } }
