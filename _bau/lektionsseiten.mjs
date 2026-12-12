@@ -74,6 +74,8 @@ footer{max-width:680px;margin:0 auto;padding:0 16px 40px;font-size:14px;color:va
 
 // Hat eine Lektion ein eigenes Bild (bilder/<id>.webp), wird es oben gezeigt und als Vorschaubild beim Teilen genutzt.
 const picOf = id => fs.existsSync(path.join(ROOT, 'bilder', `${id}.webp`)) ? `bilder/${id}.webp` : null;
+// Lernfilm (filme/<id>.mp4 mit Vorschaubild filme/<id>.webp): wird unter dem Bild gezeigt und als VideoObject gemeldet.
+const filmOf = id => fs.existsSync(path.join(ROOT, 'filme', `${id}.mp4`)) ? `filme/${id}` : null;
 // Höhe des Bildes aus dem WebP-Kopf lesen, damit width und height stimmen (die Seite springt beim Laden nicht).
 const picHeight = (pic, w = 1200) => { try { const b = fs.readFileSync(path.join(ROOT, pic)); const k = b.toString('ascii', 12, 16);
   let W, H; if (k === 'VP8X') { W = 1 + b.readUIntLE(24, 3); H = 1 + b.readUIntLE(27, 3); } else if (k === 'VP8 ') { W = b.readUInt16LE(26) & 0x3fff; H = b.readUInt16LE(28) & 0x3fff; }
@@ -123,16 +125,19 @@ for (const id of order) {
   const where = `${lv.code} · ${br ? 'Vertiefung ' + br.name : lv.name}`;
   const url = `${BASE}lektion/${id}.html`;
   const pic = picOf(id);
+  const film = filmOf(id);
   const ld = { '@graph': [
     { '@type': 'LearningResource', '@id': url + '#lektion', name: l.t, headline: l.t, description: l.d, abstract: l.aha, url, inLanguage: 'de',
       image: `${BASE}${pic || 'app-og.jpg'}`, timeRequired: `PT${l.min}M`, educationalLevel: lv.code, learningResourceType: 'Lektion',
       isAccessibleForFree: true, teaches: (KERN[id] || []).join('; ') || l.aha, author: ORG, publisher: ORG, isPartOf: { '@id': `${BASE}#kurs`, '@type': 'Course', name: COURSE.name, url: BASE } },
     crumbs([['Prozesswurm', 'https://www.prozesswurm.de/'], ['Lernwerkstatt', BASE], ['Alle Lektionen', `${BASE}lektionen.html`], [l.t, url]])] };
+  if (film) ld['@graph'].push({ '@type': 'VideoObject', name: `Lernfilm: ${l.t}`, description: `${l.d} Mit Doktor Kuddelmuddel und dem Prozesswurm.`,
+    thumbnailUrl: `${BASE}${film}.webp`, contentUrl: `${BASE}${film}.mp4`, uploadDate: '2026-12-12', duration: 'PT30S', inLanguage: 'de', publisher: ORG });
   const faq = (FRAGEN[id] || []).map(([q, a]) => ({ q, a }));
   if (faq.length) ld['@graph'].push({ '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
   const page = head(TITEL[id] || titleOf(l.t), DESC[id] || cut(`${l.d} ${l.aha}`, 158), url, pic, ld) + `
 ${pic ? `<img src="/lernwerkstatt/${pic}?v=1" alt="${esc(altOf(id))}" width="1200"${picHeight(pic) ? ` height="${picHeight(pic)}"` : ''} style="width:100%;height:auto;border-radius:16px;margin:12px 0 4px">` : ''}
-<p class="k">${esc(where)} · ${l.min} Minuten</p>
+${film ? `<video src="/lernwerkstatt/${film}.mp4?v=1" poster="/lernwerkstatt/${film}.webp?v=1" controls playsinline preload="none" aria-label="Lernfilm: ${esc(l.t)}" style="display:block;width:100%;max-width:340px;aspect-ratio:9/16;height:auto;margin:14px auto 4px;border-radius:16px;background:#121713"></video><p class="k" style="text-align:center">Lernfilm, 30 Sekunden, ohne Ton. Video mit KI erstellt.</p>\n` : ''}<p class="k">${esc(where)} · ${l.min} Minuten</p>
 <h1>${esc(l.t)}</h1>
 <p class="lead">${esc(l.d)}</p>
 <div class="box aha">Zum Merken${merkStatic(l)}</div>
