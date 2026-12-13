@@ -20,3 +20,10 @@ Kuddelmuddel-Kästen mit Originalbild, Quellenzeile, runde Knöpfe mit grünem R
 Nicht jede Woche dieselbe Drei-Schritte-Tabelle. Methode und Darstellungsformat wechseln, nie zweimal hintereinander dasselbe Format.
 Auswahl und Liste der bisher verwendeten Formate: Projekt-Dokument „claude/Prozesswurm_Methodenkatalog.md“ (Projekt „Start Up Prozesswurm“).
 Methoden aus den Weiterbildungen (KI Manager IHK, BPM-O) nur als Idee nutzen, nie 1:1. Die Vorlage tpl/hutliste.html passend zum Format umbauen.
+
+## Jede Woche eine neue Vorlage auf der Website (seit 13.12.2026)
+Zu jedem Montags-Wurm entsteht eine passende Vorlagen-Seite zum Handgriff der Woche (Muster: _bau/website/seiten/66-auftragsklaerung.html):
+Alltagsärgernis als Überschrift, Kuddelmuddel-Kasten, Handgriff mit Beispiel, {{vorlage:Name|Spalte|…}}, Feld „fragen“ in der Kopfzeile, {{lektionen:…}}, Knopf „Alle Vorlagen“.
+Eintrag in _bau/website/daten/vorlagen.json in der passenden Gruppe (neue Gruppe nur, wenn keine passt). Sitemap-Eintrag ergänzen.
+Im Newsletter, auf LinkedIn und Instagram auf diese Seite verlinken. Geht mit dem Newsletter zusammen live, nach „veröffentlichen“.
+Warteliste der nächsten Vorlagen: Projekt-Dokument claude/Prozesswurm_Methodenkatalog.md, Abschnitt „Vorlagen-Warteliste“.
