@@ -14,7 +14,7 @@
  {
   "t": "5S",
   "d": "Sortieren, Systematisieren, Sauberkeit, Standardisieren, Selbstdisziplin.",
-  "stufe": "C1",
+  "stufe": "B1",
   "lektion": "l01"
  },
  {
@@ -96,6 +96,12 @@
   "lektion": "b04"
  },
  {
+  "t": "Ein-Blatt-Anleitung",
+  "d": "Ein Handgriff auf einem Blatt, mit Bild und wenigen Schritten. Hängt dort, wo der Handgriff passiert. Fachwort: One Point Lesson.",
+  "stufe": "B1",
+  "lektion": "l07"
+ },
+ {
   "t": "Einführungsfreigabe",
   "d": "Das offizielle grüne Licht, bevor ein neuer Prozess live geht.",
   "stufe": "B2",
@@ -112,6 +118,12 @@
   "d": "Sucht Ursachen entlang der 7M: Mensch, Maschine, Methode, Material, Management, Mitwelt, Messung.",
   "stufe": "B2",
   "lektion": "k08"
+ },
+ {
+  "t": "Fließgrad",
+  "d": "Arbeitszeit geteilt durch Durchlaufzeit. Zeigt, welcher Anteil der Zeit wirklich Arbeit ist.",
+  "stufe": "B2",
+  "lektion": "l09"
  },
  {
   "t": "Führungsprozess",
@@ -163,9 +175,9 @@
  },
  {
   "t": "Kanban",
-  "d": "Arbeit fließt über ein Board. WIP-Limits begrenzen, wie viel gleichzeitig läuft.",
+  "d": "Japanisch für Karte. Zwei Formen: die Tafel, über die Arbeit fließt (mit WIP-Limits), und die Nachkauf-Karte im Vorrat.",
   "stufe": "C1",
-  "lektion": "p04"
+  "lektion": "l08"
  },
  {
   "t": "Kennzahl",
@@ -222,6 +234,12 @@
   "lektion": "l01"
  },
  {
+  "t": "Liegezeit",
+  "d": "Die Zeit, in der ein Vorgang wartet und niemand daran arbeitet. Meist der größte Teil der Durchlaufzeit.",
+  "stufe": "B2",
+  "lektion": "l09"
+ },
+ {
   "t": "Live-Gang",
   "d": "Der Tag, ab dem ein neuer oder geänderter Ablauf im Alltag gilt.",
   "stufe": "B2",
@@ -238,6 +256,12 @@
   "d": "Wichtiger Zwischenpunkt in einem Projekt, an dem etwas Bestimmtes fertig sein soll.",
   "stufe": "C1",
   "lektion": "p02"
+ },
+ {
+  "t": "Mindestbestand",
+  "d": "So viel, wie du verbrauchst, bis Nachschub da ist, plus ein kleiner Puffer. Ist der Vorrat darunter, wird nachgekauft.",
+  "stufe": "C1",
+  "lektion": "l08"
  },
  {
   "t": "Moderation",

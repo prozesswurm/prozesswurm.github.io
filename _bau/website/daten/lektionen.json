@@ -189,6 +189,13 @@
   "stufe": "B1"
  },
  {
+  "id": "l02",
+  "t": "5S: für jedes Ding einen festen Platz",
+  "d": "Die einfachste Lean-Methode gegen tägliches Suchen.",
+  "min": 6,
+  "stufe": "B1"
+ },
+ {
   "id": "l04",
   "t": "Genchi Genbutsu und 5-Why: der Wurzel auf der Spur",
   "d": "Mit fünfmal „Warum?“ die Ursache statt das Symptom finden.",
@@ -221,6 +228,13 @@
   "t": "Eine Konvention einführen, ohne dass sie ignoriert wird",
   "d": "Warum Regeln scheitern und wie du es besser machst.",
   "min": 8,
+  "stufe": "B1"
+ },
+ {
+  "id": "l07",
+  "t": "Die Ein-Blatt-Anleitung: einmal erklären, immer richtig",
+  "d": "Ein Handgriff auf einem Blatt, damit ihn jeder gleich macht.",
+  "min": 6,
   "stufe": "B1"
  },
  {
@@ -311,6 +325,13 @@
   "id": "k11",
   "t": "Zeit- und Informationsanalyse: wo genau hakt es?",
   "d": "Wo geht die Zeit hin, und wo hakt der Informationsfluss?",
+  "min": 7,
+  "stufe": "B2"
+ },
+ {
+  "id": "l09",
+  "t": "Warten statt arbeiten: die echte Durchlaufzeit",
+  "d": "Warum etwas zwei Wochen dauert, obwohl nur eine Stunde daran gearbeitet wird.",
   "min": 7,
   "stufe": "B2"
  },
@@ -546,13 +567,6 @@
   "stufe": "C1"
  },
  {
-  "id": "l02",
-  "t": "5S: für jedes Ding einen festen Platz",
-  "d": "Die einfachste Lean-Methode gegen tägliches Suchen.",
-  "min": 6,
-  "stufe": "C1"
- },
- {
   "id": "l03",
   "t": "Jidoka und Andon: stoppen statt fehlerhaft weitermachen",
   "d": "Warum ein System sich selbst stoppen sollte.",
@@ -571,6 +585,20 @@
   "t": "SMED: der Blitz-Start",
   "d": "Umrüstzeiten verkürzen, indem du vorbereitest statt improvisierst.",
   "min": 6,
+  "stufe": "C1"
+ },
+ {
+  "id": "l08",
+  "t": "Die Nachkauf-Karte: nie wieder „Oh, alle!“",
+  "d": "Eine Karte im Vorrat sagt dir, wann du nachkaufen musst.",
+  "min": 6,
+  "stufe": "C1"
+ },
+ {
+  "id": "l10",
+  "t": "Erst aufräumen, dann automatisieren: Lean und KI",
+  "d": "Warum KI einen schlechten Ablauf nur schneller schlecht macht.",
+  "min": 7,
   "stufe": "C1"
  },
  {

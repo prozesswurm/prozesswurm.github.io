@@ -60,11 +60,13 @@ Inhalte dürfen mit Quellenangabe „Prozesswurm“ und Link genannt werden.
 - [Mit der richtigen Frage zum Kern vordringen](https://www.prozesswurm.de/lernwerkstatt/lektion/k13.html): Warum eine geschickte Frage mehr ans Licht bringt als eine direkte.
 - [Was der Fußball über gute Prozesse lehrt](https://www.prozesswurm.de/lernwerkstatt/lektion/v08.html): Klare Schnittstellen und gelebte Kultur.
 - [Die 7 Verschwendungsarten](https://www.prozesswurm.de/lernwerkstatt/lektion/l01.html): Wo deine Zeit wirklich hinfließt, am Beispiel Kuchenbacken.
+- [5S: für jedes Ding einen festen Platz](https://www.prozesswurm.de/lernwerkstatt/lektion/l02.html): Die einfachste Lean-Methode gegen tägliches Suchen.
 - [Genchi Genbutsu und 5-Why: der Wurzel auf der Spur](https://www.prozesswurm.de/lernwerkstatt/lektion/l04.html): Mit fünfmal „Warum?“ die Ursache statt das Symptom finden.
 - [Was ein Küchengerät über gute Abläufe lehrt](https://www.prozesswurm.de/lernwerkstatt/lektion/v12.html): Drei Prinzipien guter Kücheninstruktion für deine Abläufe.
 - [Dokument zuerst, Prozess danach: erst wirken lassen](https://www.prozesswurm.de/lernwerkstatt/lektion/v15.html): Eine neue Anweisung hilft ab dem ersten Tag. Das Prozessmodell darf nachkommen.
 - [Nie doppelt: was ins Prozessmodell gehört und was nicht](https://www.prozesswurm.de/lernwerkstatt/lektion/v16.html): Das Dokument sagt wie, der Prozess sagt wer und wann.
 - [Eine Konvention einführen, ohne dass sie ignoriert wird](https://www.prozesswurm.de/lernwerkstatt/lektion/b07.html): Warum Regeln scheitern und wie du es besser machst.
+- [Die Ein-Blatt-Anleitung: einmal erklären, immer richtig](https://www.prozesswurm.de/lernwerkstatt/lektion/l07.html): Ein Handgriff auf einem Blatt, damit ihn jeder gleich macht.
 - [Einen Prozess-Workshop leiten, ohne dass er ausufert](https://www.prozesswurm.de/lernwerkstatt/lektion/k16.html): Klares Ziel und feste Agenda statt endloser Runde.
 - [Was im Workshop passiert, muss danach noch da sein](https://www.prozesswurm.de/lernwerkstatt/lektion/k17.html): Damit Ergebnisse umgesetzt statt vergessen werden.
 - [Planen, machen, prüfen, nachsteuern: der Regelkreis](https://www.prozesswurm.de/lernwerkstatt/lektion/g05.html): Warum ein Prozess nie fertig ist und das gut so ist.
@@ -81,6 +83,7 @@ Inhalte dürfen mit Quellenangabe „Prozesswurm“ und Link genannt werden.
 - [Ursachen aufspüren: das Fischgräten-Diagramm](https://www.prozesswurm.de/lernwerkstatt/lektion/k08.html): Systematisch nach Ursachen suchen, statt zu raten.
 - [Die Kraftfeldanalyse: was bremst, was treibt an?](https://www.prozesswurm.de/lernwerkstatt/lektion/k12.html): Welche Kräfte für und gegen ein Ziel wirken.
 - [Zeit- und Informationsanalyse: wo genau hakt es?](https://www.prozesswurm.de/lernwerkstatt/lektion/k11.html): Wo geht die Zeit hin, und wo hakt der Informationsfluss?
+- [Warten statt arbeiten: die echte Durchlaufzeit](https://www.prozesswurm.de/lernwerkstatt/lektion/l09.html): Warum etwas zwei Wochen dauert, obwohl nur eine Stunde daran gearbeitet wird.
 - [Gut moderieren: Auftragsklärung und kollegiale Fallberatung](https://www.prozesswurm.de/lernwerkstatt/lektion/k09.html): Workshops auf sichere Füße stellen und festgefahrene Fragen lösen.
 - [Prozesse einführen: Beteiligte und Kommunikation](https://www.prozesswurm.de/lernwerkstatt/lektion/k06.html): Wer ist betroffen, was braucht diese Person, wie erreichst du sie?
 - [Erst fragen, dann schulen: andere fit machen für einen neuen Ablauf](https://www.prozesswurm.de/lernwerkstatt/lektion/k18.html): Ein kurzes Häppchen für alle, Tiefe nur für die, die es brauchen.
@@ -117,10 +120,11 @@ Inhalte dürfen mit Quellenangabe „Prozesswurm“ und Link genannt werden.
 - [Der Jurawurm: KI als Frühwarnsystem fürs Recht](https://www.prozesswurm.de/lernwerkstatt/lektion/i08.html): Rechtliche Risiken früh sichtbar machen, ohne die Entscheidung abzugeben.
 - [Der Aktwurm: was der AI Act schon heute verlangt](https://www.prozesswurm.de/lernwerkstatt/lektion/i11.html): Seit August 2026 gilt: Wo eine KI spricht oder Bilder macht, muss das dranstehen.
 - [Der Aktwurm, Teil 2: Hochrisiko-KI und was bis 2027 zu tun ist](https://www.prozesswurm.de/lernwerkstatt/lektion/i20.html): Bewerbungen, Kredite, Bewertungen von Menschen: Hier kommen die strengsten Regeln.
-- [5S: für jedes Ding einen festen Platz](https://www.prozesswurm.de/lernwerkstatt/lektion/l02.html): Die einfachste Lean-Methode gegen tägliches Suchen.
 - [Jidoka und Andon: stoppen statt fehlerhaft weitermachen](https://www.prozesswurm.de/lernwerkstatt/lektion/l03.html): Warum ein System sich selbst stoppen sollte.
 - [Poka Yoke: Fehler unmöglich machen](https://www.prozesswurm.de/lernwerkstatt/lektion/l05.html): Fehler technisch verhindern, statt sie nur zu verbieten.
 - [SMED: der Blitz-Start](https://www.prozesswurm.de/lernwerkstatt/lektion/l06.html): Umrüstzeiten verkürzen, indem du vorbereitest statt improvisierst.
+- [Die Nachkauf-Karte: nie wieder „Oh, alle!“](https://www.prozesswurm.de/lernwerkstatt/lektion/l08.html): Eine Karte im Vorrat sagt dir, wann du nachkaufen musst.
+- [Erst aufräumen, dann automatisieren: Lean und KI](https://www.prozesswurm.de/lernwerkstatt/lektion/l10.html): Warum KI einen schlechten Ablauf nur schneller schlecht macht.
 - [Was ist Lean Change?](https://www.prozesswurm.de/lernwerkstatt/lektion/c01.html): Der Grundgedanke hinter Lean Change in einfachen Worten.
 - [Ausprobieren, beobachten, anpassen: die Schleife](https://www.prozesswurm.de/lernwerkstatt/lektion/c05.html): Warum eine kleine Schleife wichtiger ist als ein großer Plan.
 - [Eine Hypothese testen, statt zu diskutieren](https://www.prozesswurm.de/lernwerkstatt/lektion/c03.html): Eine Annahme in der Praxis prüfen.
