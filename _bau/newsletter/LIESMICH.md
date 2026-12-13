@@ -15,3 +15,8 @@ Kuddelmuddel-Kästen mit Originalbild, Quellenzeile, runde Knöpfe mit grünem R
    - `python3 _bau/newsletter/texte.py _bau/newsletter/ausgabe-…` → out/webseite.html und out/linkedin.html
    - `python3 _bau/newsletter/md.py _bau/newsletter/ausgabe-…` → out/doc.md für das Claude-Docs-Dokument
 4. Prüfen: Vorschau bei 700 und 390 Pixel Breite mit Playwright ansehen.
+
+## Abwechslung beim Handgriff (seit 13.12.2026)
+Nicht jede Woche dieselbe Drei-Schritte-Tabelle. Methode und Darstellungsformat wechseln, nie zweimal hintereinander dasselbe Format.
+Auswahl und Liste der bisher verwendeten Formate: Projekt-Dokument „claude/Prozesswurm_Methodenkatalog.md“ (Projekt „Start Up Prozesswurm“).
+Methoden aus den Weiterbildungen (KI Manager IHK, BPM-O) nur als Idee nutzen, nie 1:1. Die Vorlage tpl/hutliste.html passend zum Format umbauen.
