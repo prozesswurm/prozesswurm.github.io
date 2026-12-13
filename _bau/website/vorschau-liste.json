@@ -156,6 +156,30 @@
   "bild": "assets/img/nachher-prozesswurm.webp"
  },
  {
+  "datei": "auftragsklaerung",
+  "titel": "„Mach mal schnell“? Mit dem Auftragszettel weißt du, was gemeint ist",
+  "oben": "Vorlage zum Ausdrucken",
+  "bild": "assets/img/titel-zukunftsstadt.webp"
+ },
+ {
+  "datei": "warten-statt-arbeiten",
+  "titel": "Alles dauert ewig? Mit der Wartezeit-Liste findest du heraus, warum",
+  "oben": "Vorlage zum Ausdrucken",
+  "bild": "assets/img/titel-zukunftsstadt.webp"
+ },
+ {
+  "datei": "was-zieht-was-bremst",
+  "titel": "Ich will ja, aber irgendwas bremst: das Zieh-und-Brems-Blatt",
+  "oben": "Vorlage zum Ausdrucken",
+  "bild": "assets/img/titel-zukunftsstadt.webp"
+ },
+ {
+  "datei": "ki-check",
+  "titel": "Alle wollen KI, aber wofür eigentlich? Der KI-Check in drei Fragen",
+  "oben": "Vorlage zum Ausdrucken",
+  "bild": "assets/img/titel-zukunftsstadt.webp"
+ },
+ {
   "datei": "404",
   "titel": "Seite nicht gefunden",
   "oben": "Prozessmanagement einfach erklärt",

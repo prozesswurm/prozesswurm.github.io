@@ -793,3 +793,4 @@ html.spiel-offen, html.spiel-offen body { overflow: hidden; overscroll-behavior:
 .ent-marke-lila { background: var(--kuddel); color: #FFFFFF; }
 @media (prefers-reduced-motion: reduce) { .ent, .hero-sticker { transition: none; } }
 @media (min-width: 641px) { .hero-img .ai-note { top: 8px; bottom: auto; } }
+.vorlagen-gruppe { font-size: 1.15rem; margin: 28px 0 0; }
