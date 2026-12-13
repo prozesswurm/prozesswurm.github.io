@@ -53,3 +53,7 @@ Jedes Reel geht auf beide Kanäle, im selben Arbeitsgang. Beide laufen über Com
 5. Erst wenn beide Kanäle oben sind: Abholordner löschen, einchecken, pushen.
 
 Klappt einer der beiden Kanäle nicht, das klar sagen und den Abholordner stehen lassen, bis beide durch sind.
+
+Bekannte Grenze: YouTube erlaubt über die Composio-Verbindung nur eine begrenzte Zahl Aufrufe pro Tag (ein Hochladen kostet viel davon).
+Meldet YouTube „quotaExceeded“, ist das Tageskontingent leer. Es füllt sich um 9 Uhr deutscher Zeit wieder auf (Mitternacht in Kalifornien).
+Dann den YouTube-Teil am nächsten Tag nachholen und den Abholordner so lange stehen lassen.
