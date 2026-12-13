@@ -18,8 +18,7 @@ Regeln seit 29.10.2026 (bitte einhalten):
   damit groß auf der Startseite und auf „Für Teams“, alle Ausgaben mit Bild in der Übersicht.
 - Kopfzeile der Ausgabe: "bild" setzen (gleiches Titelbild). Daraus baut das Skript automatisch
   das Vorschaubild für LinkedIn (assets/og/…jpg, 1200 × 627). Dafür braucht es Node und Playwright.
-- In jeder Ausgabe direkt vor <p class="signoff"> den Platzhalter {{teilen}} setzen
-  (Knöpfe: Auf LinkedIn teilen, Per E-Mail schicken, Link kopieren).
+- {{teilen}} wird nicht mehr gebraucht (seit 13.12.2026): „Seite weitergeben“ steht klein in der Fußzeile.
 - Abschnitt 6 heißt auf der Website „6. Lied oder Kurzvideo der Woche“.
 - Handgriff der Woche als Text (Liste) im Kasten; eine Beispieltabelle als echte HTML-Tabelle
   (class="example-table" in div.table-wrap), nicht als Bild, damit sie vorlesbar ist.
@@ -260,23 +259,17 @@ def fuss(p):
       <strong>Prozesswurm</strong>
       <p>Prozessmanagement, endlich verständlich.</p>
       <p class="footer-fair">Kostenlos. Keine Cookies, keine Werbung, kein Google-Tracking.</p>
-      <div class="footer-actions">
-        <a class="button button-primary footer-btn" href="mailto:info@prozesswurm.de">{ICON["post"]}info@prozesswurm.de</a>
-        <a class="button button-secondary footer-btn" href="{FEEDBACK}">Rückmeldung geben</a>
-      </div>
+      <p class="footer-kontakt"><a href="mailto:info@prozesswurm.de">info@prozesswurm.de</a> · <a href="{FEEDBACK}">Rückmeldung geben</a></p>
     </div>
     <nav class="footer-links" aria-labelledby="fuss-entdecken">
       <h2 id="fuss-entdecken">Entdecken</h2>
       <ul>
         <li><a href="{p}{LERNWERKSTATT}">Lernwerkstatt</a></li>
-        <li><a href="{p}vorlagen/">Vorlagen</a></li>
-        <li><a href="{p}spiel/">Spiel</a></li>
-        <li><a href="{p}englisch-mit-legasthenie/">Sprachwerkstatt</a></li>
-        <li><a href="{p}lernwerkstatt/lektionen.html">Alle Lektionen</a></li>
         <li><a href="{p}fuer-teams/">Für Teams</a></li>
+        <li><a href="{p}vorlagen/">Vorlagen</a></li>
         <li><a href="{p}montags-wurm/">Montags-Wurm</a></li>
         <li><a href="{p}hoeren-und-sehen/">Hören und sehen</a></li>
-        <li><a href="{p}ueber-uns/">Über uns</a></li>
+        <li><a href="{p}entdecken/">Alles entdecken</a></li>
       </ul>
     </nav>
     <div class="footer-follow">
@@ -296,6 +289,8 @@ def fuss(p):
         <a href="{p}impressum/">Impressum</a>
         <a href="{p}datenschutz/">Datenschutz</a>
         <a href="{p}barrierefreiheit/">Barrierefreiheit</a>
+        <a href="{p}ueber-uns/">Über uns</a>
+        <button type="button" class="footer-teilen" data-teilen>Seite weitergeben</button>
       </nav>
       <div class="theme-switch" role="group" aria-label="Farbdarstellung">
         <button type="button" data-theme-set="light" aria-pressed="false">Hell</button>
@@ -421,7 +416,7 @@ def medium_link(x, art):
 def baustein_einstieg(p, seite=None):
     """Kleine Auswahl zum Einstieg auf „Hören und sehen“ (Liste in daten/einstieg.json)."""
     d = daten("medien.json")
-    wahl = daten("einstieg.json")
+    wahl = daten("einstieg.json")[:3]  # seit 13.12.2026 nur die ersten drei, der Rest steht in der Liste darunter
     alle = {("lied", x["id"]): x for x in d["lieder"]}
     alle.update({("video", x["id"]): x for x in d["videos"]})
     out = []
@@ -528,21 +523,9 @@ def baustein_neueste_kachel(p, seite=None):
 
 
 def baustein_teilen(p, seite=None):
-    url = DOMAIN + seite["pfad"]
-    titel = seite["titel"]
-    from urllib.parse import quote
-    li = "https://www.linkedin.com/sharing/share-offsite/?url=" + quote(url, safe="")
-    mail = ("mailto:?subject=" + quote(f"Lesetipp: {titel}") + "&body="
-            + quote(f"Das könnte dich interessieren: {titel}\n{url}\n\n"
-                   + ("Jeden Montag neu vom Prozesswurm." if seite["pfad"].startswith("montags-wurm/") else "Kostenlos vom Prozesswurm.")))
-    return f"""<div class="share" role="group" aria-labelledby="teilen-titel">
-  <p id="teilen-titel"><b>Weitergeben:</b> Kennst du jemanden, den das Thema gerade nervt?</p>
-  <div class="share-row">
-    <a class="share-btn" href="{e(li)}" rel="noopener">{ICON["linkedin"]}Auf LinkedIn teilen</a>
-    <a class="share-btn" href="{e(mail)}">{ICON["post"]}Per E-Mail schicken</a>
-    <span class="share-copy"><code class="visually-hidden">{e(url)}</code><button type="button" class="share-btn" data-copy="{e(url)}">{ICON["kette"]}Link kopieren</button></span>
-  </div>
-</div>"""
+    """Seit 13.12.2026 leer: „Seite weitergeben“ steht klein in der Fußzeile jeder Seite (Wunsch: weniger Knöpfe).
+    Der Platzhalter {{teilen}} bricht den Bau nicht ab, erzeugt aber nichts mehr."""
+    return ""
 
 
 def begriff_anker(t):
@@ -614,7 +597,7 @@ def lernpfad(p, name, ids):
   <p class="muted">{len(ids)} kurze Lektionen, zusammen etwa {minuten} Minuten</p>
   <div class="share-row">
     <a class="share-btn share-main" href="{p}{LERNWERKSTATT}#{e(frag)}">Lernpfad öffnen</a>
-    <span class="share-copy"><code class="visually-hidden">{e(voll)}</code><button type="button" class="share-btn" data-copy="{e(voll)}">{ICON["kette"]}Link fürs Team kopieren</button></span>
+    <span class="share-copy"><code class="visually-hidden">{e(voll)}</code><button type="button" class="text-btn" data-copy="{e(voll)}">Link fürs Team kopieren</button></span>
   </div>
 </article>"""
 

@@ -191,6 +191,16 @@
       } else { selectText(btn.previousElementSibling); }
     });
   });
+  /* Seite weitergeben (Fußzeile): am Handy das Teilen-Menü, sonst Link kopieren */
+  doc.querySelectorAll("[data-teilen]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var url = location.origin + location.pathname;
+      var alt = btn.textContent;
+      var done = function () { btn.textContent = "Link kopiert"; setTimeout(function () { btn.textContent = alt; }, 1600); };
+      if (navigator.share) { navigator.share({ title: doc.title, url: url }).catch(function () {}); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done, function () {}); }
+    });
+  });
   function selectText(el) {
     if (!el) return;
     var r = doc.createRange(); r.selectNodeContents(el);
