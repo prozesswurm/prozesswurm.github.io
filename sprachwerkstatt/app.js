@@ -298,60 +298,63 @@ function render() {
   view.innerHTML = f();
   dyn(view);
   $('#hallo').textContent = S.name ? `Hello, ${S.name.trim()}!` : 'Hello!';
+  const zw = zielWochen(), un = $('#unter');
+  if (un) un.textContent = S.ziel.t ? S.ziel.t + (zw === null ? '' : zw === 0 ? ' · Es ist so weit.' : ' · noch ' + zw + (zw === 1 ? ' Woche' : ' Wochen')) : 'Englisch, Satz für Satz.';
 }
 const bar = (n, all, cls = '') => `<div class="bar ${cls}"><i data-w="${Math.round(n / all * 100)}"></i></div>`;
 
-function vLernen() {
-  const due = dueIds().length, next = nextLektion(), doneN = LEKTIONEN.filter(l => lDone(l.id)).length;
-  let hero;
-  if (!S.start) {
-    hero = `<section class="hero"><div class="tag"><b>TESTPILOT</b> FÜR LEGASTHENIE UND DYSGRAMMATISMUS</div>
-      <h2>Willkommen in der Sprachwerkstatt</h2>
-      <p>Englisch sprechen, Satz für Satz. Ohne Grammatikregeln, ohne Vokabellisten.</p>
-      <label class="f hell" for="w-name">Wie heißt du? <small>(nur für deinen Vorstellungssatz)</small></label>
-      <input type="text" id="w-name" autocomplete="given-name" value="${esc(S.name)}" placeholder="Vorname">
-      <button class="bigbtn mt12" data-act="start">Erste Lektion starten ${ico('play')}</button></section>`;
-  } else if (aufwOffen()) {
-    const n = aufwPool().length;
-    hero = `<section class="hero"><div class="hero-top"><span class="hero-badge">${ico('flamme')}</span><span class="hero-eyebrow">Heute zuerst · Festigen</span></div>
-      <h2>Aufwärmen</h2>
-      <p>${n} Sätze aus deinen bisherigen Lektionen, bunt gemischt. Danach kommt Neues.</p>
-      <div class="hero-meta"><span>${n} Sätze</span><span>5 Minuten</span></div>
-      <button class="bigbtn" data-act="aufw">Aufwärmen starten →</button></section>`;
-  } else if (next) {
-    const s0 = byId(next.s[0]);
-    const etN = LEKTIONEN.filter(l => l.e === next.e), etDone = etN.filter(l => lDone(l.id)).length;
-    hero = `<section class="hero"><div class="hero-top"><span class="hero-badge">${next.e}</span><span class="hero-eyebrow">${doneN ? 'Weiter geht’s' : 'Hier startest du'} · ${esc(ETAPPEN[next.e - 1].title)}</span></div>
-      <h2>${esc(next.t)}</h2>
-      <p class="vorschau" lang="en">„${esc(enOf(s0))}“</p>
-      <div class="hero-meta"><span>Lektion ${next.n} von ${LEKTIONEN.length}</span><span>6 Minuten</span></div>
-      <div class="hero-bar" role="img" aria-label="Etappe ${next.e}: ${etDone} von 4 geschafft"><i data-w="${Math.round(etDone / 4 * 100)}"></i></div>
-      ${S.aufw.d === today() ? `<p class="hero-ok">${ico('check')} Aufgewärmt. Jetzt passt Neues.</p>` : ''}
-      <button class="bigbtn" data-act="lektion" data-l="${next.id}">${doneN ? 'Weiterlernen' : 'Erste Lektion starten'} →</button></section>`;
-  } else {
-    hero = `<section class="hero"><div class="tag"><b>${ico('check')}</b> ALLE 32 LEKTIONEN</div><h2>Alles geschafft</h2><p>Jetzt hält das Wiederholen die Sätze frisch. Eigene Sätze für deine Termine legst du unter Entdecken an.</p><button class="bigbtn" data-act="zettel">Eigene Sätze anlegen ${ico('stift')}</button></section>`;
-  }
-  const st = stolperIds().length;
-  const K = (act, icon, t, sub, cls = '') => `<button class="qt${cls}" data-act="${act}">${ico(icon)}<b>${t}</b><small>${sub}</small></button>`;
-  const brauch = !S.start ? '' : `<section class="card brauch"><h2>Was brauchst du gerade?</h2><div class="quick zwei">
-    ${K('wiederholen', 'karten', 'Wiederholen', due ? due + ' Sätze fällig' : 'Gerade nichts fällig', due ? ' heiss' : '')}
-    ${K('drill', 'boje', 'Notfall-Training', S.drill.d === today() ? 'Heute geschafft' : '1 Minute', S.drill.d === today() ? '' : ' heiss')}
-    ${new Date().getHours() >= 19 || new Date().getHours() < 5 ? K('nacht', 'kopfhoerer', 'Gute-Nacht-Runde', '3 Minuten zuhören', ' heiss') : K('spick', 'zettel', 'Gleich ein Termin', 'Spickzettel')}
-    ${K('termin', 'uhr', 'Termin-Training', learnedIds().length < 4 ? 'Ab 4 gelernten Sätzen' : terminWoche() ? 'Diese Woche geschafft' : 'Einmal pro Woche', learnedIds().length >= 4 && !terminWoche() ? ' heiss' : '')}
-    </div></section>`;
-  const FARBEN = 8;
-  const weg = `<h2 class="section-title">Alle Etappen</h2><div class="ladder">${ETAPPEN.map(et => { const ls = LEKTIONEN.filter(l => l.e === et.n), dn = ls.filter(l => lDone(l.id)).length, hier = next && next.e === et.n;
-    return `<button class="layer${dn === ls.length ? ' fertig' : ''}" data-etappe="${et.n}" data-l="${(et.n - 1) % FARBEN}" aria-label="Etappe ${et.n}: ${esc(et.title)}, ${dn} von ${ls.length} geschafft"><span class="code">${dn === ls.length ? ico('check') : et.n}</span><span class="body"><b>${esc(et.title)}</b><span class="row"><span class="bar wbar"><i data-w="${Math.round(dn / ls.length * 100)}"></i>${hier ? `<img src="../lernwerkstatt/wurm.png" width="26" height="24" alt="" class="bar-worm" data-left="${Math.round(dn / ls.length * 100)}">` : ''}</span><span>${dn} / ${ls.length}</span></span>${S.abz[et.n] ? `<span class="layer-orden">${ico('orden')}</span>` : ''}</span></button>`; }).join('')}</div>`;
-  const zw = zielWochen();
-  const zielHtml = !S.start ? '' : S.ziel.t ? `<button class="zielband" data-act="ziel">${ico('ziel')}<span>${esc(S.ziel.t)}${zw !== null ? `<br><small>${zw === 0 ? 'Es ist so weit. Du schaffst das.' : 'Noch ' + zw + (zw === 1 ? ' Woche' : ' Wochen')}</small>` : ''}</span></button>`
-    : `<button class="zielband" data-act="ziel">${ico('ziel')}<span>Wofür übst du? Setz dir ein Ziel mit Datum.</span></button>`;
-  let check = '';
-  if (S.check && S.check.d === today() && S.check.ids && S.check.ids.length) {
+/* Lernen: ein geführter Tagesplan mit genau einem Hauptknopf */
+function tagesPlan() {
+  const st = [], lern = learnedIds().length, next = nextLektion();
+  if (lern >= 2) st.push({ k: 'aufw', ico: 'flamme', t: 'Aufwärmen', sub: S.aufw.d === today() ? 'Alte Sätze geholt' : aufwPool().length + ' alte Sätze · 5 Min.', done: S.aufw.d === today() });
+  const heuteL = LEKTIONEN.filter(l => S.lekt[l.id] === today());
+  if (heuteL.length) st.push({ k: 'lektion', ico: 'play', t: heuteL[heuteL.length - 1].t, sub: 'Neue Sätze gelernt', done: true });
+  else if (next) st.push({ k: 'lektion', ico: 'play', t: next.t, sub: 'Neue Lektion · 6 Min.', done: false, l: next.id });
+  if (S.check && S.check.d === today() && (S.check.ids || []).length) {
     const rest = Math.ceil((S.check.ab - Date.now()) / 60000);
-    check = rest <= 0 ? `<button class="due heiss" data-act="kurzcheck"><span class="num">${S.check.ids.length}</span><span><b>Kurz-Check</b><br><small>Sätze von vorhin aus dem Kopf. 1 Minute.</small></span><i class="chev"></i></button>`
-      : `<p class="muted mitte checkhinweis">${ico('uhr')} Kurz-Check in ${rest} Minuten</p>`;
+    st.push({ k: 'kurzcheck', ico: 'uhr', t: 'Kurz-Check', sub: S.check.fertig ? 'Geschafft' : rest > 0 ? 'Geht in ' + rest + ' Min. los' : '1 Minute', done: !!S.check.fertig, wait: !S.check.fertig && rest > 0 });
   }
-  return hero + check + schatzHtml() + zielHtml + (S.start ? missionHtml() : '') + brauch + weg;
+  if (lern >= 4 && (!terminWoche() || S.termin.d === today())) st.push({ k: 'termin', ico: 'uhr', t: 'Termin-Training', sub: S.termin.d === today() ? 'Diese Woche geschafft' : 'Einmal pro Woche · 3 Min.', done: S.termin.d === today() });
+  return st;
+}
+function vLernen() {
+  if (!S.start) {
+    return `<section class="hero"><h2>Willkommen</h2>
+      <p>Jeden Tag ein paar Minuten. Die App führt dich:</p>
+      <ol class="plan klein">
+        <li class="jetzt"><span class="pk">${ico('flamme')}</span><span><b>Aufwärmen</b></span></li>
+        <li class="jetzt"><span class="pk">${ico('play')}</span><span><b>Neue Lektion</b></span></li>
+        <li class="jetzt"><span class="pk">${ico('uhr')}</span><span><b>Termin-Training</b></span></li>
+      </ol>
+      <label class="f hell" for="w-name">Wie heißt du?</label>
+      <input type="text" id="w-name" autocomplete="given-name" value="${esc(S.name)}" placeholder="Vorname">
+      <button class="bigbtn mt12" data-act="start">Erste Lektion starten →</button></section>`;
+  }
+  const st = tagesPlan(), jetzt = st.find(x => !x.done && !x.wait), fertigN = st.filter(x => x.done).length;
+  let hero;
+  if (jetzt) {
+    const knopf = { aufw: 'Aufwärmen starten', lektion: fertigN ? 'Weiter zur Lektion' : 'Lektion starten', kurzcheck: 'Kurz-Check starten', termin: 'Termin-Training starten' }[jetzt.k];
+    hero = `<section class="hero"><div class="hero-top"><span class="hero-eyebrow">Dein Plan für heute</span><span class="plan-z">${fertigN} von ${st.length}</span></div>
+      <ol class="plan">${st.map(x => `<li class="${x.done ? 'ok' : x === jetzt ? 'jetzt' : ''}"><span class="pk">${x.done ? ico('check') : ico(x.ico)}</span><span><b>${esc(x.t)}</b><small>${esc(x.sub)}</small></span></li>`).join('')}</ol>
+      <button class="bigbtn" data-act="${jetzt.k}"${jetzt.l ? ` data-l="${jetzt.l}"` : ''}>${knopf} →</button></section>`;
+  } else {
+    const next = nextLektion(), warte = st.find(x => x.wait);
+    hero = `<section class="hero fertig"><div class="hero-top"><span class="hero-eyebrow">Dein Plan für heute</span><span class="plan-z">${fertigN} von ${st.length}</span></div>
+      <img src="../lernwerkstatt/wurm-full.png" alt="Der Prozesswurm freut sich" width="840" height="764" class="hero-wurm">
+      <h2>Fertig für heute</h2><p>${warte ? 'Der Kurz-Check meldet sich in ein paar Minuten.' : 'Stark. Morgen geht es weiter.'}</p>
+      ${missionHtml()}
+      ${next && !warte ? `<button class="hero-link" data-act="lektion" data-l="${next.id}">Lust auf mehr? Nächste Lektion</button>` : ''}</section>`;
+  }
+  return hero + schatzHtml() + wegHtml();
+}
+function wegHtml() {
+  const next = nextLektion(), e = next ? next.e : 8, et = ETAPPEN[e - 1], ls = LEKTIONEN.filter(l => l.e === e), dn = ls.filter(l => lDone(l.id)).length;
+  return `<button class="schatz weg" data-act="etappen" aria-label="Etappe ${e} von 8: ${esc(et.title)}, ${dn} von ${ls.length} Lektionen. Alle Etappen ansehen."><span class="schatz-k gruen">${e}</span><span class="schatz-t"><b>${esc(et.title)}</b><small>Etappe ${e} von 8 · ${dn} von ${ls.length} Lektionen</small><span class="bar wbar"><i data-w="${Math.round(dn / ls.length * 100)}"></i></span></span><i class="chev"></i></button>`;
+}
+function etappenSheet() {
+  const next = nextLektion();
+  openSheet(`<h2 class="mt16">Dein Weg</h2><p class="muted mt0">8 Etappen, je 4 Lektionen. Tipp eine Etappe an, um eine Lektion zu wählen.</p><div class="ladder">${ETAPPEN.map(et => { const ls = LEKTIONEN.filter(l => l.e === et.n), dn = ls.filter(l => lDone(l.id)).length, hier = next && next.e === et.n;
+    return `<button class="layer${dn === ls.length ? ' fertig' : ''}" data-etappe="${et.n}" data-l="${(et.n - 1) % 8}" aria-label="Etappe ${et.n}: ${esc(et.title)}, ${dn} von ${ls.length} geschafft"><span class="code">${dn === ls.length ? ico('check') : et.n}</span><span class="body"><b>${esc(et.title)}</b><span class="row"><span class="bar wbar"><i data-w="${Math.round(dn / ls.length * 100)}"></i>${hier ? `<img src="../lernwerkstatt/wurm.png" width="26" height="24" alt="" class="bar-worm" data-left="${Math.round(dn / ls.length * 100)}">` : ''}</span><span>${dn} / ${ls.length}</span></span>${S.abz[et.n] ? `<span class="layer-orden">${ico('orden')}</span>` : ''}</span></button>`; }).join('')}</div>`, 'Etappen');
 }
 
 const FACH_TXT = ['kommt morgen', 'nach 2 Tagen', 'nach 4 Tagen', 'nach 1 Woche', 'nach 2 Wochen', 'nach 1 Monat'];
@@ -370,29 +373,20 @@ function schatzSheet() {
   ${[1, 2, 3, 4, 5, 6].map(fach).join('')}`, 'Schatzkiste');
 }
 function vEntdecken() {
-  const due = dueIds().length, st = stolperIds().length;
-  const K = (act, icon, farbe, t, sub, extra = '') => `<button class="ek" data-act="${act}"${extra}><span class="ek-t"><b>${t}</b><small>${sub}</small></span><span class="ek-i ${farbe}">${ico(icon)}</span></button>`;
-  const G = (icon, t) => `<h3 class="ek-gruppe">${ico(icon)}${t}</h3>`;
-  const hero = due
-    ? `<section class="ek-hero"><h2>Tägliches Training</h2><p>Hol die fälligen Sätze aus dem Kopf. So bleiben sie.</p><div class="row"><small>${due} ${due === 1 ? 'Satz' : 'Sätze'} fällig</small><button class="btn" data-act="wiederholen">Los geht’s</button></div></section>`
-    : `<section class="ek-hero"><h2>Notfall-Training</h2><p>Eine Minute unter Druck: Lage hören, Rettungssatz laut sagen.</p><div class="row"><small>${S.drill.d === today() ? 'Heute geschafft' : 'Heute noch offen'}</small><button class="btn" data-act="drill">Los geht’s</button></div></section>`;
-  return `<h2 class="seitentitel">Entdecken</h2>${hero}
-  ${G('mic', 'Sprechen')}
-  ${K('gespraech', 'chat', 'gruen', 'Gespräche üben', 'Kick-off, Rückfrage, Anruf, Frist. Ein Kollege fragt, du antwortest laut.')}
+  const K = (act, icon, farbe, t, sub) => `<button class="ek" data-act="${act}"><span class="ek-t"><b>${t}</b><small>${sub}</small></span><span class="ek-i ${farbe}">${ico(icon)}</span></button>`;
+  const G = t => `<h3 class="ek-gruppe">${t}</h3>`;
+  return `<h2 class="seitentitel">Entdecken</h2><p class="muted mt0">Extra-Übungen, wenn du Lust auf mehr hast. Dein Plan auf „Lernen“ reicht aber völlig.</p>
+  ${G('Sprechen')}
+  ${K('gespraech', 'chat', 'gruen', 'Gespräche üben', 'Ein Kollege fragt, du antwortest laut')}
+  ${K('termin', 'uhr', 'orange', 'Termin-Training', 'Satz sagen, bevor die Uhr abläuft')}
   ${K('aussprache', 'mund', 'lila', 'Aussprache-Ecke', 'th, w und andere Stolpersteine')}
-  ${G('check', 'Festigen')}
-  ${K('aufw', 'flamme', 'gruen', 'Aufwärmen', S.aufw.d === today() ? 'Heute schon geschafft. Noch eine Runde geht immer.' : 'Alte Sätze gemischt aus dem Kopf holen. 5 Minuten.')}
-  ${K('termin', 'uhr', 'orange', 'Termin-Training', 'Situation hören, Satz in ' + S.tempo + ' Sekunden laut sagen.')}
-  ${K('schatz', 'schatz', 'lila', 'Schatzkiste', 'Deine Fächer und was sicher sitzt')}
-  ${K('stolper', 'lampe', 'gelb', 'Meine Stolpersätze', st ? st + (st === 1 ? ' Satz' : ' Sätze') + ' zum Nachüben' : 'Gerade keine. Stark.')}
-  ${K('hoeren', 'kopfhoerer', 'orange', 'Hören und nachsprechen', 'Nachsprechen, Hörquiz, Gute-Nacht-Runde')}
+  ${G('Hören und festigen')}
+  ${K('hoeren', 'kopfhoerer', 'gelb', 'Hören und nachsprechen', 'Auch abends zum Einschlafen')}
   ${K('muster', 'muster', 'gruen', 'Satzmuster', 'Ein Baustein wechselt, der Rest bleibt')}
-  ${G('kalender', 'Für deinen Termin')}
-  ${K('zettel', 'zettel', 'lila', 'Termin vorbereiten', 'Eigene Sätze anlegen und üben')}
-  ${K('spick', 'karten', 'gelb', 'Spickzettel', 'Deine Sätze groß zum Ablesen')}
-  ${G('buch', 'Nachschlagen')}
-  ${K('bibliothek', 'suche', 'orange', 'Alle Sätze', 'Suchen, filtern, anhören')}
-  ${K('zu-hilfe', 'frage', 'gruen', 'Hilfe und Anleitung', 'So funktioniert die Sprachwerkstatt')}`;
+  ${G('Deine eigenen Sätze')}
+  ${K('zettel', 'stift', 'lila', 'Termin vorbereiten', 'Sätze für deinen nächsten Termin anlegen')}
+  ${K('bibliothek', 'suche', 'orange', 'Alle Sätze', 'Suchen, anhören, nachschlagen')}
+  <p class="mitte mt16"><a href="#hilfe">So funktioniert die Sprachwerkstatt</a></p>`;
 }
 function hoerenSheet() {
   openSheet(`<h2 class="mt16">Hören und nachsprechen</h2><div class="mt12">
@@ -402,70 +396,83 @@ function hoerenSheet() {
 }
 
 function vNotfall() {
-  return `<h2 class="seitentitel">Notfallkoffer</h2>
-  <button class="drillkarte" data-act="drill">${ico('boje')}<span><b>Notfall-Training</b><small>1 Minute · ${S.drill.d === today() ? 'heute geschafft' : 'heute noch offen'}</small></span>${ico('play')}</button>
-  <section class="card lila"><div class="row"><span><b>1 Minute ruhig atmen</b><br><small>4 Sekunden ein, 6 Sekunden aus. Langes Ausatmen bremst den Puls.</small></span><button class="btn k" data-act="atmen">${ico('atmen')}Start</button></div></section>
-  ${NOTFALL.map(g => `<section class="card nf"><h3>${ico(g.ico)}${esc(g.titel)}</h3><p class="zeichen">${ico('hand')}Zeichen: ${esc(g.zeichen)}</p>${g.items.map(it => {
+  const T = (act, icon, t, sub, cls = '') => `<button class="nk${cls}" data-act="${act}">${ico(icon)}<b>${t}</b><small>${sub}</small></button>`;
+  return `<h2 class="seitentitel">Notfallkoffer</h2><p class="muted mt0">Gleich ein Termin oder mittendrin hakt es? Hier ist deine Hilfe.</p>
+  <div class="nk-reihe">
+    ${T('drill', 'boje', 'Training', '1 Minute', ' heiss')}
+    ${T('atmen', 'atmen', 'Ruhig atmen', '1 Minute')}
+    ${T('spick', 'zettel', 'Spickzettel', 'Zum Ablesen')}
+  </div>
+  <h3 class="ek-gruppe">Rettungssätze</h3>
+  <div class="nf-grid">${NOTFALL.map((g, i) => `<button class="nf-k" data-act="nf-gruppe" data-g="${i}">${ico(g.ico)}<b>${esc(g.titel)}</b><small>${ico('hand')}${esc(g.zeichen)}</small></button>`).join('')}</div>
+  <button class="schatz mt16" data-act="ohrwurm-sheet"><span class="schatz-k lila">${ico('mund')}</span><span class="schatz-t"><b>Ohrwurm</b><small>Die 5 wichtigsten Sätze im Takt mitsprechen</small></span><i class="chev"></i></button>`;
+}
+function nfGruppeSheet(i) {
+  const g = NOTFALL[i];
+  openSheet(`<div class="schatz-kopf">${ico(g.ico)}<h2>${esc(g.titel)}</h2></div><p class="zeichen mitte">${ico('hand')}Zeichen: ${esc(g.zeichen)}</p>${g.items.map(it => {
     const s = typeof it === 'string' ? byId(it) : null; const en = s ? enOf(s) : it.en, de = s ? fill(s.de) : it.de, laut = s ? fill(s.laut) : it.laut;
     return `<button class="nfb" data-say="${esc(en)}" data-slow="1"><span><b lang="en">${esc(en)}</b><small class="muted">${esc(de)}</small><span class="laut"><b>SO KLINGT ES</b><span>${esc(laut)}</span></span></span><span class="pp">${ico('play')}</span></button>`;
-  }).join('')}</section>`).join('')}
-  <section class="card ohrwurm"><h3>${ico('mund')}Ohrwurm</h3><p class="muted mt0">Die fünf wichtigsten Rettungssätze im Takt. Zweimal: erst langsam, dann normal. Sprich mit.</p>
+  }).join('')}<p class="muted mitte">Antippen spielt den Satz langsam vor.</p>`, 'Rettungssätze');
+}
+function ohrwurmSheet() {
+  openSheet(`<div class="schatz-kopf">${ico('mund')}<h2>Ohrwurm</h2></div><p class="muted mitte">Zweimal: erst langsam, dann normal. Sprich mit.</p>
   <div class="ow-text" lang="en">${OHRWURM.map(id => `<p class="ow-zeile" data-ow="${id}">${esc(enOf(byId(id)))}</p>`).join('')}</div>
-  <div class="row"><button class="btn" data-act="ohrwurm">${ico('play')}Mitsprechen</button><button class="btn sec" data-act="ohrwurm-text">Text für Suno</button></div></section>
-  <section class="card gruen"><b>Den Tag entlasten</b><p class="mt4">Leg vor und nach dem Englischtermin etwas Leichtes in den Kalender. Wer anstrengende und leichte Aufgaben abwechselt, hat weniger Stress. Das rät auch der Bundesverband Legasthenie.</p></section>
-  <section class="card"><div class="row"><span><b>Spickzettel für deinen Termin</b><br><small>Deine eigenen Sätze groß, zum Ablesen im Termin.</small></span><button class="btn sec" data-act="spick">Öffnen</button></div></section>`;
+  <button class="btn sec full mt8" data-act="ohrwurm-text">Text für Suno kopieren</button>`, 'Ohrwurm');
+  setAktion(`<button class="btn full gross" data-act="ohrwurm">${ico('play')}Mitsprechen</button>`);
 }
 
 function pilotWoche() { if (!S.start) return 0; return Math.min(PILOT_WOCHEN, Math.floor(diffDays(S.start, today()) / 7) + 1); }
 function vStand() {
-  const seenN = allSent().filter(s => seen(s.id)).length, sichN = allSent().filter(s => sicher(s.id)).length, due = dueIds().length;
+  const seenN = learnedIds().length, sichN = learnedIds().filter(sicher).length;
   const w = pilotWoche(), doneN = LEKTIONEN.filter(l => lDone(l.id)).length;
-  const last28 = Array.from({ length: 28 }, (_, i) => addDays(today(), i - 27));
   const wk = S.weekly.find(x => x.w === w);
   const diary = S.diary.slice().sort((a, b) => a.d < b.d ? -1 : 1);
   const avg = l => l.length ? (l.reduce((a, b) => a + b.stress, 0) / l.length).toFixed(1).replace('.', ',') : 'keine Angabe';
   const speicher = DB ? 'Gespeichert in deinem Claude-Bereich. Du kannst auf jedem Gerät weitermachen.' : 'Gespeichert nur in diesem Browser auf diesem Gerät. Nichts geht an uns. Mach ab und zu eine Sicherung.';
   const wks = S.weekly.slice().sort((a, b) => a.w - b.w);
+  const abzN = Object.keys(S.abz).length;
   return `<h2 class="seitentitel">Mein Stand</h2>
   <div class="stats">
     <button class="stat" data-act="liste-gelernt"><b>${seenN}</b><small>Sätze gelernt</small></button>
-    <button class="stat" data-act="liste-sicher"><b>${sichN}</b><small>sitzen sicher</small></button>
-    <button class="stat" data-act="${due ? 'wiederholen' : 'liste-gelernt'}"><b>${due}</b><small>fällig</small></button>
+    <button class="stat" data-act="schatz"><b>${sichN}</b><small>sitzen sicher</small></button>
+    <button class="stat" data-act="tage"><b>${serie()}</b><small>${serie() === 1 ? 'Tag' : 'Tage'} in Folge</small></button>
   </div>
-  <section class="card"><h3>Abzeichen</h3><p class="muted mt4">Eins für jede geschaffte Etappe. ${doneN} von ${LEKTIONEN.length} Lektionen geschafft.</p>
-  <div class="orden">${ABZEICHEN.map((a, i) => `<button class="orden-k${S.abz[i + 1] ? ' hat' : ''}" data-et="${i + 1}"><span class="orden-i">${S.abz[i + 1] ? ico('orden') : i + 1}</span><span>${esc(a)}</span></button>`).join('')}</div></section>
-  <section class="card"><b>Testpilot ${S.start ? `Woche ${w} von ${PILOT_WOCHEN}` : 'noch nicht gestartet'}</b><br><small class="muted">${S.start ? 'Start am ' + deDate(S.start) + ' · ' + S.days.length + ' Übungstage · ' + serie() + (serie() === 1 ? ' Tag' : ' Tage') + ' in Folge' : 'Startet mit deiner ersten Lektion.'}</small>
-  ${bar(w, PILOT_WOCHEN, 'grau')}
-  <div class="tage" aria-label="Übungstage der letzten 4 Wochen">${last28.map(d => `<i class="${S.days.includes(d) ? 'an' : ''}" title="${deDate(d)}"></i>`).join('')}</div>
-  <small class="muted">Letzte 4 Wochen. Grün = geübt.</small>
-  <p class="muted mt8">Pro Woche hast du ${RUHETAGE} Ruhetage. An diesen Tagen reißt deine Serie nicht.${S.start ? ' Diese Woche noch frei: ' + ruheFrei() + '.' : ''}</p></section>
-  ${S.mission.n ? `<section class="card"><b>${S.mission.n} ${S.mission.n === 1 ? 'Mission' : 'Missionen'} geschafft</b><p class="muted mt0">So oft hast du einen Satz im echten Leben benutzt.</p></section>` : ''}
-  <section class="card"><div class="row"><h3>Dein Ziel</h3><button class="btn sec" data-act="ziel">${ico('ziel')}${S.ziel.t ? 'Ändern' : 'Festlegen'}</button></div>
-  <p class="muted">${S.ziel.t ? esc(S.ziel.t) + (S.ziel.d ? ' · bis ' + deDate(S.ziel.d) : '') : 'Noch kein Ziel. Zum Beispiel: Erster Kick-off auf Englisch.'}</p></section>
-  ${S.start && !wk ? `<section class="card gruen"><h3>Wochen-Check Woche ${w}</h3><p>Wie sicher fühlst du dich gerade beim Englischsprechen?</p><div class="scale" data-scale="weekly">${Array.from({ length: 10 }, (_, i) => `<button data-v="${i + 1}" aria-pressed="false">${i + 1}</button>`).join('')}</div><small class="muted">1 = gar nicht · 10 = ganz sicher</small></section>` : ''}
+  <p class="muted mitte mt0">${S.start ? `Testpilot Woche ${w} von ${PILOT_WOCHEN} · ${doneN} von ${LEKTIONEN.length} Lektionen` : 'Der Testpilot startet mit deiner ersten Lektion.'}</p>
+  ${S.start && !wk ? `<section class="card gruen"><h3>Wochen-Check</h3><p>Wie sicher fühlst du dich gerade beim Englischsprechen?</p><div class="scale" data-scale="weekly">${Array.from({ length: 10 }, (_, i) => `<button data-v="${i + 1}" aria-pressed="false">${i + 1}</button>`).join('')}</div><small class="muted">1 = gar nicht · 10 = ganz sicher</small></section>` : ''}
+  <button class="schatz" data-act="ziel"><span class="schatz-k gruen">${ico('ziel')}</span><span class="schatz-t"><b>${S.ziel.t ? esc(S.ziel.t) : 'Wofür übst du?'}</b><small>${S.ziel.t ? (S.ziel.d ? 'bis ' + deDate(S.ziel.d) + ' · ändern' : 'ändern') : 'Ziel mit Datum festlegen, zum Beispiel ein Kick-off'}</small></span><i class="chev"></i></button>
   <section class="card"><div class="row"><h3>Englischtermine</h3><button class="btn" data-act="termin-neu">${ico('plus')}Eintragen</button></div>
-  <p class="muted">Nach jedem englischen Termin: Wie hoch war der Stress? So siehst du, ob es besser wird.</p>
   ${diary.length ? `<div class="chart">${diary.slice(-14).map(x => `<button class="${x.art === 'spontan' ? '' : 'vorb'}" data-h="${x.stress * 10}" data-entry="${esc(x.id)}" aria-label="${deDate(x.d)}: Stress ${x.stress}"></button>`).join('')}</div>
   <div class="chart-x">${diary.slice(-14).map(x => `<span>${esc(deDate(x.d).slice(0, -5))}</span>`).join('')}</div>
   <div class="legend"><span><i class="lg-g"></i>vorbereitet oder Chat</span><span><i class="lg-k"></i>spontan</span></div>
-  <p><b>Stress im Schnitt:</b> erste 3 Termine ${avg(diary.slice(0, 3))}, letzte 3 Termine ${avg(diary.slice(-3))}</p>` : '<p class="muted">Noch keine Termine eingetragen.</p>'}</section>
+  <p>Stress im Schnitt: erste 3 Termine ${avg(diary.slice(0, 3))}, letzte 3 Termine ${avg(diary.slice(-3))}</p>` : '<p class="muted">Nach jedem englischen Termin kurz eintragen, wie hoch der Stress war. So siehst du, ob es besser wird.</p>'}</section>
   ${wks.length ? `<section class="card"><h3>Sicherheit pro Woche</h3><div class="chart klein">${wks.map(x => `<button class="vorb" data-h="${x.v * 10}" data-week="${x.w}" aria-label="Woche ${x.w}: ${x.v}"></button>`).join('')}</div><div class="chart-x">${wks.map(x => `<span>W${x.w}</span>`).join('')}</div></section>` : ''}
-  ${erinKarte()}
-  <section class="card"><h3>Bericht und Sicherung</h3><p class="muted">${esc(speicher)}</p>
-  <div class="row"><button class="btn" data-act="bericht">Pilotbericht</button><button class="btn sec" data-act="sicherung">Sicherung</button></div></section>
+  <section class="card"><h3>Abzeichen <small class="muted">${abzN} von 8</small></h3>
+  <div class="orden">${ABZEICHEN.map((a, i) => `<button class="orden-k${S.abz[i + 1] ? ' hat' : ''}" data-et="${i + 1}"><span class="orden-i">${S.abz[i + 1] ? ico('orden') : i + 1}</span><span>${esc(a)}</span></button>`).join('')}</div></section>
+  <details class="faq karte"><summary>${ico('uhr')}Tägliche Erinnerung${S.erin ? ' · ' + (+S.erin) + ' Uhr' : ''}</summary><div>${erinKarte(false, true)}</div></details>
+  <details class="faq karte"><summary>${ico('zettel')}Bericht und Sicherung</summary><div><p class="muted">${esc(speicher)}</p>
+  <div class="row"><button class="btn" data-act="bericht">Pilotbericht</button><button class="btn sec" data-act="sicherung">Sicherung</button></div></div></details>
   ${feedbackKarte()}`;
 }
-function erinKarte(kurz) {
+function tageSheet() {
+  const last28 = Array.from({ length: 28 }, (_, i) => addDays(today(), i - 27));
+  openSheet(`<div class="schatz-kopf">${ico('flamme')}<h2>${serie()} ${serie() === 1 ? 'Tag' : 'Tage'} in Folge</h2></div>
+  <p class="muted mitte">${S.days.length} Übungstage seit ${S.start ? deDate(S.start) : 'heute'}</p>
+  <div class="tage" aria-label="Übungstage der letzten 4 Wochen">${last28.map(d => `<i class="${S.days.includes(d) ? 'an' : ''}" title="${deDate(d)}"></i>`).join('')}</div>
+  <small class="muted">Letzte 4 Wochen. Grün = geübt.</small>
+  <p class="mt16">Pro Woche hast du ${RUHETAGE} Ruhetage. An diesen Tagen reißt deine Serie nicht.${S.start ? ' Diese Woche noch frei: ' + ruheFrei() + '.' : ''}</p>`, 'Übungstage');
+}
+function erinKarte(kurz, innen) {
   const z = ['07', '08', '12', '18', '20'];
   const knoepfe = `<div class="zeiten">${z.map(h => `<a class="btn ${S.erin === h ? '' : 'sec'}" href="erinnerung-${h}.ics" data-erin="${h}">${+h} Uhr</a>`).join('')}</div>`;
   if (kurz) return `<section class="card gruen mt16"><h3>Morgen wieder?</h3><p>Lass dich jeden Tag erinnern. Tipp auf eine Uhrzeit, dann „Hinzufügen“.</p>${knoepfe}</section>`;
+  if (innen) return `<p>${S.erin ? `Eingerichtet für ${+S.erin} Uhr. Ändern? Neue Zeit wählen und den alten Termin im Kalender löschen.` : 'Dein Handy erinnert dich jeden Tag. Tipp auf eine Uhrzeit, dann „Hinzufügen“.'}</p>${knoepfe}<p class="muted mt8">Ohne Anmeldung, ohne Cookies. Abstellen: Termin im Kalender löschen.</p>`;
   return `<section class="card"><h3>Tägliche Erinnerung</h3><p>${S.erin ? `Eingerichtet für ${+S.erin} Uhr. Ändern? Neue Zeit wählen und den alten Termin im Kalender löschen.` : 'Dein Handy erinnert dich jeden Tag. Tipp auf eine Uhrzeit, dann „Hinzufügen“.'}</p>${knoepfe}
   <p class="muted mt8">Ohne Anmeldung, ohne Cookies. Es ist ein normaler Kalendertermin, der sich täglich wiederholt. Abstellen: Termin im Kalender löschen.</p></section>`;
 }
 function feedbackKarte() {
   return `<section class="card gruen"><h3>Sag uns, wie es läuft</h3><p>Die Sprachwerkstatt ist ein Testpilot. Jede Rückmeldung macht sie besser. Was hilft dir, was fehlt, wo hakt es?</p>
-  <div class="row"><a class="btn" href="${feedbackLink(false)}">Feedback schreiben</a><a class="btn sec" href="${feedbackLink(true)}">Mit Pilotbericht</a></div>
-  <p class="muted mb0">Öffnet dein E-Mail-Programm. Adresse: ${FEEDBACK_MAIL}</p></section>`;
+  <a class="btn full fb" href="${feedbackLink(true)}">Feedback schreiben</a>
+  <p class="muted mb0 mt8">Öffnet dein E-Mail-Programm, dein Pilotbericht ist schon drin. Adresse: ${FEEDBACK_MAIL}</p></section>`;
 }
 
 function vHilfe() {
@@ -474,11 +481,11 @@ function vHilfe() {
   const faq = (q, a) => `<details class="faq"><summary>${q}</summary><div>${a}</div></details>`;
   return `<h2 class="seitentitel">Hilfe</h2>
   <section class="card"><h3>So geht's</h3><ol class="liste mt8">
-   <li><b>Lektion starten.</b> Auf „Lernen“ tippst du in der grünen Karte auf „Weiterlernen“. Unter „Alle Etappen“ kannst du jede Etappe öffnen und eine Lektion gezielt wählen. Jede Lektion hat zwei Sätze und etwa zwölf kurze Übungen.</li>
-   <li><b>Unten auf „Weiter“.</b> Der Knopf unten führt dich zum nächsten Schritt. Hast du richtig getippt, geht es nach dem Vorlesen von selbst weiter.</li>
-   <li><b>Erst aufwärmen.</b> Jeden Tag kommt zuerst das Aufwärmen: 8 Sätze aus deinen bisherigen Lektionen, gemischt, etwa 5 Minuten. Danach zeigt die grüne Karte wieder die neue Lektion. So vergisst du Lektion 1 nicht, während du Lektion 5 lernst.</li>
-   <li><b>Fächer.</b> Gelernte Sätze liegen in 6 Fächern. Kannst du einen Satz, rutscht er weiter und kommt seltener (nach 1, 2, 4, 7, 14 und 30 Tagen). Bei „Nochmal“ geht er zurück in Fach 1. Wie voll die Fächer sind, siehst du in der Schatzkiste auf „Lernen“.</li>
-   <li><b>Termin-Training.</b> Einmal pro Woche: Du hörst eine Situation und sagst den Satz laut, bevor die Uhr abläuft. Du startest mit 6 Sekunden. Klappt es gut, wird es schrittweise weniger, bis 3 Sekunden.</li>
+   <li><b>Dein Plan für heute.</b> Auf „Lernen“ steht jeden Tag dein Plan: Aufwärmen, neue Lektion, später der Kurz-Check und einmal pro Woche das Termin-Training. Du tippst nur auf den großen Knopf, die App führt dich zum nächsten Schritt. Jede Lektion hat zwei Sätze und etwa zwölf kurze Übungen.</li>
+   <li><b>Unten auf „Weiter“.</b> Der Knopf unten führt dich zum nächsten Schritt. Hast du richtig getippt, geht es nach dem Vorlesen von selbst weiter. Weitere Hilfen wie Takt und Klang findest du hinter „Mehr“.</li>
+   <li><b>Erst aufwärmen.</b> Der Plan beginnt mit dem Aufwärmen: 8 Sätze aus deinen bisherigen Lektionen, gemischt, etwa 5 Minuten. So vergisst du Lektion 1 nicht, während du Lektion 5 lernst.</li>
+   <li><b>Schatzkiste und Etappen.</b> Unter dem Plan siehst du, wie viele Sätze sicher sitzen, und wo du auf deinem Weg stehst. Antippen zeigt deine Fächer oder alle Etappen. Dort kannst du auch eine Lektion gezielt wählen.</li>
+   <li><b>Entdecken und Notfall.</b> Unter Entdecken liegen Extra-Übungen. Der Notfallkoffer hilft kurz vor oder mitten im Termin.</li>
    <li><b>Entdecken.</b> Dort findest du Gespräche, Hörquiz, Aussprache-Ecke und deinen Sprechzettel für Termine.</li></ol></section>
   <section class="card"><h3>Für wen ist die Sprachwerkstatt?</h3><p>Für Erwachsene mit Legasthenie oder Dysgrammatismus, die Englisch im Beruf sprechen müssen. Und für alle, bei denen Vokabelpauken nie hängen geblieben ist. Keine weitere Vokabel-App: Du lernst ganze Sätze über Hören und Sprechen, Schritt für Schritt.</p></section>
   ${WEB ? `<section class="card"><h3>Als App auf dein Handy</h3><p><b>iPhone:</b> In Safari unten auf Teilen tippen, dann „Zum Home-Bildschirm“.<br><b>Android:</b> In Chrome oben rechts auf die drei Punkte, dann „App installieren“.</p></section>` : ''}
@@ -488,7 +495,7 @@ function vHilfe() {
   ${faq('Nachsprechen', 'Erst hörst du das Vorbild. Dann tippst du auf „Sprechen“ und sagst den Satz laut. Danach hörst du deine Stimme und gleich danach das Vorbild. So merkst du selbst, wo es noch anders klingt. Die Aufnahme bleibt auf deinem Gerät und wird nicht gespeichert.')}
   ${faq('Bis es sitzt', 'Tippst du „Nochmal“ oder „Fast“, kommt der Satz in derselben Runde wieder, bis du ihn einmal gekonnt hast. Als sicher gilt ein Satz erst, wenn du ihn an drei verschiedenen Tagen gekonnt hast. Die Forschung nennt das Successive Relearning.')}
   ${faq('Kritzeln', 'Zu jedem neuen Satz kritzelst du mit dem Finger ein kleines Bild. Später siehst du beim Abrufen dein Bild statt des deutschen Satzes. Das heißt weniger Lesen. Zeichnen hilft dem Gedächtnis, zumindest bei Wörtern ist das gut belegt.')}
-  ${faq('Kurz-Check', 'Eine Stunde nach der Lektion erscheint auf „Lernen“ der Kurz-Check: die Sätze von vorhin noch einmal aus dem Kopf. Ein zusätzlicher Abruf am selben Tag hilft beim Behalten.')}
+  ${faq('Kurz-Check', 'Eine Stunde nach der Lektion steht der Kurz-Check in deinem Plan: die Sätze von vorhin noch einmal aus dem Kopf. Ein zusätzlicher Abruf am selben Tag hilft beim Behalten.')}
   ${faq('Ausblenden', 'Du sprichst den Satz, dann verschwindet ein Baustein. Du sprichst ihn wieder ganz, auch die Lücke. Am Ende sagst du ihn ohne Vorlage. Bei jeder Runde musst du weniger lesen. So lernen Schauspieler ihre Texte.')}
   ${faq('Takt', 'Der Knopf „Takt“ klopft den Satz vor: laute Klicks für die betonten Wörter, leise für die kleinen. Klopf mit, dann sprich. Englisch lebt vom Rhythmus.')}
   ${faq('Tausch den Teil', 'Ein Baustein wechselt, du sagst den neuen Satz laut. Danach hörst du das Vorbild. So lernst du einen Satzbau für viele Fälle.')}
@@ -503,7 +510,8 @@ function vHilfe() {
   ${faq('Vorlesen und Anfang', 'Beim Abrufen liest die App die Situation und den deutschen Satz vor, damit du nicht erst entziffern musst. Unter „Aa“ stellst du ein, ob das automatisch oder nur auf Knopfdruck passiert. Hängst du fest, zeigt „Anfang“ den ersten Baustein und spricht ihn langsam vor. Erst selbst versuchen, dann Hilfe.')}
   ${faq('Notfall-Training', 'Ein Kollege spricht schnell oder du sollst sofort etwas sagen. Du hast vier Sekunden für einen Rettungssatz, laut. Danach siehst du passende Sätze. Eine Minute am Tag reicht.')}
   ${faq('Ohne Mikro', 'Du sitzt im Zug oder im Büro und kannst nicht laut sprechen? Tipp beim Nachsprechen auf „Ohne Mikro“. Dann hörst du zu und sprichst in Gedanken mit. Laut sprechen bleibt aber das, was am meisten hilft.')}
-  ${faq('Deutsch ausblenden', 'Mit dem Knopf „Deutsch“ blendest du die Übersetzung aus. Dann musst du dich an die Bedeutung erinnern. Antippen zeigt sie kurz wieder.')}
+  ${faq('Deutsch ausblenden', 'Unter „Aa“ kannst du die deutsche Übersetzung bei neuen Sätzen ausblenden. Dann musst du dich an die Bedeutung erinnern. Antippen zeigt sie kurz wieder.')}
+  ${faq('Den Tag entlasten', 'Leg vor und nach dem Englischtermin etwas Leichtes in den Kalender. Wer anstrengende und leichte Aufgaben abwechselt, hat weniger Stress. Das rät auch der Bundesverband Legasthenie.')}
   ${faq('Klang', 'Der Knopf „Klang“ zeigt dir, wie der Satz für deutsche Ohren klingt, und einen kurzen Aussprachetipp. Noch mal tippen blendet es wieder aus.')}
   ${faq('Tipp (Glühbirne)', 'Hängst du fest, tipp auf die Glühbirne. Sie streicht eine falsche Antwort, legt den nächsten Baustein oder zeigt den richtigen. Das ist kein Mogeln, sondern Lernen.')}
   ${faq('Hören und verstehen', 'Du hörst einen Satz und wählst, was er auf Deutsch heißt. Ganz ohne Lesen des englischen Textes.')}
@@ -516,7 +524,7 @@ function vHilfe() {
   ${faq('Ich höre nichts', 'Auf dem iPhone: Stell den Schalter an der Seite auf laut und dreh die Lautstärke hoch. Die Sätze sind als Tonaufnahmen gespeichert und sollten überall spielen. Hilft das nicht, schreib uns an ' + FEEDBACK_MAIL + '.')}
   ${faq('Was ist die Lautschrift?', '„SO KLINGT ES“ zeigt den Satz so, wie ein Deutscher ihn lesen würde. Das ist eine Krücke, kein Ersatz fürs Anhören. „dh“ und „th“ heißen: Zungenspitze kurz zwischen die Zähne. In den Einstellungen (Aa) kannst du sie ausblenden.')}
   ${faq('Warum diese Schrift und so viel Abstand?', 'Die Schrift Atkinson Hyperlegible ist für gute Lesbarkeit gebaut. Wichtiger als die Schrift sind Abstände zwischen Buchstaben, Wörtern und Zeilen. Unter „Aa“ stellst du größere Schrift und weite Abstände ein.')}
-  ${faq('Was sind Stolpersätze?', 'Sätze, bei denen du falsch getippt oder „Noch nicht“ gewählt hast. Sie landen in einer eigenen Liste. Konntest du einen Satz später wieder, verschwindet er von selbst.')}
+  ${faq('Was sind Stolpersätze?', 'Sätze, bei denen du „Nochmal“ gewählt hast. Sie kommen beim Aufwärmen bevorzugt dran, bis du sie wieder kannst. In der Schatzkiste übst du sie gezielt als Wackelkandidaten.')}
   ${faq('Was sind Ruhetage?', 'Pro Woche darfst du zwei Tage auslassen, ohne dass deine Serie reißt. Lernen soll nicht stressen.')}
   ${faq('Wie werde ich ans Üben erinnert?', 'Unter Mein Stand, Tägliche Erinnerung, wählst du eine Uhrzeit. Dein Handy legt dann einen Kalendertermin an, der sich jeden Tag wiederholt und dich mit einem Hinweis erinnert. Dafür brauchst du kein Konto und keine Cookies. Abstellen: den Termin im Kalender löschen.')}
   ${faq('Wo liegen meine Daten?', WEB ? 'Nur in diesem Browser auf deinem Gerät. Es gibt kein Konto, nichts geht an uns. Unter Mein Stand, Sicherung, kannst du alles kopieren und wieder einspielen.' : 'Wenn du in Claude angemeldet bist, in deinem privaten Bereich dieser Seite. Den sieht niemand sonst. Sonst nur in diesem Browser.')}
@@ -670,9 +678,10 @@ const taktHtml = en => `<div class="takt" id="takt" hidden lang="en">${taktWorte
 function rundRow(en, o = {}) {
   const b = (attr, ic, t, cls = '') => `<button class="rund${cls}" ${attr}><span>${ico(ic)}</span>${t}</button>`;
   let h = b(`data-say="${esc(en)}"`, 'play', 'Anhören') + (o.auf ? '' : b(`data-say="${esc(en)}" data-slow="1"`, 'langsam', 'Langsam'));
-  if (o.takt) h += b(`data-act="takt" data-en="${esc(en)}"`, 'flamme', 'Takt');
-  if (o.de) h += b(`data-act="de-toggle" aria-pressed="${S.set.deAus === 'ja' ? 'false' : 'true'}"`, 'uebers', 'Deutsch');
-  if (o.klang && o.s && (o.s.laut || o.s.tip)) h += b(`data-act="klang" aria-pressed="${S.set.laut === 'ja'}"`, 'mund', 'Klang');
+  let x = '';
+  if (o.takt) x += b(`data-act="takt" data-en="${esc(en)}"`, 'flamme', 'Takt', ' extra');
+  if (o.klang && o.s && (o.s.laut || o.s.tip)) x += b(`data-act="klang" aria-pressed="${S.set.laut === 'ja'}"`, 'mund', 'Klang', ' extra');
+  if (x) h += (MEHR ? x : x.replace(/class="rund extra"/g, 'class="rund extra" hidden') + b('data-act="mehr" aria-label="Mehr Hilfen zeigen"', 'plus', 'Mehr'));
   if (o.url) h += meineKnopf(o.url);
   if (o.auf) h += kannAufnehmen() ? b('data-act="mr"', 'mic', 'Aufnehmen') : `<label class="rund"><span>${ico('mic')}</span>Aufnehmen<input type="file" accept="audio/*" capture="user" data-act="aufnahme" hidden></label>`;
   if (o.pruef && DICT) h += b(`data-act="pruef" data-id="${esc(o.pruef)}"`, 'check', 'Prüfen');
@@ -682,7 +691,7 @@ const hoerRund = en => `<div class="rundrow"><button class="rund gross" data-say
 const klangBox = s => (s.laut || s.tip) ? `<div class="klangbox">${s.laut ? `<div class="laut"><span>${esc(fill(s.laut))}</span></div>` : ''}${s.tip ? `<p class="tipklein">${esc(s.tip)}</p>` : ''}</div>` : '';
 const deTr = s => `<p class="de tr" data-act="de-zeig">${esc(fill(s.de))}</p>`;
 function sitHtml() { if (!L || !L.lk || !SIT[L.lk.n - 1]) return ''; return `<p class="situation">${ico('flagge')}<span>${esc(SIT[L.lk.n - 1])}</span></p>`; }
-let LEISE = false;
+let LEISE = false, MEHR = false;
 function kopf(typ, extra = '') { const [ic, lab] = TYP[typ]; return `<div class="step">${ico(ic)}<span>${lab}</span>${extra}</div>`; }
 function kopfTipp(typ, extra = '') { return `<div class="step-row">${kopf(typ, extra)}${L.ok ? '' : `<button class="tippbtn" data-act="tipp" aria-label="Tipp: eine Hilfe zeigen">${ico('lampe')}</button>`}</div>`; }
 async function richtigWeiter(en) {
@@ -880,7 +889,7 @@ function missionHeute() {
 }
 function missionHtml() {
   const m = missionHeute(); if (!m) return '';
-  if (m.alt && !m.gefragt) { const a = byId(m.alt); if (a) return `<section class="card mission"><b>Mission von gestern</b><p class="mt4" lang="en">„${esc(enOf(a))}“</p><p class="muted mt0">Hast du den Satz einmal im echten Leben gesagt?</p><div class="row"><button class="btn sec" data-act="mission" data-ok="0">Nein</button><button class="btn" data-act="mission" data-ok="1">${ico('check')}Ja</button></div></section>`; }
+  if (m.alt && !m.gefragt) { const a = byId(m.alt); if (a) return `<section class="card mission"><b>Mission von gestern</b><p class="mt4" lang="en">„${esc(enOf(a))}“</p><p class="muted mt0">Schon mal im echten Leben gesagt?</p><div class="row"><button class="btn sec" data-act="mission" data-ok="0">Nein</button><button class="btn" data-act="mission" data-ok="1">${ico('check')}Ja</button></div></section>`; }
   const s = byId(m.id);
   return `<section class="card mission"><div class="row"><span><b>Mission heute</b><br><span lang="en" class="mission-en">„${esc(enOf(s))}“</span><br><small class="muted">Einmal im echten Leben sagen: im Auto, zu Siri, im Chat.</small></span><button class="pp" data-say="${esc(enOf(s))}" aria-label="Anhören">${ico('play')}</button></div></section>`;
 }
@@ -956,8 +965,8 @@ function lFeier() {
   <h2>${lk ? 'Lektion geschafft!' : 'Geschafft!'}</h2><p class="muted">${lk ? esc(lk.t) : ''}</p>
   <div class="chiprow mitte"><span class="chip">${ico('schatz')}${L.ids.length} ${L.ids.length === 1 ? 'Satz' : 'Sätze'} gelernt</span><span class="chip">${ico('check')}${L.fehler ? L.fehler + '× neu probiert' : 'Ohne Fehlversuch'}</span><span class="chip">${ico('flamme')}${serie()} ${serie() === 1 ? 'Tag' : 'Tage'} in Folge</span></div>
   ${neuAbz ? `<div class="abz-neu">${ico('orden')}<span><small>Neues Abzeichen</small><b>${esc(ABZEICHEN[neuAbz - 1])}</b><small>Etappe ${neuAbz} komplett</small></span></div>` : ''}
-  <p>In einer Stunde gibt es einen Kurz-Check, morgen kommen die Sätze wieder.</p>${S.drill.d === today() ? '' : `<button class="drillkarte mt12" data-act="drill">${ico('boje')}<span><b>Noch 1 Minute Notfall-Training</b></span>${ico('play')}</button>`}</div>${S.erin ? figuren(S.days.length + 1) : erinKarte(true)}`,
-    next && lk ? `<div class="row"><button class="btn sec" data-act="zu">Fertig</button><button class="btn" data-act="lektion" data-l="${next.id}">Nächste Lektion</button></div>` : `<div class="row">${due ? `<button class="btn" data-act="wiederholen">Jetzt ${due} wiederholen</button>` : ''}<button class="btn sec" data-act="zu">Fertig</button></div>`);
+  <p>In einer Stunde kommt der Kurz-Check. Er steht dann in deinem Plan.</p></div>${S.erin ? figuren(S.days.length + 1) : erinKarte(true)}`,
+    `<button class="btn full gross" data-act="zu">Zurück zu meinem Plan</button>`);
 }
 
 /* ---------- Wiederholen ---------- */
@@ -1330,6 +1339,7 @@ function setSheetUi() {
   <label class="f">Neue Sätze pro Tag</label>${seg('perDay', [[2, '2'], [3, '3'], [4, '4']])}
   <label class="f">Schriftgröße</label>${seg('size', [['normal', 'Normal'], ['gross', 'Groß'], ['sehrgross', 'Sehr groß']])}
   <label class="f">Abstände zwischen Buchstaben und Zeilen</label>${seg('weit', [['nein', 'Normal'], ['ja', 'Weit']])}
+  <label class="f">Deutsche Übersetzung</label>${seg('deAus', [['nein', 'Zeigen'], ['ja', 'Erst antippen']])}
   <label class="f">Lautschrift „So klingt es“</label>${seg('laut', [['ja', 'Zeigen'], ['nein', 'Ausblenden']])}
   <label class="f">Wortart unter den Bausteinen („wer“, „tut“ …)</label>${seg('rollen', [['ja', 'Zeigen'], ['nein', 'Ausblenden']])}
   <label class="f">Farbige Bausteine</label>${seg('farben', [['ja', 'Farbig'], ['nein', 'Einfarbig']])}
@@ -1428,17 +1438,22 @@ document.addEventListener('click', async ev => {
     case 't-auf': tAuf(); break;
     case 't-rate': { const id = T.q[T.i]; if (+a.dataset.r === 3) { T.ok++; rate(id, 3, { frei: true }); } else rate(id, 1); T.i++; tRunde(); break; }
     case 'schatz': schatzSheet(); break;
+    case 'etappen': etappenSheet(); break;
+    case 'nf-gruppe': nfGruppeSheet(+a.dataset.g); break;
+    case 'ohrwurm-sheet': ohrwurmSheet(); break;
+    case 'tage': tageSheet(); break;
     case 'wackel': { const ids = learnedIds().filter(id => fachVon(id) <= 2); closeSheet(); wiederholStart(shuffle(ids)); break; }
     case 'de-vor': { const id = T ? T.q[T.i] : R ? R.q[R.i] : null; if (id) sprichDe(deVorText(byId(id)), a); break; }
     case 'w-anfang': { if (!R) break; R.anf = true; wRender(); speak(fill(byId(R.q[R.i]).c[0][0]), true); break; }
     case 'drill-auf': drillAuf(); break;
     case 'drill-rate': { if (+a.dataset.r === 3) N.ok++; N.i++; drillRunde(); break; }
+    case 'mehr': { MEHR = true; const r = a.closest('.rundrow'); if (r) $$('.extra', r).forEach(x => x.hidden = false); a.remove(); break; }
     case 'leise': LEISE = !LEISE; if (L) lRender(); else if (R) wRender(); break;
     case 'takt': taktSpielen(a.dataset.en); break;
     case 'zeig-de': a.classList.toggle('zu'); break;
     case 'kritzel-neu': L.sub = null; lRender(); break;
     case 'kritzel-ok': kritzelSpeichern(L.st[L.i].id); toast('Gespeichert. Das Bild hilft dir später beim Erinnern.'); lWeiter(); break;
-    case 'kurzcheck': { const ids = (S.check && S.check.ids || []).filter(byId); S.check = null; save(); if (ids.length) wiederholStart(ids); break; }
+    case 'kurzcheck': { const ids = (S.check && S.check.ids || []).filter(byId); if (S.check) S.check.fertig = true; save(); if (ids.length) wiederholStart(ids); break; }
     case 'ab-gesagt': { const s = byId(L.st[L.i].id); if (L.sub.h >= s.c.length) { L.ok = true; lRender(); speak(enOf(s), false); } else { L.sub.h++; lRender(); } break; }
     case 'mt-gesagt': { const i0 = L.i, en = a.dataset.en; a.disabled = true; await Promise.race([speak(en, false), pause(4500)]); if (!L || L.i !== i0) break; const mu = byId(L.st[L.i].id).muster; L.sub.k++; if (L.sub.k >= mu.vars.length) L.ok = true; lRender(); break; }
     case 'mission': { S.mission.ok = a.dataset.ok === '1'; if (S.mission.ok) S.mission.n = (S.mission.n || 0) + 1; S.mission.gefragt = true; save(); render(); toast(S.mission.ok ? 'Stark. Genau so kommt Englisch in den Alltag.' : 'Kein Problem. Heute gibt es eine neue Mission.'); break; }

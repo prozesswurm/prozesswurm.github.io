@@ -33,6 +33,8 @@ Erfolg heißt: Wer sie ein bis zwei Jahre nutzt, spricht im Job sicherer Englisc
 - Lesbarkeit zuerst: Atkinson Hyperlegible, große Schrift, weite Abstände einstellbar, kein reines Weiß, kein Blocksatz, keine Kursivschrift für Inhalte.
 - Wenig Text pro Bildschirm, Kacheln wie in der Lernwerkstatt. Alles Englische auch zum Anhören, auch langsam.
 - Farben haben immer dieselbe Bedeutung und sind nie das einzige Merkmal (Beschriftung unter jedem Baustein).
+- Geführt statt Knopfwald (seit 14.12.2026): „Lernen“ zeigt nur den Tagesplan (Aufwärmen, neue Lektion, Kurz-Check, einmal pro Woche Termin-Training) mit genau einem Hauptknopf, darunter Schatzkiste und Etappe. Extras gehören nach Entdecken, Hilfe für den Ernstfall in den Notfallkoffer. Neue Funktionen kommen als Schritt in den Plan oder als Kachel, nie als weiterer Knopf auf die Startseite.
+- In Übungen höchstens zwei Hilfeknöpfe sichtbar (Anhören, Langsam), weitere hinter „Mehr“. Kein Durchstreichen als Erledigt-Zeichen, Haken reicht.
 
 ## Daten und Sicherheit
 
