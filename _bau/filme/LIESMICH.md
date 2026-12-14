@@ -38,22 +38,24 @@ Lernfilme (lernwerkstatt/filme/<id>.mp4) und die Überblicks-Reels gebaut wurden
 
 ## Reels posten: Instagram und YouTube gleichzeitig (seit 13.12.2026)
 
-Jedes Reel geht auf beide Kanäle, im selben Arbeitsgang. Beide laufen über Composio
-(Konten „prozesswurm“ bei instagram und youtube).
+Jedes Reel geht auf beide Kanäle, im selben Arbeitsgang. Kein Reel nur auf einem Kanal.
+YouTube läuft über Upload-Post (Profil „default“, Kanal @prozesswurm), Instagram über Composio (Konto „prozesswurm“),
+bis Instagram auch bei Upload-Post verbunden ist. Dann beides in einem Aufruf über Upload-Post.
 
 1. mp4 (1080 x 1920) nach `insta/JJJJ-MM-TT/` legen, einchecken und pushen (Abholordner, damit Instagram die Datei per Adresse holen kann).
-2. Instagram: INSTAGRAM_POST_IG_USER_MEDIA (video_url = https://prozesswurm.de/insta/JJJJ-MM-TT/<datei>.mp4, media_type REELS,
-   share_to_feed true), danach INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH mit max_wait_seconds 180.
-3. YouTube: YOUTUBE_MULTIPART_UPLOAD_VIDEO mit derselben Datei (videoFile, mimetype video/mp4).
-   - Titel: höchstens 100 Zeichen, mit „#Shorts“ am Ende. Hochformat und unter 3 Minuten, dann wird es ein Short.
-   - Beschreibung: Instagram-Text übernehmen, Hinweis „Mit KI erstellt“, Link https://prozesswurm.de.
-   - categoryId 27 (Bildung), privacyStatus public, Tags passend zum Thema (Prozessmanagement, Lean, KI …).
+2. Instagram (Composio): INSTAGRAM_POST_IG_USER_MEDIA (video_url = https://prozesswurm.de/insta/JJJJ-MM-TT/<datei>.mp4,
+   media_type REELS, share_to_feed true), danach INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH mit max_wait_seconds 180.
+3. YouTube (Upload-Post): Datei mit create_media_upload bereitstellen (PUT der Datei, dann complete_media_upload),
+   dann upload_video mit user „default“, platforms [youtube] und dem media_url.
+   - Titel: „<Spruch>“ – Prozesswurm gegen Doktor Kuddelmuddel, Folge N #Shorts (höchstens 100 Zeichen).
+   - Beschreibung: Instagram-Text, dann „Mehr auf https://prozesswurm.de“ und „Mit KI erstellt.“
+   - platformOptions: youtubePrivacyStatus public, youtubeCategoryId 27 (Bildung), youtubeContainsSyntheticMedia true,
+     youtubeDefaultLanguage und youtubeDefaultAudioLanguage de, youtubeSelfDeclaredMadeForKids false, passende youtubeTags.
    - Text im Ton der Marke (Skill prozesswurm-stil).
-4. Prüfen: beide Links (Instagram-Permalink, youtube.com/shorts/<id>) in die Antwort schreiben.
+4. Beide Links (Instagram-Permalink, YouTube-Link) in die Antwort schreiben.
 5. Erst wenn beide Kanäle oben sind: Abholordner löschen, einchecken, pushen.
 
 Klappt einer der beiden Kanäle nicht, das klar sagen und den Abholordner stehen lassen, bis beide durch sind.
 
-Bekannte Grenze: YouTube erlaubt über die Composio-Verbindung nur eine begrenzte Zahl Aufrufe pro Tag (ein Hochladen kostet viel davon).
-Meldet YouTube „quotaExceeded“, ist das Tageskontingent leer. Es füllt sich um 9 Uhr deutscher Zeit wieder auf (Mitternacht in Kalifornien).
-Dann den YouTube-Teil am nächsten Tag nachholen und den Abholordner so lange stehen lassen.
+Grenzen: Upload-Post kostenlos = 10 Uploads im Monat (ein Aufruf zählt einmal, Neustart jeweils am 13.).
+Composio-YouTube nicht mehr nutzen: dessen gemeinsames Tageskontingent ist meist leer („quotaExceeded“).
