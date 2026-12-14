@@ -14,6 +14,10 @@ Erfolg heißt: Wer sie ein bis zwei Jahre nutzt, spricht im Job sicherer Englisc
 - Ganze Sätze als Block statt Vokabeln. Jeder Satz läuft durch hören, nachsprechen, legen, Muster, abrufen.
 - Grammatik nur über Muster und Farben (wer, tut, was, wann/wo/wie, Floskel), nie über Regeln oder Fachbegriffe.
 - Wiederholen mit wachsenden Abständen (1, 2, 4, 7, 14, 30 Tage).
+- Festigen vor Neuem (seit 14.12.2026): Jeden Tag zuerst Aufwärmen mit 8 alten Sätzen, gemischt aus allen Lektionen (fällige, Stolpersätze, dann die am längsten nicht geübten). Erst danach zeigt die Startkarte die neue Lektion. Ein Erfolg bei einem nicht fälligen Satz schiebt ihn nicht vorzeitig ins nächste Fach.
+- Sechs Fächer sichtbar in der Schatzkiste (auf „Lernen“ und unter Entdecken), alles antippbar. Wackelkandidaten (Fach 1 und 2) gezielt üben.
+- Termin-Training einmal pro Woche: Situation wird auf Deutsch vorgelesen, dann läuft die Uhr. Start mit 6 Sekunden, ab 80 Prozent sofort parat eine Sekunde weniger bis 3, unter 50 Prozent wieder mehr Zeit. Nie mit Druck einsteigen.
+- Beim Abrufen: Situation und deutscher Satz werden vorgelesen (einstellbar unter „Aa“), Hilfe „Anfang“ zeigt den ersten Baustein. Bewertet wird mit zwei großen Knöpfen „Nochmal“ und „Sitzt“.
 - Hilfe gegen die Angst: Notfallkoffer, Atmen, Offenheitssatz, Spickzettel.
 - Erst selbst versuchen, dann Hilfe: KI und Antwortideen nehmen das Lernen nie ab.
 

@@ -529,6 +529,32 @@ mark{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 2px;f
 .item-t{flex:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:0;background:none;padding:0;color:var(--fg)}
 .lead{font-size:1.05em}
 .zurueck{margin:12px 0 0}.zurueck a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.9rem}
+/* Festigen: Schatzkiste, Fächer, Termin-Training */
+.hero-badge .ico{width:22px;height:22px}
+.hero-ok{display:flex;gap:6px;align-items:center;font-weight:700;margin:0 0 12px!important;position:relative}
+.hero-ok .ico{width:18px;height:18px}
+.schatz{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:var(--surface);color:var(--fg);border-radius:var(--r);padding:14px 16px;margin:0 0 16px;box-shadow:var(--shadow)}
+.schatz-k{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--gold-soft);color:var(--gold);flex:none}
+.schatz-k .ico{width:26px;height:26px}
+.schatz-t{flex:1;display:flex;flex-direction:column;gap:2px}
+.schatz-t b{font-family:var(--display);font-size:1.05rem}
+.schatz-t small{color:var(--muted);font-size:.8rem}
+.faecher{display:flex;align-items:flex-end;gap:4px;height:40px;flex:none}
+.faecher i{display:block;width:8px;border-radius:3px;background:var(--kuddel);opacity:.5}
+.faecher i.gut{background:var(--worm);opacity:1}
+.schatz-kopf{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px;color:var(--gold)}
+.schatz-kopf .ico{width:44px;height:44px}
+.schatz-kopf h2{color:var(--fg);margin:0;text-align:center}
+.fach{background:var(--surface);border-radius:var(--r);padding:12px 14px;margin:12px 0;box-shadow:var(--shadow);border-left:5px solid var(--kuddel-soft)}
+.fach.gut{border-left-color:var(--worm)}
+.fach-kopf{display:flex;gap:12px;align-items:center}
+.fach-kopf>span:nth-child(2){flex:1;display:flex;flex-direction:column}
+.fach-kopf small{color:var(--muted)}
+.fach-n{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--sunk);font-family:var(--display);font-weight:800}
+.fach.gut .fach-n{background:var(--worm-soft);color:var(--worm-ink)}
+.fach-z{font-family:var(--display);font-weight:800;font-size:1.3rem}
+.fach .list{margin-top:10px}
+.uhr.t i{animation-duration:var(--dauer,4s)}
 </style>
 </head>
 <body>
