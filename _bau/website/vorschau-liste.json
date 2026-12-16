@@ -180,6 +180,18 @@
   "bild": "assets/img/titel-zukunftsstadt.webp"
  },
  {
+  "datei": "wurmloch",
+  "titel": "Wurmloch: der kurze Weg zum besseren Ablauf",
+  "oben": "Prozesswurm und KI",
+  "bild": "assets/img/titel-zukunftsstadt.webp"
+ },
+ {
+  "datei": "wurmloch-steckbrief",
+  "titel": "Prozesssteckbrief in 15 Minuten, mit KI",
+  "oben": "Wurmloch · Anweisung zum Kopieren",
+  "bild": "assets/img/titel-zukunftsstadt.webp"
+ },
+ {
   "datei": "404",
   "titel": "Seite nicht gefunden",
   "oben": "Prozessmanagement einfach erklärt",

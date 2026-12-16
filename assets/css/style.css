@@ -811,3 +811,8 @@ html.spiel-offen, html.spiel-offen body { overflow: hidden; overscroll-behavior:
   .issue-list > li:not(:first-child) .issue-date .tag { display: none; }
 }
 @media (max-width: 520px) { .issue-list > li:not(:first-child) .ai-note { font-size: 0.5rem; padding: 0 4px; right: 3px; bottom: 3px; } }
+
+/* Wurmloch: Anweisung zum Kopieren (seit 16.12.2026) */
+.prompt-box { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: var(--radius-m); background: var(--worm-soft); }
+.prompt { margin: 0; padding: 14px 16px; border-radius: var(--radius-s); background: var(--surface); color: var(--fg); border: 1px solid var(--line); font-family: var(--font-body); font-size: 0.95rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 22rem; overflow-y: auto; }
+.prompt-box .button { align-self: flex-start; }

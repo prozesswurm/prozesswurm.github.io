@@ -191,6 +191,18 @@
       } else { selectText(btn.previousElementSibling); }
     });
   });
+  /* Wurmloch: Anweisung aus einem Textblock kopieren */
+  doc.querySelectorAll("[data-copy-von]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var quelle = doc.getElementById(btn.getAttribute("data-copy-von"));
+      if (!quelle) return;
+      var old = btn.textContent;
+      var done = function () { btn.textContent = "Kopiert"; setTimeout(function () { btn.textContent = old; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(quelle.textContent).then(done, function () { selectText(quelle); });
+      } else { selectText(quelle); }
+    });
+  });
   /* Seite weitergeben (Fußzeile): am Handy das Teilen-Menü, sonst Link kopieren */
   doc.querySelectorAll("[data-teilen]").forEach(function (btn) {
     btn.addEventListener("click", function () {
