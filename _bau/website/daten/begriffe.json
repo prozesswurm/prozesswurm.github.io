@@ -234,12 +234,6 @@
   "lektion": "l01"
  },
  {
-  "t": "Liegezeit",
-  "d": "Die Zeit, in der ein Vorgang wartet und niemand daran arbeitet. Meist der größte Teil der Durchlaufzeit.",
-  "stufe": "B2",
-  "lektion": "l09"
- },
- {
   "t": "Live-Gang",
   "d": "Der Tag, ab dem ein neuer oder geänderter Ablauf im Alltag gilt.",
   "stufe": "B2",
@@ -502,6 +496,12 @@
   "d": "Eine KI bevorzugt oder benachteiligt etwas, weil ihre Trainingsdaten einseitig waren. Im Englischen „Bias“.",
   "stufe": "C1",
   "lektion": "e03"
+ },
+ {
+  "t": "Wartezeit",
+  "d": "Die Zeit, in der ein Vorgang wartet und niemand daran arbeitet. Meist der größte Teil der Durchlaufzeit. Auch Liegezeit genannt.",
+  "stufe": "B2",
+  "lektion": "k07"
  },
  {
   "t": "Workshop",
