@@ -27,7 +27,9 @@ Regeln seit 29.10.2026 (bitte einhalten):
   Lernwerkstatt; die Website verlinkt nur dorthin und zeigt sie nicht noch einmal (Wunsch 29.10.2026).
 - Platzhalter für Seiten: {{lektionen:b01,b02}} (Lektionskarten), {{lernpfad:Name|b01,b02}}
   (fertiger Team-Lernpfad mit Link), {{neueste_gross}}, {{einstieg}} (Auswahl aus daten/einstieg.json),
-  {{feedback}} (Mail-Link für Rückmeldungen). Unbekannte Platzhalter brechen den Bau ab.
+  {{feedback}} (Mail-Link für Rückmeldungen), {{symbol:name}} (Symbol aus der Lernwerkstatt, Liste MI in
+  lernwerkstatt/index.html; seit 16.12.2026 für alle Kacheln: kein Bild, sondern Symbol in Farbfeld c1 bis c4).
+  Unbekannte Platzhalter brechen den Bau ab.
 - Wurmloch (seit 16.12.2026): /wurmloch/ ist die einzige Übersicht der KI-Bausteine, je Baustein eine Seite
   wurmloch/<name>/ (Muster: 71-wurmloch-steckbrief.html): Ärgernis, Kuddelmuddel, Handgriff, Anweisung in
   <pre class="prompt" id="…"> mit Knopf data-copy-von="…", ausgedachtes Beispiel, {{fragen}}, {{lektionen:…}}.
@@ -254,6 +256,7 @@ def kopf(seite, p):
 
 
 def fuss(p):
+    """Fußzeile seit 16.12.2026 schlank: keine eigene Linkliste mehr, nur ein Weg zu „Entdecken“ (dort steht alles einmal)."""
     kanaele = "\n".join(
         f'          <li><a href="{url}" rel="noopener" aria-label="{name}" title="{name}">{ICON[k]}</a></li>' for k, name, _, url in KANAELE
     )
@@ -265,18 +268,8 @@ def fuss(p):
       <p>Prozessmanagement, endlich verständlich.</p>
       <p class="footer-fair">Kostenlos. Keine Cookies, keine Werbung, kein Google-Tracking.</p>
       <p class="footer-kontakt"><a href="mailto:info@prozesswurm.de">info@prozesswurm.de</a> · <a href="{FEEDBACK}">Rückmeldung geben</a></p>
+      <p class="footer-entdecken"><a href="{p}entdecken/">Alles vom Prozesswurm entdecken {ICON["pfeil"]}</a></p>
     </div>
-    <nav class="footer-links" aria-labelledby="fuss-entdecken">
-      <h2 id="fuss-entdecken">Entdecken</h2>
-      <ul>
-        <li><a href="{p}{LERNWERKSTATT}">Lernwerkstatt</a></li>
-        <li><a href="{p}fuer-teams/">Für Teams</a></li>
-        <li><a href="{p}vorlagen/">Vorlagen</a></li>
-        <li><a href="{p}montags-wurm/">Montags-Wurm</a></li>
-        <li><a href="{p}hoeren-und-sehen/">Hören und sehen</a></li>
-        <li><a href="{p}entdecken/">Alles entdecken</a></li>
-      </ul>
-    </nav>
     <div class="footer-follow">
       <h2 id="fuss-kanaele">Folgen</h2>
       <nav aria-labelledby="fuss-kanaele">
@@ -645,6 +638,29 @@ def vorlage(titel, spalten, zeilen=6):
 </div>"""
 
 
+def lw_symbole():
+    """Symbole nur an einer Stelle: die Liste MI der Lernwerkstatt."""
+    s = open(os.path.join(HAUPT, "lernwerkstatt", "index.html"), encoding="utf-8").read()
+    a = s.index("const MI = {") + len("const MI = ")
+    tiefe = 0
+    for i in range(a, len(s)):
+        tiefe += {"{": 1, "}": -1}.get(s[i], 0)
+        if tiefe == 0:
+            return json.loads(s[a:i + 1])
+
+
+SYMBOLE = None
+
+
+def symbol(name):
+    global SYMBOLE
+    SYMBOLE = SYMBOLE or lw_symbole()
+    if name not in SYMBOLE:
+        sys.exit(f"Symbol {name} fehlt in der Lernwerkstatt (MI). Vorhanden: {', '.join(sorted(SYMBOLE))}")
+    return ('<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SYMBOLE[name] + "</svg>")
+
+
 def uebersichts_waechter():
     """Wunsch 15.11.2026: Interessenten nicht mit Informationen überschütten. Misst die Startseite nach jedem Bau.
     Grenzen: höchstens 7 Bereiche und 600 Wörter. Wird es mehr, erst etwas wegnehmen, bevor etwas dazukommt."""
@@ -709,6 +725,7 @@ def bauen():
         inhalt = re.sub(r"\{\{lernpfad:([^|}]+)\|([a-z0-9, ]+)\}\}", lambda m: lernpfad(p, m.group(1).strip(), m.group(2).split(",")), inhalt)
         inhalt = re.sub(r"\{\{vorlage:([^}]+)\}\}", lambda m: vorlage(m.group(1).split("|")[0].strip(), [x.strip() for x in m.group(1).split("|")[1:]]), inhalt)
         inhalt = re.sub(r"\{\{lektionen:([a-z0-9, ]+)\}\}", lambda m: lektionen_liste(p, m.group(1).split(",")), inhalt)
+        inhalt = re.sub(r"\{\{symbol:([a-z]+)\}\}", lambda m: symbol(m.group(1)), inhalt)
         if "{{" in inhalt:
             sys.exit(f"Unbekannter Platzhalter in {seite['pfad']}: " + re.search(r"\{\{[^}]*\}\}", inhalt).group(0))
         dokument = kopf(seite, p) + '\n<main id="inhalt">\n' + inhalt.strip() + "\n</main>\n" + fuss(p)

@@ -333,7 +333,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* Fußzeile */
 .site-footer { margin-top: 40px; background: var(--surface); border-top: 1px solid var(--line); }
-.footer-main { display: grid; grid-template-columns: 1.6fr 1.1fr 1fr; gap: 48px; padding-block: 48px 40px; align-items: start; }
+.footer-main { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; padding-block: 48px 40px; align-items: start; }
 .footer-brand { display: flex; flex-direction: column; gap: 6px; }
 .footer-brand strong { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; }
 .site-footer p, .site-footer li { font-size: 0.98rem; color: var(--muted); }
@@ -344,9 +344,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .footer-btn svg { width: 18px; height: 18px; }
 .site-footer h2 { font-family: var(--font-body); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; }
-.footer-links ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 20px; }
-.footer-links a { display: inline-flex; align-items: center; min-height: 38px; color: var(--fg); font-weight: 600; text-decoration: none; }
-.footer-links a:hover { color: var(--worm); text-decoration: underline; text-underline-offset: 3px; }
 .social-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .social-row a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--worm-soft); color: var(--worm); text-decoration: none; transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease; }
 .social-row a:hover { background: var(--worm); color: var(--on-worm); transform: translateY(-1px); }
@@ -359,7 +356,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .footer-legal { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-right: auto; }
 .footer-legal a { font-size: 0.85rem; color: var(--muted); text-decoration: none; }
 .footer-legal a:hover { color: var(--fg); text-decoration: underline; }
-@media (max-width: 56rem) { .footer-main { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
+@media (max-width: 56rem) { .footer-main { grid-template-columns: 1fr; } }
 @media (max-width: 40rem) {
   .footer-main { grid-template-columns: 1fr; gap: 28px; padding-block: 36px 28px; }
   .footer-actions .footer-btn { flex: 1 1 100%; }
@@ -762,24 +759,6 @@ html.spiel-offen, html.spiel-offen body { overflow: hidden; overscroll-behavior:
 @media (prefers-reduced-motion: reduce) { .spiel-meldung { transition: none; } }
 
 /* ---------- Entdecken und Spiel-Banner (seit 08.12.2026) ---------- */
-.article .entdecken { list-style: none; margin: 24px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-@media (min-width: 760px) { .article .entdecken { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
-.article .entdecken li { margin: 0; padding: 0; }
-.ent { height: 100%; display: flex; flex-direction: column; gap: 2px; overflow: hidden; border-radius: var(--radius-l); background: var(--surface); border: 1px solid var(--line); color: var(--fg); text-decoration: none; box-shadow: var(--shadow); transition: transform .18s ease, border-color .18s ease; }
-.ent:hover { transform: translateY(-3px); border-color: var(--worm); color: var(--fg); }
-.ent-bild { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--worm-soft); margin-bottom: 8px; }
-.ent-bild img { width: 100%; height: 100%; object-fit: cover; }
-.ent b { padding: 0 12px; font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; line-height: 1.2; }
-.ent > span:last-child { padding: 2px 12px 12px; color: var(--fg-soft); font-size: 0.9rem; line-height: 1.35; }
-.ent-haupt { background: var(--worm); border-color: transparent; }
-.ent-haupt b, .ent-haupt > span:last-child { color: var(--on-worm); }
-.ent-pilot .ent-bild { background: var(--kuddel-soft); }
-.ent-pilot .ent-bild img, .ent:not(.ent-haupt) .ent-bild img[src*="prozesswurm-gross"] { object-fit: contain; padding: 10px; }
-.ent-spiel { background: #111713; border-color: transparent; }
-.ent-spiel b { color: #86E294; } .ent-spiel > span:last-child { color: #C8D2C9; }
-.ent-duell { display: flex; align-items: center; justify-content: center; gap: 8%; background: #1C2A1F; }
-.ent-duell img { width: 34%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 96% 0; border-radius: 50%; background: #FFFFFF; border: 3px solid #86E294; }
-.ent-duell img + img { object-position: 50% 0; border-color: #C7A8F0; }
 
 /* Kuddelmuddel-Aufkleber am Titelbild: fordert zum Spiel heraus */
 .hero-sticker { position: absolute; left: 10px; bottom: 10px; z-index: 2; display: flex; align-items: center; gap: 6px; padding: 4px 12px 4px 4px; border-radius: 999px; background: var(--surface); color: var(--fg); font-weight: 700; font-size: 0.85rem; line-height: 1.2; text-decoration: none; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22); transform: rotate(-3deg); transition: transform .18s ease; }
@@ -788,9 +767,6 @@ html.spiel-offen, html.spiel-offen body { overflow: hidden; overscroll-behavior:
 .nav-neu { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--kuddel); color: #FFFFFF; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; vertical-align: 2px; }
 :root[data-theme="dark"] .nav-neu { color: #2D2340; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nav-neu { color: #2D2340; } }
-.ent { position: relative; }
-.ent-marke { position: absolute; top: 8px; right: 8px; padding: 2px 9px; border-radius: 999px; background: #86E294; color: #0E2A14; font-style: normal; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
-.ent-marke-lila { background: var(--kuddel); color: #FFFFFF; }
 @media (prefers-reduced-motion: reduce) { .ent, .hero-sticker { transition: none; } }
 @media (min-width: 641px) { .hero-img .ai-note { top: 8px; bottom: auto; } }
 .vorlagen-gruppe { font-size: 1.15rem; margin: 28px 0 0; }
@@ -816,3 +792,27 @@ html.spiel-offen, html.spiel-offen body { overflow: hidden; overscroll-behavior:
 .prompt-box { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: var(--radius-m); background: var(--worm-soft); }
 .prompt { margin: 0; padding: 14px 16px; border-radius: var(--radius-s); background: var(--surface); color: var(--fg); border: 1px solid var(--line); font-family: var(--font-body); font-size: 0.95rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 22rem; overflow-y: auto; }
 .prompt-box .button { align-self: flex-start; }
+
+/* Kacheln (Entdecken, Wurmloch) seit 16.12.2026: Symbol statt Bild, wie in Lernwerkstatt und Sprachwerkstatt.
+   Symbole kommen über {{symbol:name}} aus der Lernwerkstatt, Farben c1 bis c4 wie dort. */
+.article .entdecken { list-style: none; margin: 24px 0 8px; padding: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 760px) { .article .entdecken { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
+.article .entdecken li { margin: 0; padding: 0; }
+.ent { position: relative; height: 100%; min-height: 92px; display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); text-decoration: none; box-shadow: var(--shadow); transition: transform .18s ease, border-color .18s ease; }
+.ent:hover { transform: translateY(-2px); border-color: var(--worm); color: var(--fg); }
+.ent-text { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.ent b { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; line-height: 1.2; }
+.ent-text > span { color: var(--fg-soft); font-size: 0.9rem; line-height: 1.35; }
+.ent-ico { flex: none; width: 68px; height: 68px; border-radius: 14px; display: grid; place-items: center; font-style: normal; }
+.ent-ico .ico { width: 34px; height: 34px; }
+.ent-ico.c1 { background: #F2B48C; color: #6B3A1E; }
+.ent-ico.c2 { background: var(--worm-soft); color: var(--worm-strong); }
+.ent-ico.c3 { background: #F6D97A; color: #6B5320; }
+.ent-ico.c4 { background: #D9C8F2; color: #4B2C82; }
+.ent-marke { justify-self: start; padding: 1px 8px; border-radius: 999px; background: #86E294; color: #0E2A14; font-style: normal; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+.ent-marke-lila { background: var(--kuddel); color: #FFFFFF; }
+@media (prefers-reduced-motion: reduce) { .ent { transition: none; } }
+.footer-entdecken { margin-top: 6px; }
+.footer-entdecken a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--worm-strong); font-weight: 700; text-decoration: none; }
+.footer-entdecken a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.footer-entdecken svg { width: 18px; height: 18px; }
