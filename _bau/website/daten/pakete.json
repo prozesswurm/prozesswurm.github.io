@@ -1,0 +1,83 @@
+{
+ "hinweis": "Teampakete auf /fuer-teams/ (seit 16.12.2026). Je Paket entsteht automatisch die Seite fuer-teams/<id>/. Neue Vorlage, neuer Wurmloch-Baustein oder neue Montags-Wurm-Ausgabe: nur den Pfad im passenden Paket ergänzen. Namen und Titel holt bauen.py selbst aus den Seiten. Höchstens sechs Lektionen je Paket.",
+ "pakete": [
+  {
+   "id": "einarbeitung",
+   "titel": "Neue gut einarbeiten",
+   "problem": "Neue brauchen ewig",
+   "text": "Wer neu anfängt, fragt sich wochenlang durch, und jeder erklärt es ein bisschen anders. Mit diesem Paket schreibt ihr einmal auf, was eine neue Person wissen muss, und erklärt es nicht zum zehnten Mal.",
+   "bild": "assets/img/mw-2026-11-09-titel.webp",
+   "stichworte": "einarbeitung onboarding neue mitarbeiter einarbeitungsplan erste woche",
+   "lektionen": ["b01", "b04", "l07", "v10", "k18"],
+   "vorlagen": ["einarbeitung/", "immer-dieselben-fragen/"],
+   "ki": ["wurmloch/ein-blatt/"],
+   "lesen": ["09-november-2026", "19-oktober-2026"],
+   "lied": "Plötzlich Prozesse am Hals"
+  },
+  {
+   "id": "uebergabe",
+   "titel": "Urlaub und Vertretung",
+   "problem": "Im Urlaub bricht alles zusammen",
+   "text": "Kaum ist jemand weg, klingelt das Telefon. Mit diesem Paket weiß die Vertretung, wo was liegt und was sie selbst entscheiden darf.",
+   "bild": "assets/img/mw-2026-11-23-titel.webp",
+   "stichworte": "urlaub vertretung übergabe abwesenheit krankheit urlaubsübergabe",
+   "lektionen": ["b04", "v07", "g04", "l07"],
+   "vorlagen": ["urlaubsuebergabe/"],
+   "ki": ["wurmloch/uebergabe/"],
+   "lesen": ["23-november-2026", "14-dezember-2026"]
+  },
+  {
+   "id": "zustaendigkeit",
+   "titel": "Zuständigkeit klären",
+   "problem": "Keiner fühlt sich zuständig",
+   "text": "Alle sind irgendwie beteiligt, aber wenn es hakt, war es niemand. Mit diesem Paket bekommt jede Aufgabe einen Namen, und Aufträge kommen so an, wie sie gemeint sind.",
+   "bild": "assets/img/mw-2026-10-26-titel.webp",
+   "stichworte": "zuständigkeit verantwortung rollen wer macht was auftrag klären",
+   "lektionen": ["b02", "v07", "g04", "s11", "v05"],
+   "vorlagen": ["auftragsklaerung/"],
+   "ki": ["wurmloch/steckbrief/"],
+   "lesen": ["26-oktober-2026"],
+   "lied": "Wer hat den Hut auf?"
+  },
+  {
+   "id": "ablaeufe",
+   "titel": "Abläufe schneller machen",
+   "problem": "Alles dauert ewig",
+   "text": "Fünf Minuten Arbeit, drei Wochen Warten. Mit diesem Paket schaut ihr euch einen Ablauf gemeinsam an und findet heraus, wo die Zeit wirklich verschwindet.",
+   "bild": "assets/img/vorher-kuddelmuddel.webp",
+   "stichworte": "abläufe verbessern lean verschwendung wartezeit durchlaufzeit schneller",
+   "lektionen": ["k07", "l01", "l09", "l04", "l02"],
+   "vorlagen": ["warten-statt-arbeiten/"],
+   "ki": ["wurmloch/wartezeit/", "wurmloch/kennzahl/"],
+   "lesen": [],
+   "lied": "Die 5 Reiter der Ineffizienz"
+  },
+  {
+   "id": "veraenderung",
+   "titel": "Neues einführen, das hält",
+   "problem": "Neue Regel, und nach drei Wochen ist alles wie vorher",
+   "text": "Ein neues Programm, eine neue Regel, und keiner macht richtig mit. Mit diesem Paket holt ihr alle früh ins Boot und probiert in kleinen Schritten aus.",
+   "bild": "assets/img/mw-2026-11-02-titel.webp",
+   "stichworte": "veränderung change einführen widerstand neue regel systemwechsel schulung",
+   "lektionen": ["b07", "c04", "c05", "k06", "k18"],
+   "vorlagen": ["was-zieht-was-bremst/"],
+   "ki": [],
+   "lesen": ["02-november-2026"],
+   "lied": "Ein Ding nach dem andern",
+   "partner": true
+  },
+  {
+   "id": "ki",
+   "titel": "KI sicher ins Team holen",
+   "problem": "Der Chef will jetzt was mit KI",
+   "text": "Auf einmal soll alles mit KI laufen, und keiner weiß, womit anfangen. Mit diesem Paket klärt ihr zuerst, wo KI wirklich hilft, und legt Regeln fest, bevor alle loslegen.",
+   "bild": "assets/img/mw-2026-11-30-titel.webp",
+   "stichworte": "ki künstliche intelligenz chatgpt claude einführen regeln team datenschutz",
+   "lektionen": ["e01", "i21", "e05", "i05", "i18"],
+   "vorlagen": ["ki-check/"],
+   "ki": ["wurmloch/"],
+   "lesen": ["30-november-2026", "12-oktober-2026"],
+   "lied": "Wir bauen Leitplanken, keine Wände!"
+  }
+ ]
+}
