@@ -28,6 +28,11 @@ Regeln seit 29.10.2026 (bitte einhalten):
 - Platzhalter für Seiten: {{lektionen:b01,b02}} (Lektionskarten), {{lernpfad:Name|b01,b02}}
   (fertiger Team-Lernpfad mit Link), {{neueste_gross}}, {{einstieg}} (Auswahl aus daten/einstieg.json),
   {{feedback}} (Mail-Link für Rückmeldungen). Unbekannte Platzhalter brechen den Bau ab.
+- Wurmloch (seit 16.12.2026): /wurmloch/ ist die einzige Übersicht der KI-Bausteine, je Baustein eine Seite
+  wurmloch/<name>/ (Muster: 71-wurmloch-steckbrief.html): Ärgernis, Kuddelmuddel, Handgriff, Anweisung in
+  <pre class="prompt" id="…"> mit Knopf data-copy-von="…", ausgedachtes Beispiel, {{fragen}}, {{lektionen:…}}.
+  Was ein Werkzeug ist, steht nur in der Lernwerkstatt; der Baustein verlinkt die Lektion und erklärt es nicht neu.
+  Neuer Baustein: Kachel in 70-wurmloch.html ergänzen, sonst nichts (keine Kachel auf Entdecken, kein Vorlagen-Eintrag).
 """
 import datetime
 import html

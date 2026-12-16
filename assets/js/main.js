@@ -181,25 +181,14 @@
     }
   }
 
-  /* E-Mail-Adresse kopieren */
-  doc.querySelectorAll("[data-copy]").forEach(function (btn) {
+  /* Kopieren: data-copy="Text" oder data-copy-von="id" (Textblock, z. B. Wurmloch-Anweisung) */
+  doc.querySelectorAll("[data-copy], [data-copy-von]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var text = btn.getAttribute("data-copy");
+      var quelle = btn.hasAttribute("data-copy-von") ? doc.getElementById(btn.getAttribute("data-copy-von")) : btn.previousElementSibling;
+      var text = btn.hasAttribute("data-copy-von") ? (quelle ? quelle.textContent : "") : btn.getAttribute("data-copy");
       var done = function () { var old = btn.textContent; btn.textContent = "Kopiert"; setTimeout(function () { btn.textContent = old; }, 1600); };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () { selectText(btn.previousElementSibling); });
-      } else { selectText(btn.previousElementSibling); }
-    });
-  });
-  /* Wurmloch: Anweisung aus einem Textblock kopieren */
-  doc.querySelectorAll("[data-copy-von]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var quelle = doc.getElementById(btn.getAttribute("data-copy-von"));
-      if (!quelle) return;
-      var old = btn.textContent;
-      var done = function () { btn.textContent = "Kopiert"; setTimeout(function () { btn.textContent = old; }, 1600); };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(quelle.textContent).then(done, function () { selectText(quelle); });
+        navigator.clipboard.writeText(text).then(done, function () { selectText(quelle); });
       } else { selectText(quelle); }
     });
   });
