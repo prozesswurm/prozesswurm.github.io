@@ -1,0 +1,71 @@
+<!--{"pfad": "wurmloch/kennzahl/", "seitentitel": "Kennzahl-Steckbrief mit KI", "titel": "Gemessen und nie angeschaut? Kennzahl-Steckbrief mit KI", "beschreibung": "Sag, welche Zahl dich interessiert. Die KI stellt die sieben Fragen des Kennzahl-Steckbriefs und deckt auf, wo eine Antwort fehlt. Anweisung zum Kopieren, mit Beispiel.", "menue": "entdecken", "og_oben": "Wurmloch · Anweisung zum Kopieren", "stichworte": "kennzahl kennzahl-steckbrief kpi messen ki claude chatgpt prompt anweisung zahl auswerten kleines unternehmen", "fragen": [["Ich habe noch gar keine Zahl. Geht das trotzdem?", "Ja. Erzähl, was dich ärgert, zum Beispiel „Kunden warten zu lange“. Die KI schlägt eine einfache Zahl dazu vor."], ["Brauche ich Tabellen oder Software?", "Nein. Für den Steckbrief reicht eine Zahl, die man von Hand zählen kann."]]}-->
+<article class="article">
+  <div class="wrap narrow">
+    <p class="eyebrow">Wurmloch · Baustein 4</p>
+    <h1>Gemessen und nie angeschaut? Kennzahl-Steckbrief mit KI</h1>
+    <p class="lead">Jeden Monat wird eine Zahl in eine Tabelle getippt, und keiner weiß mehr, wofür. Kennst du das? Meist fehlt nicht die Zahl, sondern der Plan, was passiert, wenn sie schlecht aussieht. Mit der Anweisung unten fragt die KI genau das ab.</p>
+
+    <aside class="kuddel"><img src="{{p}}assets/img/kuddelmuddel.webp" width="196" height="240" alt=""><p><b>Doktor Kuddelmuddel:</b> „Zahlen? Ich hab ein Gefühl. Das reicht.“</p></aside>
+
+    <p>Die sieben Fragen des Kennzahl-Steckbriefs erklärt die Lektion unten. Hier stellt die KI sie dir und sagt, wo du noch keine Antwort hast.</p>
+
+    <h2>Der Handgriff: so geht's</h2>
+    <div class="handgriff">
+      <ol>
+        <li><b>Eine Zahl wählen.</b> Eine, die schon gemessen wird, oder ein Ärgernis, das du messbar machen willst.</li>
+        <li><b>Anweisung kopieren.</b> In die KI einfügen und die letzte Zeile ersetzen.</li>
+        <li><b>Die Lücke schließen.</b> Wo „offen“ steht, eine Absprache treffen. Fehlt der Plan für schlechte Werte, lieber gar nicht messen.</li>
+      </ol>
+    </div>
+
+    <h2 id="anweisung">Die Anweisung zum Kopieren</h2>
+    <div class="prompt-box">
+<pre class="prompt" id="prompt-kennzahl">Du hilfst mir, einen Kennzahl-Steckbrief zu schreiben. Ich nenne dir eine Zahl, die wir messen, oder ein Ärgernis, das ich messbar machen will.
+
+So gehst du vor:
+1. Stell mir die Fragen, die du noch brauchst, höchstens drei, alle auf einmal. Warte dann auf meine Antworten.
+2. Schreib den Steckbrief mit genau diesen sieben Zeilen:
+   Name: in Alltagssprache
+   Wofür ist sie da?
+   Berechnung: so einfach, dass jeder sie nachrechnen kann
+   Datenquelle: woher die Zahl kommt
+   Wie oft gemessen
+   Wer schaut drauf, wer ist verantwortlich: eine Rolle, nie „alle“
+   Was tun wir, wenn sie schlecht aussieht: ab welchem Wert, und was dann passiert
+3. Wo ich keine Antwort habe, schreib „offen“ und mach einen Vorschlag. Ist die letzte Zeile offen, sag mir deutlich, dass die Zahl so nur Dekoration ist.
+
+Regeln: einfache Sprache, Du-Form. Erfinde keine Werte.
+
+Meine Zahl oder mein Ärgernis: [Hier beschreiben. Keine Namen, keine Gesundheitsangaben.]</pre>
+      <button type="button" class="button button-primary" data-copy-von="prompt-kennzahl">Anweisung kopieren</button>
+    </div>
+
+    <h2>Beispiel: Rückrufe in einer Hausverwaltung</h2>
+    <p>Ein ausgedachtes Beispiel. Ein Verwalter schreibt: „Mieter beschweren sich, dass keiner zurückruft.“ Die KI fragt, wo Rückrufbitten ankommen, wer sie bearbeitet und was „zu spät“ heißt. Danach:</p>
+    <div class="table-wrap">
+      <table class="example-table">
+        <caption>Kennzahl-Steckbrief: Rückrufe</caption>
+        <thead><tr><th scope="col">Frage</th><th scope="col">Antwort</th></tr></thead>
+        <tbody>
+          <tr><td>Name</td><td>Rückrufe am selben Tag</td></tr>
+          <tr><td>Wofür ist sie da?</td><td>Mieter sollen nicht hinterhertelefonieren</td></tr>
+          <tr><td>Berechnung</td><td>Rückrufe am selben Tag geteilt durch alle Rückrufbitten der Woche</td></tr>
+          <tr><td>Datenquelle</td><td>Strichliste am Telefon</td></tr>
+          <tr><td>Wie oft gemessen</td><td>Jeden Freitag</td></tr>
+          <tr><td>Wer ist verantwortlich</td><td>Büroleitung</td></tr>
+          <tr><td>Was tun bei schlechten Werten</td><td><b class="flag">offen</b>. Vorschlag: unter acht von zehn im Montagstermin klären, wo es hängt</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <aside class="kuddel"><img src="{{p}}assets/img/kuddelmuddel.webp" width="196" height="240" alt=""><p><b>Doktor Kuddelmuddel:</b> „Und wer ruft zurück, wenn die Büroleitung krank ist? Mein Gefühl sagt: keiner.“</p></aside>
+    <p>Diesmal hat sein Gefühl recht. Die Frage gehört in den Montagstermin, gleich zur offenen Zeile.</p>
+
+    <h2>Häufige Fragen</h2>
+    {{fragen}}
+
+    <h2>Weiterlernen in der Lernwerkstatt</h2>
+    {{lektionen:g06}}
+    <p><a href="{{p}}wurmloch/">Zurück zum Wurmloch</a></p>
+  </div>
+</article>

@@ -1,0 +1,66 @@
+<!--{"pfad": "wurmloch/wartezeit/", "seitentitel": "Wartezeit finden mit KI", "titel": "Warum dauert das so lange? Wartezeit finden mit KI", "beschreibung": "Erzähl, wie ein Vorgang gelaufen ist. Die KI trennt Arbeiten und Warten und zeigt, wo die meiste Zeit liegen bleibt. Anweisung zum Kopieren, mit Beispiel.", "menue": "entdecken", "og_oben": "Wurmloch · Anweisung zum Kopieren", "stichworte": "wartezeit liegezeit durchlaufzeit lean ki claude chatgpt prompt anweisung vorgang dauert zu lange schneller werden", "fragen": [["Brauche ich genaue Zeiten?", "Nein. Schätzungen aus dem Gedächtnis reichen. Es geht darum, die größte Wartezeit zu finden, nicht um die Minute."], ["Geht das nur mit Claude?", "Nein. Die Anweisung funktioniert in jeder KI mit Chatfenster."]]}-->
+<article class="article">
+  <div class="wrap narrow">
+    <p class="eyebrow">Wurmloch · Baustein 2</p>
+    <h1>Warum dauert das so lange? Wartezeit finden mit KI</h1>
+    <p class="lead">Die Bestellung braucht neun Tage, gearbeitet hat daran keiner länger als eine halbe Stunde. Kennst du das? Die Zeit geht fast nie beim Arbeiten verloren, sondern beim Warten. Mit der Anweisung unten findet die KI in deiner Erzählung, wo der Vorgang herumliegt.</p>
+
+    <aside class="kuddel"><img src="{{p}}assets/img/kuddelmuddel.webp" width="196" height="240" alt=""><p><b>Doktor Kuddelmuddel:</b> „Dann arbeiten wir halt schneller. Problem gelöst.“</p></aside>
+
+    <p>Warum schneller arbeiten selten hilft und wie du Arbeiten und Warten trennst, steht in der <a href="{{p}}warten-statt-arbeiten/">Vorlage Wartezeit-Liste</a>. Hier füllt die KI die Liste für dich aus.</p>
+
+    <h2>Der Handgriff: so geht's</h2>
+    <div class="handgriff">
+      <ol>
+        <li><b>Einen echten Fall erzählen.</b> Ein Antrag, eine Bestellung, eine Reparatur. Wann ging es los, wer hat was gemacht, wann war es fertig?</li>
+        <li><b>Anweisung kopieren.</b> In die KI einfügen und die letzte Zeile durch deine Erzählung ersetzen.</li>
+        <li><b>Die größte Wartezeit anschauen.</b> Die KI schlägt eine kleine Absprache dagegen vor. Passt sie zu euch?</li>
+      </ol>
+    </div>
+
+    <h2 id="anweisung">Die Anweisung zum Kopieren</h2>
+    <div class="prompt-box">
+<pre class="prompt" id="prompt-wartezeit">Du hilfst mir herauszufinden, warum ein Vorgang so lange dauert. Ich erzähle dir einen echten Fall aus meinem Alltag.
+
+So gehst du vor:
+1. Lies meine Erzählung. Fehlen Zeiten oder Stationen, stell mir höchstens drei Rückfragen, alle auf einmal. Warte dann auf meine Antworten.
+2. Mach daraus eine Wartezeit-Liste als Tabelle mit genau diesen Spalten:
+   Station | Arbeiten (Minuten) | Warten (Tage) | Warum gewartet?
+   Schätze, wo ich keine Zahl genannt habe, und schreib „geschätzt“ dazu.
+3. Rechne darunter zusammen: ganze Dauer in Tagen, reine Arbeitszeit in Stunden.
+4. Nenn die größte Wartezeit und eine kleine Absprache dagegen, zum Beispiel öfter freigeben, eine Vertretung benennen oder eine Unterschrift weglassen. Keine neue Software.
+
+Regeln: einfache Sprache, Du-Form. Erfinde keine Stationen dazu.
+
+Mein Fall: [Hier erzählen. Keine echten Namen von Kunden oder Kollegen.]</pre>
+      <button type="button" class="button button-primary" data-copy-von="prompt-wartezeit">Anweisung kopieren</button>
+    </div>
+
+    <h2>Beispiel: die neue Spülmaschine für die Kita</h2>
+    <p>Ein ausgedachtes Beispiel. So könnte die Leiterin einer kleinen Kita erzählen:</p>
+    <blockquote><p>„Die Spülmaschine war kaputt. Ich habe am Montag beim Träger angerufen, der wollte drei Angebote. Die habe ich in der Woche drauf eingeholt. Dann lagen sie beim Träger, bis die Sitzung war, das war zwei Wochen später. Bestellt, geliefert, eingebaut. Insgesamt fast fünf Wochen ohne Spülmaschine.“</p></blockquote>
+    <div class="table-wrap">
+      <table class="example-table">
+        <caption>Wartezeit-Liste: neue Spülmaschine</caption>
+        <thead><tr><th scope="col">Station</th><th scope="col">Arbeiten (Minuten)</th><th scope="col">Warten (Tage)</th><th scope="col">Warum gewartet?</th></tr></thead>
+        <tbody>
+          <tr><td>Schaden melden</td><td>10</td><td>5</td><td>Träger will erst Angebote</td></tr>
+          <tr><td>Drei Angebote einholen</td><td>60</td><td>2</td><td>Rückrufe der Händler</td></tr>
+          <tr><td>Freigabe beim Träger</td><td>15</td><td><b class="flag">14</b></td><td>Entscheidung nur in der Sitzung</td></tr>
+          <tr><td>Bestellen, liefern, einbauen</td><td>90</td><td>7</td><td>Lieferzeit</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Rund 28 Tage Dauer, knapp drei Stunden Arbeit. Die größte Wartezeit ist die Sitzung. Der Vorschlag der KI: Für Ersatz unter einem festen Betrag darf die Leitung allein bestellen, der Träger bekommt nur Bescheid.</p>
+
+    <aside class="kuddel"><img src="{{p}}assets/img/kuddelmuddel.webp" width="196" height="240" alt=""><p><b>Doktor Kuddelmuddel:</b> „Oder man fragt beim Anruf gleich, welche Maschine der Träger sowieso will. Spart die drei Angebote.“</p></aside>
+    <p>Gute Frage. Genau so eine Idee gehört in die Besprechung mit dem Träger.</p>
+
+    <h2>Häufige Fragen</h2>
+    {{fragen}}
+
+    <h2>Weiterlernen in der Lernwerkstatt</h2>
+    {{lektionen:l09}}
+    <p><a href="{{p}}wurmloch/">Zurück zum Wurmloch</a></p>
+  </div>
+</article>

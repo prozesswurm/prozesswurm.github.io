@@ -192,6 +192,30 @@
   "bild": "assets/img/titel-zukunftsstadt.webp"
  },
  {
+  "datei": "wurmloch-wartezeit",
+  "titel": "Warum dauert das so lange? Wartezeit finden mit KI",
+  "oben": "Wurmloch · Anweisung zum Kopieren",
+  "bild": "assets/img/titel-zukunftsstadt.webp"
+ },
+ {
+  "datei": "wurmloch-ein-blatt",
+  "titel": "Zum fünften Mal erklärt? Ein-Blatt-Anleitung mit KI",
+  "oben": "Wurmloch · Anweisung zum Kopieren",
+  "bild": "assets/img/titel-zukunftsstadt.webp"
+ },
+ {
+  "datei": "wurmloch-kennzahl",
+  "titel": "Gemessen und nie angeschaut? Kennzahl-Steckbrief mit KI",
+  "oben": "Wurmloch · Anweisung zum Kopieren",
+  "bild": "assets/img/titel-zukunftsstadt.webp"
+ },
+ {
+  "datei": "wurmloch-uebergabe",
+  "titel": "Morgen Urlaub, nichts übergeben? Übergabezettel mit KI",
+  "oben": "Wurmloch · Anweisung zum Kopieren",
+  "bild": "assets/img/titel-zukunftsstadt.webp"
+ },
+ {
   "datei": "404",
   "titel": "Seite nicht gefunden",
   "oben": "Prozessmanagement einfach erklärt",

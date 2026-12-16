@@ -1,0 +1,65 @@
+<!--{"pfad": "wurmloch/uebergabe/", "seitentitel": "Urlaubsübergabe mit KI", "titel": "Morgen Urlaub, nichts übergeben? Übergabezettel mit KI", "beschreibung": "Schreib deine offenen Sachen einfach untereinander. Die KI macht daraus einen Übergabezettel und eine Abwesenheitsnotiz. Anweisung zum Kopieren, mit Beispiel.", "menue": "entdecken", "og_oben": "Wurmloch · Anweisung zum Kopieren", "stichworte": "urlaubsübergabe übergabe vertretung abwesenheitsnotiz urlaub ki claude chatgpt prompt anweisung übergabezettel", "fragen": [["Darf ich mein Postfach in die KI kopieren?", "Nein. Schreib die offenen Sachen in eigenen Worten auf, ohne Namen von Kunden. Die Unterlagen selbst bleiben, wo sie sind."], ["Ersetzt das die Übergabe im Gespräch?", "Nein. Der Zettel ist die Grundlage für die Viertelstunde, in der ihr ihn gemeinsam durchgeht."]]}-->
+<article class="article">
+  <div class="wrap narrow">
+    <p class="eyebrow">Wurmloch · Baustein 5</p>
+    <h1>Morgen Urlaub, nichts übergeben? Übergabezettel mit KI</h1>
+    <p class="lead">Letzter Tag vor dem Urlaub, und im Kopf stapeln sich die offenen Sachen. Kennst du das? Dann wird aus der Übergabe ein hastiges „Ruf mich halt an“. Mit der Anweisung unten machst du in zehn Minuten aus deiner Stichpunktliste einen Übergabezettel.</p>
+
+    <aside class="kuddel"><img src="{{p}}assets/img/kuddelmuddel.webp" width="196" height="240" alt=""><p><b>Doktor Kuddelmuddel:</b> „Übergabe? Ich nehm das Diensthandy mit an den Strand. Ist doch Service.“</p></aside>
+
+    <p>Warum eine Übergabe wie ein Pass im Fußball ist und was auf den Zettel gehört, steht in der <a href="{{p}}urlaubsuebergabe/">Vorlage Übergabezettel</a>. Hier füllt die KI ihn aus.</p>
+
+    <h2>Der Handgriff: so geht's</h2>
+    <div class="handgriff">
+      <ol>
+        <li><b>Stichpunkte sammeln.</b> Alles Offene untereinander, wie es dir einfällt. Eine Woche vorher ist besser als am letzten Tag.</li>
+        <li><b>Anweisung kopieren.</b> In die KI einfügen und die letzte Zeile durch deine Liste ersetzen.</li>
+        <li><b>Gemeinsam durchgehen.</b> Den Zettel mit der Vertretung eine Viertelstunde lang besprechen, solange du noch da bist.</li>
+      </ol>
+    </div>
+
+    <h2 id="anweisung">Die Anweisung zum Kopieren</h2>
+    <div class="prompt-box">
+<pre class="prompt" id="prompt-uebergabe">Du hilfst mir, meine Arbeit vor dem Urlaub zu übergeben. Ich schreibe dir meine offenen Sachen als Stichpunkte, so wie sie mir einfallen.
+
+So gehst du vor:
+1. Lies meine Liste. Fehlt bei einem Vorgang, wer übernimmt oder wo die Unterlagen liegen, stell mir höchstens drei Rückfragen, alle auf einmal. Frag auch: Was wird während meiner Abwesenheit fällig? Warte dann auf meine Antworten.
+2. Mach daraus einen Übergabezettel als Tabelle mit genau diesen Spalten:
+   Vorgang | Stand und wo die Unterlagen liegen | Wer übernimmt | Darf selbst entscheiden
+   Sortiere nach Fälligkeit, das Dringendste oben.
+3. Schreib darunter eine kurze Abwesenheitsnotiz: Rückkehrdatum und an wen man sich wendet. Höchstens drei Sätze.
+
+Regeln: einfache Sprache. Erfinde keine Vorgänge, keine Fristen und keine Zuständigen.
+
+Meine offenen Sachen: [Hier Stichpunkte. Keine Namen von Kunden, keine Gesundheitsangaben.]</pre>
+      <button type="button" class="button button-primary" data-copy-von="prompt-uebergabe">Anweisung kopieren</button>
+    </div>
+
+    <h2>Beispiel: Steuerbüro vor Weihnachten</h2>
+    <p>Ein ausgedachtes Beispiel. Eine Sachbearbeiterin tippt am Freitag vor ihrem Urlaub:</p>
+    <blockquote><p>„Bäckerei Jahresabschluss fehlt noch Inventur. Frist Umsatzsteuer 10.1. Neuer Mandant Fahrschule Unterlagen kommen per Post. Rückruf Handwerker wegen Rechnung.“</p></blockquote>
+    <p>Die KI fragt, wer die Umsatzsteuer übernimmt und ob die Vertretung die Inventur anmahnen darf. Danach:</p>
+    <div class="table-wrap">
+      <table class="example-table">
+        <caption>Übergabezettel</caption>
+        <thead><tr><th scope="col">Vorgang</th><th scope="col">Stand und wo die Unterlagen liegen</th><th scope="col">Wer übernimmt</th><th scope="col">Darf selbst entscheiden</th></tr></thead>
+        <tbody>
+          <tr><td>Umsatzsteuer, Frist 10.1.</td><td>Belege vollständig, Ordner „Januar“</td><td>Kollege Lohnbüro</td><td>Ja, abschicken</td></tr>
+          <tr><td>Jahresabschluss Bäckerei</td><td>Inventur fehlt, Mandantenordner</td><td>Teamleitung</td><td>Nur anmahnen</td></tr>
+          <tr><td>Neuer Mandant Fahrschule</td><td>Unterlagen kommen per Post</td><td>Empfang</td><td>Eingang bestätigen, liegen lassen</td></tr>
+          <tr><td>Rückruf Handwerker</td><td>Frage zur Rechnung, Notiz im Postfach</td><td>Teamleitung</td><td>Ja</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <aside class="kuddel"><img src="{{p}}assets/img/kuddelmuddel.webp" width="196" height="240" alt=""><p><b>Doktor Kuddelmuddel:</b> „Und wenn die Fahrschule anruft und alles sofort will?“</p></aside>
+    <p>Gute Frage, an die im Stress keiner denkt. Eine Zeile in der Abwesenheitsnotiz klärt das: „Neue Unterlagen nehmen wir gern an, bearbeitet wird ab dem 7. Januar.“</p>
+
+    <h2>Häufige Fragen</h2>
+    {{fragen}}
+
+    <h2>Weiterlernen in der Lernwerkstatt</h2>
+    {{lektionen:b04}}
+    <p><a href="{{p}}wurmloch/">Zurück zum Wurmloch</a></p>
+  </div>
+</article>

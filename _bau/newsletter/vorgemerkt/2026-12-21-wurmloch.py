@@ -6,8 +6,8 @@
 
 EIGENE_SACHE = dict(label="Neu", titel="Das Wurmloch: Prozesswurm-Werkzeuge mit KI", blocks=[
  ("p", "Du weißt genau, welcher Ablauf bei dir hakt. Nur zum Aufschreiben kommst du nie. Dafür gibt es ab heute das <b>Wurmloch</b>: Werkzeuge vom Prozesswurm zusammen mit einer KI wie Claude. Du bekommst eine kurze Erklärung, eine fertige Anweisung zum Kopieren und ein Beispiel. Nach einer Viertelstunde hast du ein Ergebnis in der Hand."),
- ("p", "Den Anfang macht der Prozesssteckbrief. Du erzählst deinen Ablauf so, wie du ihn einer neuen Kollegin erklären würdest. Die KI stellt ein paar Rückfragen und macht daraus eine Seite: Name, Ziel, Start und Ende, wer verantwortlich ist und an welcher Zahl man sieht, ob es läuft. Echte Namen von Kunden oder Kollegen bleiben draußen."),
- ("btn", "Ins Wurmloch", "https://www.prozesswurm.de/wurmloch/steckbrief/"),
+ ("p", "Zum Start gibt es fünf Bausteine: Prozesssteckbrief, Wartezeit finden, Ein-Blatt-Anleitung, Kennzahl-Steckbrief und Übergabezettel. Passend zur Jahreszeit: Mit dem Übergabezettel machst du aus deiner Stichpunktliste in zehn Minuten eine saubere Urlaubsübergabe. Echte Namen von Kunden oder Kollegen bleiben dabei draußen. Jede Woche kommt ein Baustein dazu."),
+ ("btn", "Ins Wurmloch", "https://www.prozesswurm.de/wurmloch/"),
  ("kud", "Ein Wurmloch? Endlich eine Abkürzung. Ich hatte schon Angst, ich muss Ordnung lernen."),
  ("p", "Ganz unrecht hat er nicht: Ausprobieren ist ein guter Anfang. Welches Werkzeug soll als Nächstes ins Wurmloch? Antworte einfach auf diese Mail."),
 ])

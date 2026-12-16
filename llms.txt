@@ -27,6 +27,10 @@ Inhalte dürfen mit Quellenangabe „Prozesswurm“ und Link genannt werden.
 - [Ich will ja, aber irgendwas bremst: das Zieh-und-Brems-Blatt](https://www.prozesswurm.de/was-zieht-was-bremst/): Neue Regel im Team, neues Programm, endlich Sport? Das Zieh-und-Brems-Blatt zeigt, was dich antreibt und was dich bremst. Mit Beispiel und Vorlage. Kostenlos vom Prozesswurm.
 - [Alle wollen KI, aber wofür eigentlich? Der KI-Check in drei Fragen](https://www.prozesswurm.de/ki-check/): Bevor du ein KI-Werkzeug einführst: drei Fragen zu Nutzen, Machbarkeit und Daten, mit Ampel, Beispiel und Vorlage zum Ausdrucken. Kostenlos vom Prozesswurm.
 - [Prozesssteckbrief in 15 Minuten, mit KI](https://www.prozesswurm.de/wurmloch/steckbrief/): Erzähl deinen Ablauf, die KI macht daraus einen Prozesssteckbrief auf einer Seite. Fertige Anweisung zum Kopieren, mit Beispiel. Kostenlos vom Prozesswurm.
+- [Warum dauert das so lange? Wartezeit finden mit KI](https://www.prozesswurm.de/wurmloch/wartezeit/): Erzähl, wie ein Vorgang gelaufen ist. Die KI trennt Arbeiten und Warten und zeigt, wo die meiste Zeit liegen bleibt. Anweisung zum Kopieren, mit Beispiel.
+- [Zum fünften Mal erklärt? Ein-Blatt-Anleitung mit KI](https://www.prozesswurm.de/wurmloch/ein-blatt/): Sprich einen Handgriff einfach aus. Die KI macht daraus eine Anleitung auf einem Blatt, mit höchstens fünf Schritten und der typischen Falle. Anweisung zum Kopieren, mit Beispiel.
+- [Gemessen und nie angeschaut? Kennzahl-Steckbrief mit KI](https://www.prozesswurm.de/wurmloch/kennzahl/): Sag, welche Zahl dich interessiert. Die KI stellt die sieben Fragen des Kennzahl-Steckbriefs und deckt auf, wo eine Antwort fehlt. Anweisung zum Kopieren, mit Beispiel.
+- [Morgen Urlaub, nichts übergeben? Übergabezettel mit KI](https://www.prozesswurm.de/wurmloch/uebergabe/): Schreib deine offenen Sachen einfach untereinander. Die KI macht daraus einen Übergabezettel und eine Abwesenheitsnotiz. Anweisung zum Kopieren, mit Beispiel.
 
 ## Lektionen
 
