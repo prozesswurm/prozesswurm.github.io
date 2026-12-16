@@ -35,6 +35,10 @@ Regeln seit 29.10.2026 (bitte einhalten):
   <pre class="prompt" id="…"> mit Knopf data-copy-von="…", ausgedachtes Beispiel, {{fragen}}, {{lektionen:…}}.
   Was ein Werkzeug ist, steht nur in der Lernwerkstatt; der Baustein verlinkt die Lektion und erklärt es nicht neu.
   Neuer Baustein: Kachel in 70-wurmloch.html ergänzen, sonst nichts (keine Kachel auf Entdecken, kein Vorlagen-Eintrag).
+- Teampakete (seit 16.12.2026): daten/pakete.json. Je Paket baut das Skript die Seite fuer-teams/<id>/ selbst
+  (Lernpfad, Vorlage, KI-Baustein, Montags-Wurm, Lied, Plan für die Teamrunden). {{pakete}} zeigt die Kacheln.
+  Neue Vorlage oder neuer Baustein: Pfad ins passende Paket schreiben, dann erscheint auch der Hinweis
+  „steckt im Teampaket“ auf der Vorlagenseite von allein.
 """
 import datetime
 import html
@@ -660,6 +664,168 @@ def symbol(name):
     return ('<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SYMBOLE[name] + "</svg>")
 
+def seiten_koepfe():
+    """Kopfzeilen aller Quellseiten nach Pfad, dazu der Name der Druckvorlage ({{vorlage:Name|…}}), falls vorhanden."""
+    koepfe = {}
+    for datei in sorted(os.listdir(QUELLE)):
+        if not datei.endswith(".html"):
+            continue
+        text = open(os.path.join(QUELLE, datei), encoding="utf-8").read()
+        m = re.match(r"<!--(\{.*?\})-->", text, re.S)
+        if not m:
+            continue
+        k = json.loads(m.group(1))
+        mv = re.search(r"\{\{vorlage:([^|}]+)", text)
+        k["_vorlage"] = mv.group(1).strip() if mv else ""
+        koepfe[k["pfad"]] = k
+    return koepfe
+
+
+def pakete():
+    return daten("pakete.json")["pakete"]
+
+
+def baustein_pakete(p, seite=None):
+    """Kacheln aller Teampakete auf /fuer-teams/ (seit 16.12.2026)."""
+    out = []
+    for x in pakete():
+        teile = [f'{len(x["lektionen"])} Lektionen']
+        if x.get("vorlagen"):
+            teile.append("Vorlage")
+        if x.get("ki"):
+            teile.append("mit KI")
+        out.append(
+            f'<li><a class="ent" href="{p}fuer-teams/{x["id"]}/"><span class="ent-text"><b>{e(x["titel"])}</b>'
+            f'<span>„{e(x["problem"])}“</span><small class="paket-teile">{" · ".join(teile)}</small></span>'
+            f'<i class="ent-ico {x.get("farbe", "c2")}">{symbol(x.get("symbol", "users"))}</i></a></li>')
+    return '<ul class="entdecken paket-kacheln">\n' + "\n".join(out) + "\n</ul>"
+
+
+def _karte(href, titel, klein, extern=False):
+    ziel = ' rel="noopener"' if extern else ""
+    return (f'<li><a class="prob-card" href="{href}"{ziel}><span><b>{e(titel)}</b><small>{e(klein)}</small></span>'
+            f'<i aria-hidden="true">→</i></a></li>')
+
+
+def paket_seiten():
+    """Baut aus daten/pakete.json je Paket eine Seite fuer-teams/<id>/ mit allem an einem Ort:
+    Lernpfad, Druckvorlage, KI-Baustein, Montags-Wurm zum Nachlesen, Lied und Ablauf für vier Teamrunden."""
+    koepfe = seiten_koepfe()
+    ausgaben = {a["pfad"]: a for a in daten("ausgaben.json")}
+    lieder = {x["titel"]: x for x in daten("medien.json")["lieder"]}
+    lek = {l["id"]: l for l in daten("lektionen.json")}
+    seiten = []
+    for x in pakete():
+        if len(x["lektionen"]) > 6:
+            sys.exit(f"pakete.json: {x['id']} hat mehr als sechs Lektionen")
+        for pf in x.get("vorlagen", []) + x.get("ki", []):
+            if pf not in koepfe:
+                sys.exit(f"pakete.json: Seite {pf} gibt es nicht ({x['id']})")
+        for a in x.get("lesen", []):
+            if a not in ausgaben:
+                sys.exit(f"pakete.json: Montags-Wurm {a} gibt es nicht ({x['id']})")
+        if x.get("lied") and x["lied"] not in lieder:
+            sys.exit(f"pakete.json: Lied {x['lied']} gibt es nicht ({x['id']})")
+        url = f"{DOMAIN}fuer-teams/{x['id']}/"
+        erste = lek[x["lektionen"][0]]["t"]
+        vorlage_name = koepfe[x["vorlagen"][0]]["_vorlage"] if x.get("vorlagen") else ""
+
+        runden = [("Vorher", f"Link in den Team-Chat. Jeder macht die Lektion „{erste}“, das dauert etwa {lek[x['lektionen'][0]]['min']} Minuten.")]
+        runden.append(("Runde 1", "Zehn Minuten in der Teamrunde: Wo nervt uns das gerade? Ein echtes Beispiel aussuchen."))
+        if vorlage_name:
+            runden.append(("Runde 2", f"Die Vorlage „{vorlage_name}“ ausdrucken und für euer Beispiel gemeinsam ausfüllen."))
+        else:
+            runden.append(("Runde 2", "Den Handgriff aus der Lektion an eurem Beispiel ausprobieren."))
+        runden.append(("Runde 3", "Zwei Wochen später: Was ist besser geworden? Was lassen wir wieder weg? Danach die nächste Lektion."))
+        schritte = "\n".join(f'      <li><span class="step-nr" aria-hidden="true">{i}</span><b>{e(t)}</b><span>{e(s)}</span></li>'
+                             for i, (t, s) in enumerate(runden, 1))
+
+        bloecke = []
+        if x.get("vorlagen"):
+            karten = "\n".join(_karte("{{p}}" + pf, koepfe[pf]["_vorlage"], "Mit Beispiel, zum Ausdrucken") for pf in x["vorlagen"])
+            bloecke.append(f'<div class="paket-block"><h2 class="h2-small">Vorlage zum Ausdrucken</h2><ul class="prob-list">\n{karten}\n</ul></div>')
+        if x.get("ki"):
+            karten = "\n".join(
+                _karte("{{p}}" + pf, "Alle KI-Bausteine im Wurmloch" if pf == "wurmloch/" else koepfe[pf]["titel"],
+                       "Fertige Anweisung zum Kopieren" if pf != "wurmloch/" else "Fertige Anweisungen zum Kopieren")
+                for pf in x["ki"])
+            bloecke.append(f'<div class="paket-block"><h2 class="h2-small">Mit KI schneller</h2><ul class="prob-list">\n{karten}\n</ul></div>')
+        lesen = [_karte("{{p}}montags-wurm/" + a + "/", ausgaben[a]["titel"], f'Montags-Wurm vom {ausgaben[a]["datum"]}') for a in x.get("lesen", [])]
+        if x.get("lied"):
+            lesen.append(_karte(f'https://suno.com/song/{lieder[x["lied"]]["id"]}', x["lied"], "Lied zum Thema, öffnet Suno", extern=True))
+        if lesen:
+            bloecke.append('<div class="paket-block"><h2 class="h2-small">Zum Nachlesen und Hören</h2><ul class="prob-list">\n'
+                           + "\n".join(lesen) + "\n</ul></div>")
+        partner = ('\n<section class="section-tight" aria-labelledby="partner-titel"><div class="wrap">{{partner}}</div></section>'
+                   if x.get("partner") else "")
+
+        inhalt = f"""<section class="page-head">
+  <div class="wrap page-head-grid">
+    <div class="page-head-text">
+      <p class="eyebrow"><a href="{{{{p}}}}fuer-teams/#pakete">Teampaket</a></p>
+      <h1>{e(x["problem"])}</h1>
+      <p class="lead">{e(x["text"])}</p>
+      <div class="share-row">
+        <span class="share-copy"><code class="visually-hidden">{e(url)}</code><button type="button" class="share-btn share-main" data-copy="{e(url)}">Ganzes Paket ans Team schicken</button></span>
+      </div>
+    </div>
+    <figure class="ai-figure page-head-img page-head-wide">
+      <img src="{{{{p}}}}{x["bild"]}" alt="" fetchpriority="high">
+      <span class="ai-note">Mit KI erstellt</span>
+    </figure>
+  </div>
+</section>
+
+<section class="section-tight" aria-labelledby="runden-titel">
+  <div class="wrap">
+    <h2 id="runden-titel" class="h2-small">So geht ihr vor</h2>
+    <ol class="step-cards step-cards-4">
+{schritte}
+    </ol>
+  </div>
+</section>
+
+<section class="section section-alt" id="lernpfad" aria-labelledby="inhalt-titel">
+  <div class="wrap">
+    <h2 id="inhalt-titel" class="visually-hidden">Das steckt im Paket</h2>
+    <div class="paket-inhalt">
+      <div class="paket-block"><h2 class="h2-small">Lernpfad</h2>
+{{{{lernpfad:{x["titel"]}|{",".join(x["lektionen"])}}}}}
+      </div>
+      {"".join(bloecke)}
+    </div>
+    <p class="paket-zurueck"><a href="{{{{p}}}}fuer-teams/#pakete">Alle Teampakete ansehen</a></p>
+  </div>
+</section>{partner}
+"""
+        seiten.append({
+            "pfad": f"fuer-teams/{x['id']}/",
+            "titel": f"Teampaket: {x['titel']}",
+            "seitentitel": f"Teampaket {x['titel']}: Lektionen, Vorlage, Ablauf",
+            "beschreibung": f"{x['problem']}? Alles für dein Team an einem Ort: Lernpfad, Vorlage zum Ausdrucken und ein Plan für drei Teamrunden. Kostenlos vom Prozesswurm.",
+            "menue": "teams",
+            "bild": x["bild"],
+            "og_oben": "Teampaket vom Prozesswurm",
+            "og_titel": x["problem"],
+            "stichworte": "team teampaket " + x.get("stichworte", ""),
+            "inhalt": inhalt,
+            "_quelle": "pakete.json",
+        })
+    return seiten
+
+
+def paket_hinweis(p, pfad):
+    """Auf Vorlagen- und Wurmloch-Seiten: Hinweis auf das Teampaket, zu dem die Seite gehört."""
+    if pfad == "wurmloch/":
+        return ""
+    treffer = [x for x in pakete() if pfad in x.get("vorlagen", []) + x.get("ki", [])]
+    if not treffer:
+        return ""
+    links = " oder ".join(f'<a href="{p}fuer-teams/{x["id"]}/">{e(x["titel"])}</a>' for x in treffer)
+    was = "Dieser Baustein steckt" if pfad.startswith("wurmloch/") else "Diese Vorlage steckt"
+    return (f'<p class="paket-hinweis">Fürs ganze Team? {was} im Teampaket {links}, '
+            f'zusammen mit Lernpfad und Plan für die Teamrunde.</p>\n')
+
 
 def uebersichts_waechter():
     """Wunsch 15.11.2026: Interessenten nicht mit Informationen überschütten. Misst die Startseite nach jedem Bau.
@@ -690,6 +856,7 @@ BAUSTEINE = {
     "begriffe": baustein_begriffe,
     "partner": baustein_partner,
     "fragen": baustein_fragen,
+    "pakete": baustein_pakete,
 }
 
 
@@ -711,6 +878,7 @@ def bauen():
         seite["inhalt"] = text[m.end():]
         seite["_quelle"] = name
         seiten.append(seite)
+    seiten += paket_seiten()  # Teampakete aus daten/pakete.json (seit 16.12.2026)
 
     for seite in seiten:
         pfad = seite["pfad"]
@@ -718,6 +886,9 @@ def bauen():
         p = "../" * tiefe
         if pfad == "404.html":
             p = "/"  # 404 wird unter beliebiger Adresse gezeigt, daher feste Pfade
+        hinweis = paket_hinweis(p, pfad)
+        if hinweis and "<h2>Weiterlernen in der Lernwerkstatt</h2>" in seite["inhalt"]:
+            seite["inhalt"] = seite["inhalt"].replace("<h2>Weiterlernen in der Lernwerkstatt</h2>", hinweis + "<h2>Weiterlernen in der Lernwerkstatt</h2>", 1)
         inhalt = seite["inhalt"].replace("{{p}}", p).replace("{{lernwerkstatt}}", p + LERNWERKSTATT).replace("{{feedback}}", e(FEEDBACK))
         for k, f in BAUSTEINE.items():
             if "{{" + k + "}}" in inhalt:

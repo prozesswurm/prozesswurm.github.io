@@ -816,3 +816,17 @@ html.spiel-offen, html.spiel-offen body { overflow: hidden; overscroll-behavior:
 .footer-entdecken a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--worm-strong); font-weight: 700; text-decoration: none; }
 .footer-entdecken a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .footer-entdecken svg { width: 18px; height: 18px; }
+
+/* Teampakete (seit 16.12.2026): Kacheln auf /fuer-teams/ und Paketseiten fuer-teams/<id>/ */
+.paket-kacheln { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 760px) { .paket-kacheln { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
+.paket-kacheln li { margin: 0; padding: 0; }
+.paket-teile { color: var(--worm-strong); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.02em; }
+.paket-inhalt { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 22px 28px; align-items: start; }
+.paket-block { display: flex; flex-direction: column; gap: 12px; }
+.paket-block .prob-list { grid-template-columns: 1fr; }
+.paket-zurueck, .paket-eigen { margin: 26px 0 0; color: var(--fg-soft); }
+.paket-hinweis { margin: 28px 0 0; padding: 14px 18px; border-radius: var(--radius-m); background: var(--worm-soft); color: var(--fg); }
+.page-head .share-row { margin-top: 18px; }
+.page-head .eyebrow a { color: inherit; }
+@media (min-width: 900px) { .step-cards-4 { grid-template-columns: repeat(4, 1fr); } }
