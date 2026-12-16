@@ -17,7 +17,7 @@ const LAENDER = ['Frankreich', 'Spanien', 'Italien', 'Schweden', 'den Niederland
 
 /* ---------- Zustand ---------- */
 const KEY = 'sprechwerkstatt-v1';
-const DEF = { v: 1, mig: 0, upd: 0, start: null, name: '', set: { perDay: 2, size: 'normal', weit: 'nein', laut: 'ja', farben: 'ja', voice: 'buttery', rate: 0.95, theme: '', deAus: 'nein', rollen: 'nein', deVor: 'auto' }, cards: {}, heute: { d: '', n: 0 }, days: [], diary: [], weekly: [], own: [], lekt: {}, abz: {}, erin: '', stolper: {}, ziel: { t: '', d: '' }, drill: { d: '', n: 0, von: 0 }, mission: { d: '', id: '', ok: null, n: 0, gefragt: false }, bild: {}, check: null, aufw: { d: '', n: 0 }, tempo: 6, termin: { d: '', n: 0, von: 0 } };
+const DEF = { v: 1, mig: 0, upd: 0, start: null, name: '', set: { perDay: 2, size: 'normal', weit: 'nein', laut: 'ja', farben: 'ja', voice: 'buttery', rate: 0.95, theme: '', deAus: 'nein', rollen: 'nein', deVor: 'auto', bauen: 'ja' }, cards: {}, heute: { d: '', n: 0 }, days: [], diary: [], weekly: [], own: [], lekt: {}, abz: {}, erin: '', stolper: {}, ziel: { t: '', d: '' }, drill: { d: '', n: 0, von: 0 }, mission: { d: '', id: '', ok: null, n: 0, gefragt: false }, bild: {}, check: null, aufw: { d: '', n: 0 }, tempo: 6, termin: { d: '', n: 0, von: 0 } };
 const merge = o => { const s = JSON.parse(JSON.stringify(DEF)); if (o && typeof o === 'object') { for (const k of Object.keys(DEF)) if (o[k] !== undefined) s[k] = o[k]; s.set = Object.assign({}, DEF.set, o.set || {}); } return s; };
 let S = (() => { try { const r = localStorage.getItem(KEY); if (r) return merge(JSON.parse(r)); } catch (e) { } return merge(null); })();
 let DB = null, UID = null, dbBusy = false, dbAgain = false, saveT = null;
@@ -303,13 +303,14 @@ function render() {
 }
 const bar = (n, all, cls = '') => `<div class="bar ${cls}"><i data-w="${Math.round(n / all * 100)}"></i></div>`;
 
+const WACKEL_MAX = 6, wackelN = () => learnedIds().filter(id => fachVon(id) <= 2).length;
 /* Lernen: ein geführter Tagesplan mit genau einem Hauptknopf */
 function tagesPlan() {
   const st = [], lern = learnedIds().length, next = nextLektion();
   if (lern >= 2) st.push({ k: 'aufw', ico: 'flamme', t: 'Aufwärmen', sub: S.aufw.d === today() ? 'Alte Sätze geholt' : aufwPool().length + ' alte Sätze · 5 Min.', done: S.aufw.d === today() });
   const heuteL = LEKTIONEN.filter(l => S.lekt[l.id] === today());
   if (heuteL.length) st.push({ k: 'lektion', ico: 'play', t: heuteL[heuteL.length - 1].t, sub: 'Neue Sätze gelernt', done: true });
-  else if (next) st.push({ k: 'lektion', ico: 'play', t: next.t, sub: 'Neue Lektion · 6 Min.', done: false, l: next.id });
+  else if (next && wackelN() < WACKEL_MAX) st.push({ k: 'lektion', ico: 'play', t: next.t, sub: 'Neue Lektion · 6 Min.', done: false, l: next.id });
   if (S.check && S.check.d === today() && (S.check.ids || []).length) {
     const rest = Math.ceil((S.check.ab - Date.now()) / 60000);
     st.push({ k: 'kurzcheck', ico: 'uhr', t: 'Kurz-Check', sub: S.check.fertig ? 'Geschafft' : rest > 0 ? 'Geht in ' + rest + ' Min. los' : '1 Minute', done: !!S.check.fertig, wait: !S.check.fertig && rest > 0 });
@@ -341,7 +342,7 @@ function vLernen() {
     const next = nextLektion(), warte = st.find(x => x.wait);
     hero = `<section class="hero fertig"><div class="hero-top"><span class="hero-eyebrow">Dein Plan für heute</span><span class="plan-z">${fertigN} von ${st.length}</span></div>
       <img src="../lernwerkstatt/wurm-full.png" alt="Der Prozesswurm freut sich" width="840" height="764" class="hero-wurm">
-      <h2>Fertig für heute</h2><p>${warte ? 'Der Kurz-Check meldet sich in ein paar Minuten.' : 'Stark. Morgen geht es weiter.'}</p>
+      <h2>Fertig für heute</h2><p>${warte ? 'Der Kurz-Check meldet sich in ein paar Minuten.' : next && wackelN() >= WACKEL_MAX && !LEKTIONEN.some(l => S.lekt[l.id] === today()) ? `Heute ohne neue Lektion. Erst sollen deine ${wackelN()} wackeligen Sätze fester werden. Weniger Neues, mehr bleibt hängen.` : 'Stark. Morgen geht es weiter.'}</p>
       ${missionHtml()}
       ${next && !warte ? `<button class="hero-link" data-act="lektion" data-l="${next.id}">Lust auf mehr? Nächste Lektion</button>` : ''}</section>`;
   }
@@ -505,6 +506,8 @@ function vHilfe() {
   ${faq('Ohrwurm', 'Die wichtigsten Rettungssätze im Takt zum Mitsprechen. Mit „Text für Suno“ kannst du daraus einen eigenen Song machen.')}
   ${faq('Sag es auf Englisch', 'Hier deckst du erst auf, wenn du den Satz laut versucht hast. Abrufen aus dem Kopf ist das, was einen Satz wirklich festigt. Auch ein falscher Versuch hilft.')}
   ${faq('Aufwärmen', 'Jeden Tag zuerst: 8 Sätze aus allen bisherigen Lektionen, bunt gemischt. Erst kommen die fälligen Sätze und deine Stolpersätze, dann die, die du am längsten nicht mehr hattest. Du hörst die Situation auf Deutsch, sagst den Satz laut auf Englisch und deckst dann auf. Danach tippst du „Sitzt“ oder „Nochmal“. Gemischt abrufen ist anstrengender als eine Lektion wiederholen, bleibt aber viel länger hängen.')}
+  ${faq('Bausteine bauen', 'Wackelige Sätze (Fach 1 und 2) musst du nicht aus dem Nichts sagen. Du siehst den deutschen Satz und tippst die englischen Bausteine der Reihe nach an. So übst du genau das Schwerste: welches Wort als Nächstes kommt. Sitzt ein Satz fester, holst du ihn frei aus dem Kopf. Unter „Aa“ kannst du das Bauen abschalten.')}
+  ${faq('Warum heute keine neue Lektion?', 'Wackeln 6 oder mehr Sätze, macht der Plan eine Pause bei neuen Lektionen. Erst festigen, dann Neues. Sonst schiebst du immer mehr halb gelernte Sätze vor dir her. Unter Entdecken und in den Etappen kannst du trotzdem jederzeit eine Lektion wählen.')}
   ${faq('Schatzkiste und Fächer', 'Die Schatzkiste zeigt, wie viele Sätze sicher sitzen. Tippst du sie an, siehst du alle 6 Fächer mit ihren Sätzen. Fach 1 und 2 sind deine Wackelkandidaten, die kannst du dort gezielt üben. Sicher ist ein Satz ab Fach 4, wenn du ihn an drei verschiedenen Tagen gekonnt hast.')}
   ${faq('Termin-Training', 'Die Situation wird dir vorgelesen, dann läuft die Uhr. Sag den Satz laut, bevor sie abläuft. Du startest mit 6 Sekunden. Hast du 80 Prozent sofort parat, wird es eine Sekunde weniger, bis 3 Sekunden. Klappt weniger als die Hälfte, bekommst du wieder mehr Zeit. Erst sicher, dann schnell. Einmal pro Woche reicht, danach hilft ein kurzes Gespräch.')}
   ${faq('Vorlesen und Anfang', 'Beim Abrufen liest die App die Situation und den deutschen Satz vor, damit du nicht erst entziffern musst. Unter „Aa“ stellst du ein, ob das automatisch oder nur auf Knopfdruck passiert. Hängst du fest, zeigt „Anfang“ den ersten Baustein und spricht ihn langsam vor. Erst selbst versuchen, dann Hilfe.')}
@@ -918,7 +921,7 @@ async function ohrwurmSpielen() {
 function bildHinweis(s) {
   const b = S.bild && S.bild[s.id];
   if (!b) return `<p class="de gross">${esc(fill(s.de))}</p>`;
-  return `<img class="kritzel-bild" src="${b}" alt="Deine Zeichnung zu diesem Satz" width="180" height="180"><p class="de zu" data-act="zeig-de" title="Antippen zeigt den deutschen Satz">${esc(fill(s.de))}</p>`;
+  return `<img class="kritzel-bild klein" src="${b}" alt="Deine Zeichnung zu diesem Satz" width="120" height="120"><p class="de gross">${esc(fill(s.de))}</p>`;
 }
 function kritzelStart() {
   const cv = $('#kritzel', sheet); if (!cv) return;
@@ -978,12 +981,23 @@ function wiederholStart(ids, modus = '') {
   openSheet('', '', `<div class="fort"><div class="bar grau"><i id="fort-i"></i></div><small id="fort-t"></small></div>`); wRender();
 }
 function wRender() {
-  const s = byId(R.q[R.i]), fi = $('#fort-i', sheet), t = $('#fort-t', sheet); if (fi) fi.style.width = (R.i / R.q.length * 100) + '%'; if (t) t.textContent = `${R.i + 1}/${R.q.length}`;
+  const s = byId(R.q[R.i]), fi = $('#fort-i', sheet), t = $('#fort-t', sheet);
+  const alle = [...new Set(R.q)], durch = alle.filter(id => R.q.lastIndexOf(id) < R.i).length;
+  if (fi) fi.style.width = (durch / alle.length * 100) + '%'; if (t) t.textContent = `${durch}/${alle.length}`;
   const sit = sitOf(s);
   setSheet(`<div class="fokus">${R.modus === 'aufw' ? `<div class="step">${ico('flamme')}<span>Aufwärmen</span></div>` : kopf('abrufen')}${sit ? `<p class="situation">${ico('flagge')}<span>${esc(sit)}</span></p>` : ''}${bildHinweis(s)}` +
-    (R.shown ? `${satzHtml(s)}${klangBox(s)}${rundRow(enOf(s), { klang: 1, s, url: R.url })}` : `<div class="verdeckt${R.ab === 'nimmt' ? ' nimmt' : ''}"><div class="satz">${s.c.map((x, j) => j === 0 && R.anf ? `<span class="bs ${x[1]}" lang="en">${esc(fill(x[0]))}</span>` : '<span class="bs f leer">&nbsp;</span>').join('')}</div></div>${R.ab === 'nimmt' ? '<p class="sprechinfo an">Ich höre zu … sag es jetzt</p>' : `<div class="rundrow"><button class="rund" data-act="de-vor" aria-label="Deutsch vorlesen"><span>${ico('ohr')}</span>Vorlesen</button>${R.anf || s.c.length < 2 ? '' : `<button class="rund" data-act="w-anfang" aria-label="Den Anfang zeigen"><span>${ico('lampe')}</span>Anfang</button>`}</div>`}`) + '</div>',
-    R.shown ? rateZwei() : abrufAktion(R)); entsperren();
+    (!R.shown && bauStufe(s) ? bauHtml(s) : R.shown ? `${satzHtml(s)}${klangBox(s)}${rundRow(enOf(s), { klang: 1, s, url: R.url })}` : `<div class="verdeckt${R.ab === 'nimmt' ? ' nimmt' : ''}"><div class="satz">${s.c.map((x, j) => j === 0 && R.anf ? `<span class="bs ${x[1]}" lang="en">${esc(fill(x[0]))}</span>` : '<span class="bs f leer">&nbsp;</span>').join('')}</div></div>${R.ab === 'nimmt' ? '<p class="sprechinfo an">Ich höre zu … sag es jetzt</p>' : `<div class="rundrow"><button class="rund" data-act="de-vor" aria-label="Deutsch vorlesen"><span>${ico('ohr')}</span>Vorlesen</button>${R.anf || s.c.length < 2 ? '' : `<button class="rund" data-act="w-anfang" aria-label="Den Anfang zeigen"><span>${ico('lampe')}</span>Anfang</button>`}</div>`}`) + '</div>',
+    R.shown ? rateZwei() : bauStufe(s) ? `<button class="btn sec full" data-act="w-zeigen">Ganzen Satz zeigen</button>` : abrufAktion(R)); entsperren();
   if (!R.shown && R.vor !== R.i && S.set.deVor === 'auto' && R.ab !== 'nimmt') { R.vor = R.i; sprichDe(deVorText(s)); }
+}
+/* Wackelige Sätze werden erst aus Bausteinen gebaut, sichere frei aus dem Kopf geholt */
+const bauStufe = s => s.c.length > 1 && fachVon(s.id) <= 2 && S.set.bauen !== 'nein';
+function bauHtml(s) {
+  if (!R.mix) { R.mix = shuffle(s.c.map((_, j) => j)); R.leg = []; }
+  const frei = R.mix.filter(j => !R.leg.includes(j));
+  return `<p class="muted mitte mt8">Tipp die Bausteine der Reihe nach.</p>
+  <div class="verdeckt"><div class="satz">${s.c.map((x, j) => j < R.leg.length ? `<span class="bs ${x[1]}" lang="en">${esc(fill(x[0]))}</span>` : '<span class="bs f leer">&nbsp;</span>').join('')}</div></div>
+  <div class="pool mitte-pool" lang="en">${frei.map(j => `<button class="bs ${s.c[j][1]}" data-act="w-bau" data-j="${j}">${esc(fill(s.c[j][0]))}</button>`).join('')}</div>`;
 }
 const rateZwei = (act = 'rate', ok = 'Sitzt') => `<div class="rate zwei"><button class="r1" data-act="${act}" data-r="1">Nochmal</button><button class="r3" data-act="${act}" data-r="3">${ico('check')}${ok}</button></div>`;
 function wFertig() {
@@ -1343,6 +1357,7 @@ function setSheetUi() {
   <label class="f">Lautschrift „So klingt es“</label>${seg('laut', [['ja', 'Zeigen'], ['nein', 'Ausblenden']])}
   <label class="f">Wortart unter den Bausteinen („wer“, „tut“ …)</label>${seg('rollen', [['ja', 'Zeigen'], ['nein', 'Ausblenden']])}
   <label class="f">Farbige Bausteine</label>${seg('farben', [['ja', 'Farbig'], ['nein', 'Einfarbig']])}
+  <label class="f">Wackelige Sätze erst aus Bausteinen bauen</label>${seg('bauen', [['ja', 'Ja'], ['nein', 'Nein, gleich frei sprechen']])}
   <label class="f">Deutsch vorlesen beim Abrufen</label>${seg('deVor', [['auto', 'Automatisch'], ['knopf', 'Nur auf Knopfdruck']])}
   <label class="f">Sprechtempo „Anhören“</label>${seg('rate', [[1, 'Normal'], [0.95, 'Etwas ruhiger'], [0.85, 'Ruhig']])}
   <label class="f">Stimme</label>${seg('voice', [['buttery', 'Stimme 1'], ['airy', 'Stimme 2'], ['glassy', 'Stimme 3'], ['rounded', 'Stimme 4']])}
@@ -1480,7 +1495,16 @@ document.addEventListener('click', async ev => {
     case 'rate': {
       const r = +a.dataset.r;
       if (L) { const sc = L.st[L.i]; rate(sc.id, r); if (r < 3) { L.again = L.again || {}; if ((L.again[sc.id] || 0) < 2) { L.again[sc.id] = (L.again[sc.id] || 0) + 1; L.st.splice(Math.min(L.i + 3, L.st.length), 0, { t: 'abrufen', id: sc.id, warm: sc.warm, nochmal: 1 }); } } lWeiter(); }
-      else if (R) { const id = R.q[R.i]; rate(id, r, { frei: true }); R.n++; if (r < 3) { R.cnt = R.cnt || {}; if ((R.cnt[id] || 0) < 3) { R.cnt[id] = (R.cnt[id] || 0) + 1; R.q.splice(Math.min(R.i + 3, R.q.length), 0, id); } } R.i++; R.shown = false; R.url = null; R.ab = null; R.anf = false; if (R.i >= R.q.length) wFertig(); else wRender(); }
+      else if (R) { const id = R.q[R.i]; rate(id, r, { frei: true }); R.n++; if (r < 3) { R.cnt = R.cnt || {}; if (!R.cnt[id]) { R.cnt[id] = 1; R.q.splice(Math.min(R.i + 4, R.q.length), 0, id); } else toast('Kein Problem. Der Satz kommt morgen wieder.'); } R.i++; R.shown = false; R.url = null; R.ab = null; R.anf = false; R.mix = null; R.leg = []; if (R.i >= R.q.length) wFertig(); else wRender(); }
+      break;
+    }
+    case 'w-bau': {
+      if (!R || !R.mix) break; const s = byId(R.q[R.i]), j = +a.dataset.j, soll = R.leg.length;
+      if (j === soll || fill(s.c[j][0]) === fill(s.c[soll][0])) {
+        R.leg.push(j === soll ? j : soll);
+        if (R.leg.length >= s.c.length) { R.shown = true; wRender(); speak(enOf(s), false); }
+        else { wRender(); speak(fill(s.c[j][0]), true); }
+      } else { a.classList.remove('wackel'); void a.offsetWidth; a.classList.add('wackel'); R.bauFehler = (R.bauFehler || 0) + 1; }
       break;
     }
     case 'w-zeigen': R.shown = true; wRender(); speak(enOf(byId(R.q[R.i])), false); break;
