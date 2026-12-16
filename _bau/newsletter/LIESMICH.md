@@ -4,6 +4,7 @@ Layout angelehnt an einen Wirtschafts-Newsletter: Kopfbanner, Begrüßung mit Le
 „Heute drin“-Kasten, je Abschnitt eine kleine Kennzeile (1. … bis 7.) plus eigene Schlagzeile, Bilder mit Bildunterschrift,
 Kuddelmuddel-Kästen mit Originalbild, Quellenzeile, runde Knöpfe mit grünem Rahmen (Stil B), Zitatblock, Fußzeile mit Kanälen.
 
+0. Zuerst in `_bau/newsletter/vorgemerkt/` schauen: Dort liegen Texte, die in eine bestimmte Ausgabe sollen (Dateiname beginnt mit dem Datum). Übernehmen, danach die Datei löschen.
 1. Neuen Ordner `_bau/newsletter/ausgabe-JJJJ-MM-TT/` anlegen, `inhalt.py` aus dem jüngsten Muster kopieren und Wort für Wort neu füllen
    (DATUM, KW, UNTERTITEL, SLUG, BILD_ORDNER, HEUTE_DRIN, EINSTIEG, ABSCHNITTE 1–6, ZITAT, LinkedIn-Felder, Betreff, Vorschautext).
 2. Bilder: Vorlagen in `tpl/` an die Woche anpassen (Texte), nie die Figuren verändern. App-Bildschirme der passenden Lektion mit Playwright
