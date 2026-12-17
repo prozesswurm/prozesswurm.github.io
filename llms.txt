@@ -31,7 +31,7 @@ Inhalte dürfen mit Quellenangabe „Prozesswurm“ und Link genannt werden.
 - [Zum fünften Mal erklärt? Ein-Blatt-Anleitung mit KI](https://www.prozesswurm.de/wurmloch/ein-blatt/): Sprich einen Handgriff einfach aus. Die KI macht daraus eine Anleitung auf einem Blatt, mit höchstens fünf Schritten und der typischen Falle. Anweisung zum Kopieren, mit Beispiel.
 - [Gemessen und nie angeschaut? Kennzahl-Steckbrief mit KI](https://www.prozesswurm.de/wurmloch/kennzahl/): Sag, welche Zahl dich interessiert. Die KI stellt die sieben Fragen des Kennzahl-Steckbriefs und deckt auf, wo eine Antwort fehlt. Anweisung zum Kopieren, mit Beispiel.
 - [Morgen Urlaub, nichts übergeben? Übergabezettel mit KI](https://www.prozesswurm.de/wurmloch/uebergabe/): Schreib deine offenen Sachen einfach untereinander. Die KI macht daraus einen Übergabezettel und eine Abwesenheitsnotiz. Anweisung zum Kopieren, mit Beispiel.
-- [Neuer Ablauf, und nach drei Wochen macht's keiner? Die Startklar-Liste](https://www.prozesswurm.de/wurmloch/startklar/): Bevor ein neuer Ablauf startet: 114 Punkte in 14 Bereichen, von Budget und Sachkosten über Schulung und Zeit bis zur Wirtschaftlichkeit. Mit Risiko-Check, Muss, Sollte, Kann, Ampel zum Abhaken und Anweisung für die KI.
+- [Neuer Ablauf geplant? Erst die Startklar-Liste](https://www.prozesswurm.de/wurmloch/startklar/): Bevor ihr einen neuen Ablauf einführt: Checkliste in sechs Schritten, von Ziel und Budget über Schulung und Recht bis zum Start. Mit Risiko-Check, Muss, Sollte, Kann und Ampel. Kostenlos vom Prozesswurm.
 
 ## Lektionen
 

@@ -915,3 +915,71 @@ html.spiel-offen, html.spiel-offen body { overflow: hidden; overscroll-behavior:
 .sk-blink label { animation: sk-blink 1.6s ease; }
 @keyframes sk-blink { 0%, 60% { box-shadow: 0 0 0 4px #D2504A; } 100% { box-shadow: none; } }
 @media (prefers-reduced-motion: reduce) { .sk-blink label { animation: none; outline: 3px solid #D2504A; } }
+
+/* Startklar-Liste Fassung 2 (18.12.2026): Kreislauf, Punkte mit Erklärung und Link, Ergebnis am Schluss */
+.sk-begriffe { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 6px 16px; margin: 18px 0 8px; padding: 14px 16px; border-radius: var(--radius-m); background: var(--surface); border: 1px solid var(--line); }
+.sk-begriffe div { display: flex; gap: 8px; align-items: baseline; }
+.sk-begriffe dt { flex: none; font-weight: 800; }
+.sk-begriffe dd { margin: 0; color: var(--fg-soft); font-size: 0.95rem; }
+.article .sk-kreis { list-style: none; margin: 14px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; counter-reset: none; }
+.article .sk-kreis li { margin: 0; padding: 0; }
+.sk-kreis a { position: relative; display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 10px 10px 12px; border-radius: var(--radius-m); background: var(--surface); border: 2px solid var(--line); color: inherit; text-decoration: none; }
+.sk-kreis a:hover, .sk-kreis a:focus-visible { border-color: var(--worm); }
+.sk-kreis b { font-size: 1rem; line-height: 1.2; }
+.sk-kreis small { color: var(--muted); font-size: 0.78rem; line-height: 1.25; }
+.sk-kreis em { font-style: normal; font-weight: 800; font-size: 0.8rem; color: var(--muted); }
+.sk-k-nr { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--worm); color: var(--on-worm); font-weight: 800; font-size: 0.8rem; }
+.sk-kreis a.sk-z-gruen { border-color: var(--worm); background: var(--worm-soft); }
+.sk-kreis a.sk-z-rot em { color: #D2504A; }
+.sk-kreis a.sk-z-gelb em { color: #B57F0C; }
+.sk-kreis li:nth-child(3) a::after { content: "↓"; position: absolute; right: 8px; top: 8px; color: var(--muted); }
+.sk-kreis li:nth-child(6) a::after { content: "↻"; position: absolute; right: 8px; top: 6px; color: var(--worm-strong); font-weight: 800; }
+.sk-kreis-text { color: var(--muted); font-size: 0.92rem; }
+.sk-hilfe { margin: -4px 0 10px; color: var(--muted); }
+.sk-risiko { gap: 6px; }
+.sk-risiko label { padding: 10px 12px; align-items: center; }
+.sk-risiko-ergebnis { margin: 12px 0 24px; padding: 12px 14px; }
+.sk-risiko-ergebnis.sk-risiko-mittel { border-color: #E3A21A; } .sk-risiko-ergebnis.sk-risiko-hoch { border-color: #D2504A; }
+.sk-leiste { position: sticky; top: 72px; z-index: 5; display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding: 8px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 4px 14px rgb(0 0 0 / 0.08); color: inherit; text-decoration: none; font-weight: 700; font-size: 0.92rem; }
+.sk-leiste[hidden] { display: none; }
+.sk-leiste .punkt { flex: none; }
+.sk-nr { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--worm-soft); color: var(--worm-strong); font-weight: 800; font-size: 1.1rem; }
+.sk-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.sk-disz { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.03em; padding: 2px 8px; border-radius: 999px; background: var(--sunk); color: var(--muted); }
+.sk-d-prozess { background: var(--worm-soft); color: var(--worm-strong); }
+.sk-d-projekt { background: #DCE7F7; color: #24466F; }
+.sk-d-change { background: var(--kuddel-soft); color: var(--kuddel); }
+.sk-d-lean { background: #FBE9C8; color: #6B4A00; }
+.sk-gruppe { padding: 0 12px 6px; }
+.sk-gruppe[hidden] { display: none; }
+.sk-gruppe h3 { margin: 10px 4px 6px; font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.article .sk-gruppe .sk-liste { padding: 0 0 6px; }
+.sk-liste .sk-text { display: flex; flex-direction: column; gap: 2px; }
+.sk-liste .sk-text > span { color: var(--fg-soft); font-size: 0.93rem; line-height: 1.4; }
+.sk-liste label:has(input:checked) .sk-text b { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--worm); }
+.sk-liste label:has(input:checked) .sk-text > span { display: none; }
+.sk-link { display: inline-block; margin: 4px 0 2px 48px; font-size: 0.88rem; font-weight: 700; }
+.sk-liste label:has(input:checked) + .sk-link { display: none; }
+.sk-ergebnis { margin: 28px 0; padding: 18px; border-radius: var(--radius-l); background: var(--surface); border: 3px solid var(--line); }
+.sk-ergebnis[hidden] { display: none; }
+.sk-ergebnis h2 { margin-top: 0; }
+.sk-ergebnis.sk-stand-rot { border-color: #D2504A; } .sk-ergebnis.sk-stand-gelb { border-color: #E3A21A; } .sk-ergebnis.sk-stand-gruen { border-color: var(--worm); }
+.sk-ergebnis .sk-ampel { font-size: 1.3rem; }
+.sk-ergebnis .sk-ampel .punkt { width: 20px; height: 20px; }
+.sk-ergebnis.sk-stand-rot .sk-balken span { background: #D2504A; } .sk-ergebnis.sk-stand-gelb .sk-balken span { background: #E3A21A; }
+.sk-ergebnis .sk-zahlen { margin-bottom: 12px; }
+.sk-ergebnis-block { margin: 10px 0; }
+.sk-ergebnis-titel { margin: 0 0 4px; font-weight: 800; }
+.article .sk-ergebnis-block ul { margin: 0; padding-left: 1.2em; }
+.sk-ergebnis .sk-knoepfe { margin: 16px 0 4px; }
+.sk-mehr { margin-top: 10px; }
+@media (max-width: 520px) {
+  .sk-kreis b { font-size: 0.92rem; }
+  .sk-kreis a { padding: 8px 8px 10px; }
+  .sk-nr { width: 32px; height: 32px; font-size: 0.95rem; }
+  .sk-gruppe { padding: 0 8px 4px; }
+  .sk-link { margin-left: 44px; }
+}
+@media print { .sk-leiste, .sk-kreis { display: none !important; } .sk-link { display: none; } .sk-liste .sk-text > span { display: block !important; } }
+.sk-leiste.sk-weg { visibility: hidden; }
+@media (max-width: 520px) { .sk-risiko label { font-size: 0.95rem; padding: 8px 12px; } }

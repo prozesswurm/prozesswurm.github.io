@@ -111,32 +111,36 @@
   },
   {
    "id": "veraenderung",
-   "titel": "Neues einführen, das hält",
-   "problem": "Neue Regel, und nach drei Wochen ist alles wie vorher",
-   "text": "Ein neues Programm, eine neue Regel, und keiner macht richtig mit. Mit diesem Paket holt ihr alle früh ins Boot und probiert in kleinen Schritten aus.",
+   "titel": "Neuen Ablauf einführen",
+   "problem": "Neuer Ablauf, und nach drei Wochen macht es keiner",
+   "text": "Eine Idee, keiner wird gefragt, alle legen los. Mit diesem Paket geht ihr vorher gemeinsam die Startklar-Liste durch: Ziel, Geld, Leute, Schulung, Recht und Startsignal. Prozess, Projekt, Change und Lean in einem Kreislauf.",
    "bild": "assets/img/mw-2026-11-02-titel.webp",
-   "stichworte": "veränderung change einführen widerstand neue regel systemwechsel schulung soll-prozess einführung startklar checkliste freigabe",
+   "stichworte": "neuen ablauf einführen soll-prozess startklar checkliste einführung freigabe veränderung change widerstand neue regel systemwechsel schulung projektmanagement lean kreislauf",
    "lektionen": [
-    "b07",
-    "c04",
-    "c05",
     "k06",
+    "k10",
     "k18",
-    "k14"
+    "c04",
+    "k14",
+    "g05"
    ],
    "vorlagen": [
-    "was-zieht-was-bremst/"
+    "was-zieht-was-bremst/",
+    "auftragsklaerung/"
    ],
    "ki": [
-    "wurmloch/startklar/"
+    "wurmloch/startklar/",
+    "wurmloch/steckbrief/",
+    "wurmloch/kennzahl/"
    ],
    "lesen": [
     "02-november-2026"
    ],
    "lied": "Ein Ding nach dem andern",
    "partner": true,
-   "symbol": "sprout",
-   "farbe": "c2"
+   "symbol": "flag",
+   "farbe": "c2",
+   "runde2": "Die Startklar-Liste gemeinsam am Bildschirm öffnen: Vorhaben wählen, Auswirkung prüfen, abhaken. Offene Punkte mit Name und Datum in den Team-Chat."
   },
   {
    "id": "ki",

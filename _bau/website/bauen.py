@@ -732,7 +732,9 @@ def paket_seiten():
 
         runden = [("Vorher", f"Link in den Team-Chat. Jeder macht die Lektion „{erste}“, das dauert etwa {lek[x['lektionen'][0]]['min']} Minuten.")]
         runden.append(("Runde 1", "Zehn Minuten in der Teamrunde: Wo nervt uns das gerade? Ein echtes Beispiel aussuchen."))
-        if vorlage_name:
+        if x.get("runde2"):
+            runden.append(("Runde 2", x["runde2"]))
+        elif vorlage_name:
             runden.append(("Runde 2", f"Die Vorlage „{vorlage_name}“ ausdrucken und für euer Beispiel gemeinsam ausfüllen."))
         else:
             runden.append(("Runde 2", "Den Handgriff aus der Lektion an eurem Beispiel ausprobieren."))
@@ -743,11 +745,12 @@ def paket_seiten():
         bloecke = []
         if x.get("vorlagen"):
             karten = "\n".join(_karte("{{p}}" + pf, koepfe[pf]["_vorlage"], "Mit Beispiel, zum Ausdrucken") for pf in x["vorlagen"])
-            bloecke.append(f'<div class="paket-block"><h2 class="h2-small">Vorlage zum Ausdrucken</h2><ul class="prob-list">\n{karten}\n</ul></div>')
+            vorlagen_titel = "Vorlagen zum Ausdrucken" if len(x["vorlagen"]) > 1 else "Vorlage zum Ausdrucken"
+            bloecke.append(f'<div class="paket-block"><h2 class="h2-small">{vorlagen_titel}</h2><ul class="prob-list">\n{karten}\n</ul></div>')
         if x.get("ki"):
             karten = "\n".join(
                 _karte("{{p}}" + pf, "Alle KI-Bausteine im Wurmloch" if pf == "wurmloch/" else koepfe[pf]["titel"],
-                       "Checkliste mit Risiko-Check, Ampel und KI-Anweisung" if pf == "wurmloch/startklar/"
+                       "Checkliste in sechs Schritten mit Ampel" if pf == "wurmloch/startklar/"
                        else "Fertige Anweisung zum Kopieren" if pf != "wurmloch/" else "Fertige Anweisungen zum Kopieren")
                 for pf in x["ki"])
             bloecke.append(f'<div class="paket-block"><h2 class="h2-small">Mit KI schneller</h2><ul class="prob-list">\n{karten}\n</ul></div>')
