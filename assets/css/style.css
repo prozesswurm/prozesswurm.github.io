@@ -893,3 +893,25 @@ html.spiel-offen, html.spiel-offen body { overflow: hidden; overscroll-behavior:
   .sk-liste label, .sk-risiko label { border-color: #bbb !important; background: #fff !important; padding: 6px 8px; }
   .sk-zaehler { display: none; }
 }
+.sk-schritt { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; margin-right: 0.45em; border-radius: 50%; background: var(--worm); color: var(--on-worm); font-size: 0.8em; vertical-align: 0.08em; }
+.sk-umfang { margin: 16px 0 20px; padding: 0; border: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 10px; }
+.sk-karte { position: relative; display: flex; cursor: pointer; padding: 14px 16px; border-radius: var(--radius-m); background: var(--surface); border: 2px solid var(--line); }
+.sk-karte input { position: absolute; opacity: 0; pointer-events: none; }
+.sk-karte > span { display: flex; flex-direction: column; gap: 4px; }
+.sk-karte b { font-size: 1.05rem; }
+.sk-karte small { color: var(--muted); font-size: 0.9rem; line-height: 1.4; }
+.sk-karte em { font-style: normal; font-weight: 800; font-size: 0.85rem; color: var(--worm-strong); margin-top: 4px; }
+.sk-karte:has(input:checked) { border-color: var(--worm); background: var(--worm-soft); }
+.sk-karte:has(input:focus-visible) { outline: 3px solid var(--worm); outline-offset: 2px; }
+.sk-risiko-fuss { margin-top: 10px !important; font-weight: 700; }
+.sk-ampel-zeile { display: flex; align-items: center; gap: 10px; }
+.sk-ampel-zeile .sk-ampel { flex: 1; min-width: 0; flex-wrap: nowrap; line-height: 1.25; }
+.sk-ampel-zeile .sk-ampel .punkt { flex: none; }
+.sk-naechster { margin-left: auto; flex: none; padding: 6px 10px; border: 2px solid var(--worm); border-radius: 999px; background: none; color: var(--worm-strong); font: inherit; font-weight: 800; font-size: 0.82rem; cursor: pointer; min-height: 36px; }
+.sk-naechster[hidden] { display: none; }
+.sk-textknopf { border: 0; background: none; padding: 6px 2px; color: var(--muted); font: inherit; text-decoration: underline; cursor: pointer; min-height: 40px; }
+.sk-klein-knoepfe { color: var(--muted); }
+.sk-liste li[hidden], .sk-bereich[hidden] { display: none; }
+.sk-blink label { animation: sk-blink 1.6s ease; }
+@keyframes sk-blink { 0%, 60% { box-shadow: 0 0 0 4px #D2504A; } 100% { box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { .sk-blink label { animation: none; outline: 3px solid #D2504A; } }
