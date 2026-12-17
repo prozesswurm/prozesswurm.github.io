@@ -831,3 +831,65 @@ html.spiel-offen, html.spiel-offen body { overflow: hidden; overscroll-behavior:
 .page-head .eyebrow a { color: inherit; }
 @media (min-width: 900px) { .step-cards-4 { grid-template-columns: repeat(4, 1fr); } }
 .partner-mehr { max-width: 40rem; margin: 8px auto 0; text-align: center; font-size: 0.85rem; }
+
+/* ---------- Startklar-Liste (wurmloch/startklar/, seit 17.12.2026) ---------- */
+.sk-punkt-gelb { background: #E3A21A; }
+.sk-regeln, .sk-risiko-ergebnis ul { padding-left: 0; list-style: none; }
+.sk-prio { flex: none; align-self: flex-start; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: var(--sunk); color: var(--muted); white-space: nowrap; }
+.sk-muss .sk-prio, .sk-jetzt-muss .sk-prio, .sk-p-muss { background: #D2504A; color: #fff; }
+.sk-sollte .sk-prio, .sk-p-sollte { background: #E3A21A; color: #2B1E00; }
+.sk-jetzt-muss .sk-prio { background: #D2504A; color: #fff; }
+.sk-kann .sk-prio, .sk-p-kann { background: var(--worm-soft); color: var(--worm-strong); }
+.sk-hoch { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+.sk-jetzt-muss .sk-hoch { color: #D2504A; font-weight: 700; }
+.sk-risiko { margin: 18px 0 8px; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px; }
+.sk-risiko label, .sk-liste label { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; padding: 12px 14px; border-radius: var(--radius-m); background: var(--surface); border: 1px solid var(--line); }
+.sk-risiko label > span { display: flex; flex-direction: column; gap: 3px; }
+.sk-risiko small { color: var(--muted); font-size: 0.88rem; }
+.sk-risiko input, .sk-liste input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--worm); }
+.sk-risiko label:has(input:checked) { border-color: var(--kuddel); background: var(--kuddel-soft); }
+.sk-risiko-regel { color: var(--muted); font-size: 0.95rem; }
+.sk-risiko-ergebnis { padding: 16px 18px; border-radius: var(--radius-m); background: var(--surface); border: 2px solid var(--line); margin-bottom: 28px; }
+.sk-risiko-ergebnis p { margin: 0; }
+.sk-risiko-ergebnis ul { margin: 10px 0 0; display: flex; flex-direction: column; gap: 4px; }
+.sk-risiko-ergebnis li::before { content: "→ "; color: var(--worm); font-weight: 800; }
+.sk-risiko-ergebnis:has(.sk-risiko-mittel) { border-color: #E3A21A; }
+.sk-risiko-ergebnis:has(.sk-risiko-hoch) { border-color: #D2504A; }
+.sk-stand { position: sticky; top: 72px; z-index: 5; padding: 10px 14px; margin-bottom: 14px; border-radius: var(--radius-m); background: var(--surface); border: 2px solid var(--line); box-shadow: 0 6px 18px rgb(0 0 0 / 0.08); }
+.sk-stand-rot { border-color: #D2504A; } .sk-stand-gelb { border-color: #E3A21A; } .sk-stand-gruen { border-color: var(--worm); }
+.sk-ampel { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.05rem; flex-wrap: wrap; }
+.sk-ampel small { margin-left: auto; color: var(--muted); font-size: 0.85rem; font-weight: 700; }
+.sk-ampel .punkt { width: 16px; height: 16px; }
+.sk-balken { height: 8px; border-radius: 999px; background: var(--sunk); overflow: hidden; margin: 8px 0 4px; }
+.sk-balken span { display: block; height: 100%; width: 0; background: var(--worm); transition: width .25s; }
+.sk-stand-rot .sk-balken span { background: #D2504A; } .sk-stand-gelb .sk-balken span { background: #E3A21A; }
+.sk-zahlen { margin: 0; color: var(--muted); font-size: 0.85rem; }
+.sk-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.sk-knoepfe[hidden] { display: none; }
+.sk-knoepfe .button { min-height: 44px; padding-inline: 14px; font-size: 0.92rem; }
+.startklar { display: flex; flex-direction: column; gap: 10px; }
+.sk-bereich { border-radius: var(--radius-m); border: 1px solid var(--line); background: var(--surface); }
+.sk-bereich > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 12px 14px; min-height: 64px; }
+.sk-bereich > summary::-webkit-details-marker { display: none; }
+.sk-bereich .sk-ico { width: 48px; height: 48px; border-radius: 12px; }
+.sk-bereich .sk-ico .ico { width: 26px; height: 26px; }
+.sk-kopf { flex: 1; display: flex; flex-direction: column; }
+.sk-kopf small { color: var(--muted); font-size: 0.88rem; }
+.sk-zaehler { flex: none; font-weight: 800; font-size: 0.9rem; padding: 4px 10px; border-radius: 999px; background: var(--sunk); }
+.sk-z-rot { background: #D2504A; color: #fff; } .sk-z-gelb { background: #E3A21A; color: #2B1E00; } .sk-z-gruen { background: var(--worm); color: var(--on-worm, #fff); }
+.sk-bereich > summary::after { content: ""; width: 9px; height: 9px; border-right: 2.5px solid var(--muted); border-bottom: 2.5px solid var(--muted); transform: rotate(45deg); margin: -4px 4px 0 0; flex: none; }
+.sk-bereich[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.article .sk-liste { list-style: none; margin: 0; padding: 0 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+.article .sk-liste li { margin: 0; padding: 0; }
+.sk-liste label { background: var(--bg); }
+.sk-liste .sk-text { flex: 1; }
+.sk-liste label:has(input:checked) .sk-text { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--worm); }
+.sk-hinweis { color: var(--muted); font-size: 0.92rem; }
+.sk-formel { font-weight: 800; font-size: 1.1rem; margin: 0; }
+@media (max-width: 520px) { .sk-bereich .sk-ico { display: none; } .sk-liste label { padding: 10px 12px; gap: 10px; } .sk-stand { padding: 8px 12px; } .sk-knoepfe .button { flex: 1 1 45%; } }
+@media print {
+  .sk-bereich { break-inside: avoid-page; border-color: #999; }
+  .sk-bereich > summary::after { display: none; }
+  .sk-liste label, .sk-risiko label { border-color: #bbb !important; background: #fff !important; padding: 6px 8px; }
+  .sk-zaehler { display: none; }
+}

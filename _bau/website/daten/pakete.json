@@ -115,18 +115,21 @@
    "problem": "Neue Regel, und nach drei Wochen ist alles wie vorher",
    "text": "Ein neues Programm, eine neue Regel, und keiner macht richtig mit. Mit diesem Paket holt ihr alle früh ins Boot und probiert in kleinen Schritten aus.",
    "bild": "assets/img/mw-2026-11-02-titel.webp",
-   "stichworte": "veränderung change einführen widerstand neue regel systemwechsel schulung",
+   "stichworte": "veränderung change einführen widerstand neue regel systemwechsel schulung soll-prozess einführung startklar checkliste freigabe",
    "lektionen": [
     "b07",
     "c04",
     "c05",
     "k06",
-    "k18"
+    "k18",
+    "k14"
    ],
    "vorlagen": [
     "was-zieht-was-bremst/"
    ],
-   "ki": [],
+   "ki": [
+    "wurmloch/startklar/"
+   ],
    "lesen": [
     "02-november-2026"
    ],

@@ -747,7 +747,8 @@ def paket_seiten():
         if x.get("ki"):
             karten = "\n".join(
                 _karte("{{p}}" + pf, "Alle KI-Bausteine im Wurmloch" if pf == "wurmloch/" else koepfe[pf]["titel"],
-                       "Fertige Anweisung zum Kopieren" if pf != "wurmloch/" else "Fertige Anweisungen zum Kopieren")
+                       "Checkliste mit Risiko-Check, Ampel und KI-Anweisung" if pf == "wurmloch/startklar/"
+                       else "Fertige Anweisung zum Kopieren" if pf != "wurmloch/" else "Fertige Anweisungen zum Kopieren")
                 for pf in x["ki"])
             bloecke.append(f'<div class="paket-block"><h2 class="h2-small">Mit KI schneller</h2><ul class="prob-list">\n{karten}\n</ul></div>')
         lesen = [_karte("{{p}}montags-wurm/" + a + "/", ausgaben[a]["titel"], f'Montags-Wurm vom {ausgaben[a]["datum"]}') for a in x.get("lesen", [])]

@@ -222,6 +222,12 @@
   "bild": "assets/img/titel-zukunftsstadt.webp"
  },
  {
+  "datei": "wurmloch-startklar",
+  "titel": "Ist euer neuer Ablauf startklar?",
+  "oben": "Wurmloch · Checkliste fürs Team",
+  "bild": "assets/img/wurmloch-lichttunnel-hoch.webp"
+ },
+ {
   "datei": "404",
   "titel": "Seite nicht gefunden",
   "oben": "Prozessmanagement einfach erklärt",
