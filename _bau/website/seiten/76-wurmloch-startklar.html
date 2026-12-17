@@ -14,6 +14,8 @@
       <div><dt><span class="sk-prio sk-p-kann">Kann</span></dt><dd>Macht es besser.</dd></div>
     </dl>
 
+    <p class="sk-abkuerzung">Keine Zeit für alle Punkte? <a href="#ki" data-sk-ki>Lasst euch von der KI durchfragen</a>, sie schreibt das Protokoll.</p>
+
     <h2 id="kreislauf">Der Startklar-Kreislauf</h2>
     <ol class="sk-kreis" data-sk-kreis>
       <li><a href="#phase-verstehen" data-kreis="verstehen"><span class="sk-k-nr">1</span><b>Verstehen</b><small>Prozess · Lean</small><em data-kreis-stand></em></a></li>
@@ -257,38 +259,47 @@
       <p class="sk-klein no-print"><button type="button" class="sk-textknopf" data-sk-drucken>Drucken</button> · <button type="button" class="sk-textknopf" data-sk-leeren>Alles zurücksetzen</button></p>
     </section>
 
-    <details class="faq-mini sk-mehr">
-      <summary><h3>So rechnet die Ampel</h3></summary>
-      <p>Muss zählt 3, Sollte 2, Kann 1. Ist ein Muss-Punkt offen, bleibt die Ampel rot. Für Grün braucht ihr alle Muss-Punkte und bei kleinem Risiko 60, bei mittlerem 80, bei hohem 90 von 100 Gewichtspunkten. Dazwischen ist sie gelb: Starten geht, die offenen Punkte bekommen einen Namen und ein Datum.</p>
-      <p>Bei mittlerem Risiko kommen die Punkte zu Recht und Regeln dazu, auch bei einer kleinen Änderung. Bei hohem Risiko werden 15 Sollte-Punkte zu Muss, zum Beispiel Probelauf, Rückweg und Risikoliste.</p>
-    </details>
-
-    <details class="faq-mini sk-mehr">
-      <summary><h3>Mit KI durchgehen</h3></summary>
-      <p>Kopier die Anweisung in eine KI wie Claude und beschreib, was ihr vorhabt. Sie fragt die sechs Schritte ab und macht euch einen Plan.</p>
+    <details class="faq-mini sk-mehr sk-ki" id="ki">
+      <summary><h3>Abkürzung: Die KI fragt, ihr antwortet, das Protokoll schreibt sie</h3></summary>
+      <p>Kopier die Anweisung in eine KI wie Claude und schreib in die letzte Zeile, was ihr vorhabt. Sie fragt nur, was bei euch zählt, und macht daraus ein Protokoll: Plan mit Wer, Was, Wann und Wie, Risiken, Ampel und eine Zeile für die Freigabe. Das Protokoll könnt ihr später wieder einfügen und fortschreiben lassen.</p>
       <div class="prompt-box">
-<pre class="prompt" id="prompt-startklar">Du hilfst mir zu prüfen, ob ein neuer Ablauf startklar ist.
+<pre class="prompt" id="prompt-startklar">Du bist mein Startklar-Coach vom Prozesswurm. Wir wollen einen Ablauf neu einführen oder ändern. Ich habe wenig Zeit. Führ mich in höchstens 15 Minuten durch alles, worauf man achten muss, und mach daraus ein Protokoll, das zeigt, wer was wann entschieden hat.
 
 So gehst du vor:
-1. Frag zuerst: kleine Änderung, Umbau oder ganz neuer Ablauf?
-2. Mach einen Risiko-Check mit Ja-Nein-Fragen: Daten über Menschen? Neue Software oder KI? Kann die Technik Beschäftigte erfassen? Geld, Belege oder Steuern? Verträge mit Kunden? Gesetze, Normen, Prüfungen? Andere Aufgaben oder Stellen? Mehrere Teams betroffen? Wäre ein Fehler teuer oder gefährlich? Schwer rückgängig zu machen?
-   Auch eine kleine Änderung kann ein hohes Risiko haben. Nenn das Risiko (klein, mittel, hoch) und wen ich vor dem Start fragen muss.
-3. Geh diese sechs Schritte durch, höchstens drei Fragen pro Runde, und warte auf meine Antworten:
-   Verstehen (Ziel, alt gegen neu, Verschwendung, lohnt es sich)
-   Planen (Aufgaben mit Name und Datum, Leute, Budget, Sachkosten, Risiken)
-   Gestalten (Ablauf, Rollen, Unterlagen, Werkzeuge, Recht und Regeln)
-   Mitnehmen (Beteiligen, Informieren, Schulen)
-   Starten (Probelauf, Freigabe, Stichtag)
-   Verbessern (Begleiten, Kennzahl, Rückblick)
-4. Stufe jeden offenen Punkt ein: Muss (ohne das nicht starten), Sollte (bald), Kann (schön).
-5. Mach am Ende eine Tabelle: Schritt | Was fehlt | Stufe | Wer | Bis wann. Muss zuerst.
-6. Gesamtampel in einem Satz: Rot, wenn ein Muss offen ist. Gelb, wenn noch einiges offen ist. Grün, wenn fast alles erledigt ist.
+1. Frag zuerst nur: Was soll sich ändern? Kleine Änderung, Umbau oder ganz neuer Ablauf? Wer ist betroffen? Bis wann soll es laufen?
+2. Risiko-Check: Leite aus meinen Antworten ab, was zutrifft, und frag nur nach, wo du unsicher bist: Daten über Menschen, neue Software oder KI, Technik kann Beschäftigte erfassen, Geld oder Belege, Verträge mit Kunden, Gesetze, Normen oder Prüfungen, Aufgaben oder Stellen ändern sich, mehrere Teams oder Kundschaft betroffen, ein Fehler wäre teuer oder gefährlich, schwer rückgängig zu machen.
+   Auch eine kleine Änderung kann ein hohes Risiko haben. Nenn das Risiko (klein, mittel, hoch) und wen ich vor dem Start fragen muss, zum Beispiel Datenschutz, Betriebsrat, IT, Steuerberatung, Rechtsberatung, Arbeitsschutz, Geschäftsführung.
+3. Prüf im Kopf diese sechs Phasen. Frag nur nach dem, was bei diesem Umfang und Risiko wirklich zählt. Höchstens drei Fragen pro Runde, dann warte auf meine Antworten.
+   Verstehen: Ärgernis, Ziel zum Abhaken, wer entscheidet, alt gegen neu, Verschwendung, Nutzen und Kosten
+   Planen: Aufgaben mit Name und Datum, Starttermin, Zeit der Leute, Tagesgeschäft, Budget, Sachkosten, Schulungskosten, Risiken, Rückweg
+   Gestalten: Ablauf aufgeschrieben, Sonderfälle, verantwortliche Person, Rollen und Vertretung, Unterlagen an einem Ort, alte Anleitungen weg, Werkzeuge und Zugänge, Datenschutz, Betriebsrat, Nachweispflichten
+   Mitnehmen: Betroffene beteiligt, Bedenken, wer erfährt was wann, Schulung vor dem Start, Nachholtermin, Weg für Probleme
+   Starten: Probedurchlauf, Fehler sortiert, Freigabe von der richtigen Stelle, Stichtag für den alten Weg
+   Verbessern: Begleitung in den ersten Wochen, eine Kennzahl vorher und nachher, Rückblick im Kalender
+   Weiß ich etwas nicht, schlag eine einfache Lösung vor und markier sie als Vorschlag.
+4. Stell zum Schluss die Frage von Doktor Kuddelmuddel: Was müssten wir tun, damit diese Einführung so richtig schiefgeht? Nimm die Antworten in die Risiken auf.
+5. Schreib dann das Startklar-Protokoll:
+   A. Steckbrief: Vorhaben, Umfang, Ziel, Betroffene, Starttermin, Stand vom [heutiges Datum], Fassung 1
+   B. Risiko: Stufe, Begründung, wen wir vorher fragen, Status (gefragt am … oder offen)
+   C. Ampel: Rot (ein Muss-Punkt offen), Gelb (alle Muss-Punkte erledigt, einiges offen) oder Grün, mit einem Satz, warum
+   D. Plan als Tabelle: Phase | Was | Wer | Bis wann | Wie | Stufe (Muss, Sollte, Kann) | Status
+   E. Wer erfährt was wann: Wer | Was | Wann | Wie
+   F. Risiken: Risiko | Gegenmaßnahme | Wer
+   G. Offene Fragen und Vorschläge
+   H. Freigabe zum Ausfüllen: freigegeben von (Rolle) | Datum | Unterschrift
+6. Sag mir am Ende: Wenn ich dir das Protokoll später wieder gebe, aktualisierst du Status und Ampel, erhöhst die Fassung und trägst jede Änderung mit Datum in eine Änderungsliste ein.
 
-Regeln: einfache Sprache. Erfinde keine Personen, Termine oder Beträge. Bei Rechtsfragen sag mir, wen ich fragen soll.
+Regeln: einfache Sprache, kurze Sätze, Fachwörter nur mit Erklärung. Erfinde keine Personen, Termine oder Beträge, schreib stattdessen „offen“. Wenn ich keine Namen nennen will, nimm Rollen. Du ersetzt keine Rechtsberatung, bei Rechtsfragen sag mir, wen ich fragen soll.
 
 Was wir vorhaben: [zwei, drei Sätze, ohne Namen von Kunden und ohne Gesundheitsangaben]</pre>
         <button type="button" class="button button-primary" data-copy-von="prompt-startklar">Anweisung kopieren</button>
       </div>
+    </details>
+
+    <details class="faq-mini sk-mehr">
+      <summary><h3>So rechnet die Ampel</h3></summary>
+      <p>Muss zählt 3, Sollte 2, Kann 1. Ist ein Muss-Punkt offen, bleibt die Ampel rot. Für Grün braucht ihr alle Muss-Punkte und bei kleinem Risiko 60, bei mittlerem 80, bei hohem 90 von 100 Gewichtspunkten. Dazwischen ist sie gelb: Starten geht, die offenen Punkte bekommen einen Namen und ein Datum.</p>
+      <p>Bei mittlerem Risiko kommen die Punkte zu Recht und Regeln dazu, auch bei einer kleinen Änderung. Bei hohem Risiko werden 15 Sollte-Punkte zu Muss, zum Beispiel Probelauf, Rückweg und Risikoliste.</p>
     </details>
 
     <h2>Häufige Fragen</h2>

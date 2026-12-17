@@ -174,6 +174,12 @@
     setTimeout(function () { l.classList.remove("sk-blink"); }, 1600);
   }
 
+  /* Link „Lasst euch von der KI durchfragen“ klappt den Kasten auf */
+  alle("[data-sk-ki]").forEach(function (a) {
+    a.addEventListener("click", function () { var d = $("#ki"); if (d) d.open = true; });
+  });
+  if (location.hash === "#ki" && $("#ki")) $("#ki").open = true;
+
   /* Kreis-Kacheln öffnen die Phase */
   alle("[data-kreis]").forEach(function (a) {
     a.addEventListener("click", function () {

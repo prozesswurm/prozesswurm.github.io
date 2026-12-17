@@ -983,3 +983,5 @@ html.spiel-offen, html.spiel-offen body { overflow: hidden; overscroll-behavior:
 @media print { .sk-leiste, .sk-kreis { display: none !important; } .sk-link { display: none; } .sk-liste .sk-text > span { display: block !important; } }
 .sk-leiste.sk-weg { visibility: hidden; }
 @media (max-width: 520px) { .sk-risiko label { font-size: 0.95rem; padding: 8px 12px; } }
+.sk-abkuerzung { margin: 14px 0 0; padding: 12px 16px; border-radius: var(--radius-m); background: var(--worm-soft); font-weight: 600; }
+.sk-ki > summary h3 { line-height: 1.3; }
