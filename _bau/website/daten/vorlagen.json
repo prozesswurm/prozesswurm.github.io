@@ -47,6 +47,36 @@
    ]
   },
   {
+   "titel": "Wenn etwas Neues eingeführt wird",
+   "eintraege": [
+    {
+     "seite": "startklar-plan/",
+     "kurz": "Keiner weiß, wo die Einführung steht",
+     "svg": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6h11M9 12h11M9 18h11\"/><path d=\"M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2\"/></svg>"
+    },
+    {
+     "seite": "informationsplan/",
+     "kurz": "Alle hören es über den Flurfunk",
+     "svg": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z\"/><path d=\"M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12\"/></svg>"
+    },
+    {
+     "seite": "schulungsplan/",
+     "kurz": "Alle geschult, keiner kann es",
+     "svg": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 9l10-5 10 5-10 5z\"/><path d=\"M6 11v5c3 2 9 2 12 0v-5\"/></svg>"
+    },
+    {
+     "seite": "risikoliste/",
+     "kurz": "Hinterher war es allen klar",
+     "svg": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v4M12 17h.01\"/></svg>"
+    },
+    {
+     "seite": "prozessbegehung/",
+     "kurz": "Am Tisch passt alles, am Montag nicht",
+     "svg": "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"18\" r=\"2\"/><circle cx=\"18\" cy=\"6\" r=\"2\"/><path d=\"M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6\"/></svg>"
+    }
+   ]
+  },
+  {
    "titel": "Wenn KI ins Spiel kommt",
    "eintraege": [
     {
