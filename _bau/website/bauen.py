@@ -281,7 +281,7 @@ def fuss(p):
 {kanaele}
         </ul>
       </nav>
-      <p class="footer-partner">In Kooperation mit dem <a href="https://www.revibe-institut.com/" rel="noopener">ReVibe Institut</a></p>
+      <p class="footer-partner">In Kooperation mit dem <a href="https://www.revibe-institut.com/" rel="noopener">ReVibe Institut</a> · <a href="{p}freunde/">Alle Freunde vom Prozesswurm</a></p>
     </div>
   </div>
   <div class="footer-bottom">

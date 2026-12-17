@@ -317,7 +317,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .profile-text { flex: 999 1 20rem; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
 .profile-text h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem); }
 .profile-text p { color: var(--fg-soft); }
-.value-list { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.value-list, .article .value-list { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .value-list li { display: flex; flex-direction: column; gap: 2px; padding: 14px 18px; border-radius: var(--radius-m); background: var(--surface); border: 1px solid var(--line); }
 .value-list span { color: var(--fg-soft); }
 
