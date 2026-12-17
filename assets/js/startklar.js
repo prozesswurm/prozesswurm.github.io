@@ -193,7 +193,7 @@
     var zeilen = ["Startklar-Liste vom Prozesswurm", VORHABEN[s.u] + ", " + NAME[s.r.stufe] + ", Ampel: " +
       (s.farbe === "rot" ? "Rot" : s.farbe === "gruen" ? "Grün" : "Gelb")];
     if (s.r.stellen.length) zeilen.push("", "Vor dem Start fragen:", "- " + s.r.stellen.join("\n- "));
-    zeilen.push("", "Offene Punkte (Wer? Bis wann?):");
+    zeilen.push("", "Offene Punkte (zuständig, fällig am):");
     ["Muss", "Sollte", "Kann"].forEach(function (stufe) {
       var b = punkte.filter(function (p) {
         return !p.checked && gilt(p, s.r, s.u) && (istMuss(p, s.r) ? "Muss" : p.getAttribute("data-prio")) === stufe;
