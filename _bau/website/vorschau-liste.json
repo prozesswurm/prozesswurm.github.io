@@ -228,6 +228,36 @@
   "bild": "assets/img/wurmloch-lichttunnel-hoch.webp"
  },
  {
+  "datei": "startklar-plan",
+  "titel": "Viele Aufgaben, und keiner weiß, wo ihr steht: der Startklar-Plan",
+  "oben": "Vorlage zum Ausdrucken",
+  "bild": "assets/img/titel-zukunftsstadt.webp"
+ },
+ {
+  "datei": "informationsplan",
+  "titel": "Neuer Ablauf, und alle hören es über den Flurfunk: der Informationsplan",
+  "oben": "Vorlage zum Ausdrucken",
+  "bild": "assets/img/titel-zukunftsstadt.webp"
+ },
+ {
+  "datei": "schulungsplan",
+  "titel": "Alle geschult, und keiner kann es: der Schulungsplan",
+  "oben": "Vorlage zum Ausdrucken",
+  "bild": "assets/img/titel-zukunftsstadt.webp"
+ },
+ {
+  "datei": "risikoliste",
+  "titel": "Hinterher sagt jeder: Das war doch klar. Die Risikoliste",
+  "oben": "Vorlage zum Ausdrucken",
+  "bild": "assets/img/titel-zukunftsstadt.webp"
+ },
+ {
+  "datei": "prozessbegehung",
+  "titel": "Am Tisch klingt alles gut. Dann kommt der Montag: die Prozessbegehung",
+  "oben": "Vorlage zum Ausdrucken",
+  "bild": "assets/img/titel-zukunftsstadt.webp"
+ },
+ {
   "datei": "404",
   "titel": "Seite nicht gefunden",
   "oben": "Prozessmanagement einfach erklärt",

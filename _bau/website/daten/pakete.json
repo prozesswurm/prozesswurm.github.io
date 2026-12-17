@@ -125,8 +125,11 @@
     "g05"
    ],
    "vorlagen": [
-    "was-zieht-was-bremst/",
-    "auftragsklaerung/"
+    "startklar-plan/",
+    "informationsplan/",
+    "schulungsplan/",
+    "risikoliste/",
+    "was-zieht-was-bremst/"
    ],
    "ki": [
     "wurmloch/startklar/",
