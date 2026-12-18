@@ -108,7 +108,7 @@ const terminWoche = () => !!S.termin.d && diffDays(S.termin.d, today()) < 7;
 function deutscheStimme() {
   if (!('speechSynthesis' in window)) return null;
   const vs = speechSynthesis.getVoices().filter(v => /^de[-_]/i.test(v.lang)); if (!vs.length) return null;
-  return vs.find(v => /Anna|Petra|Markus|Helena|Google Deutsch/.test(v.name)) || vs.find(v => v.localService) || vs[0];
+  return vs.find(v => /Anna|Petra|Helena|Google Deutsch/.test(v.name)) || vs.find(v => v.localService) || vs[0];
 }
 function sprichDe(text, btn) {
   return new Promise(res => {
@@ -235,7 +235,7 @@ let tonHinweis = false;
 function englischeStimme() {
   if (!('speechSynthesis' in window)) return null;
   const vs = speechSynthesis.getVoices().filter(v => /^en[-_]/i.test(v.lang)); if (!vs.length) return null;
-  const gut = ['Daniel', 'Samantha', 'Karen', 'Moira', 'Serena', 'Google UK English Female', 'Google US English'];
+  const gut = ['Samantha', 'Karen', 'Serena', 'Moira', 'Google UK English Female', 'Google US English', 'Daniel'];
   for (const n of gut) { const v = vs.find(x => x.name.indexOf(n) === 0); if (v) return v; }
   return vs.find(v => /^en[-_]GB/i.test(v.lang) && v.localService) || vs.find(v => v.localService) || vs[0];
 }
@@ -1459,7 +1459,7 @@ document.addEventListener('click', async ev => {
     case 'tage': tageSheet(); break;
     case 'wackel': { const ids = learnedIds().filter(id => fachVon(id) <= 2); closeSheet(); wiederholStart(shuffle(ids)); break; }
     case 'de-vor': { const id = T ? T.q[T.i] : R ? R.q[R.i] : null; if (id) sprichDe(deVorText(byId(id)), a); break; }
-    case 'w-anfang': { if (!R) break; R.anf = true; wRender(); speak(fill(byId(R.q[R.i]).c[0][0]), true); break; }
+    case 'w-anfang': { if (!R) break; R.anf = true; wRender(); break; }
     case 'drill-auf': drillAuf(); break;
     case 'drill-rate': { if (+a.dataset.r === 3) N.ok++; N.i++; drillRunde(); break; }
     case 'mehr': { MEHR = true; const r = a.closest('.rundrow'); if (r) $$('.extra', r).forEach(x => x.hidden = false); a.remove(); break; }
@@ -1502,8 +1502,8 @@ document.addEventListener('click', async ev => {
       if (!R || !R.mix) break; const s = byId(R.q[R.i]), j = +a.dataset.j, soll = R.leg.length;
       if (j === soll || fill(s.c[j][0]) === fill(s.c[soll][0])) {
         R.leg.push(j === soll ? j : soll);
-        if (R.leg.length >= s.c.length) { R.shown = true; wRender(); speak(enOf(s), false); }
-        else { wRender(); speak(fill(s.c[j][0]), true); }
+        if (R.leg.length >= s.c.length) { R.shown = true; stopSpeak(); wRender(); speak(enOf(s), false); }
+        else wRender();
       } else { a.classList.remove('wackel'); void a.offsetWidth; a.classList.add('wackel'); R.bauFehler = (R.bauFehler || 0) + 1; }
       break;
     }
