@@ -98,6 +98,7 @@
       if (p.checked) { erreicht += g; erledigt++; } else if (muss) { mussOffen.push(p); }
     });
     alle("[data-gruppe]", liste).forEach(function (g) { g.hidden = !alle("li:not([hidden])", g).length; });
+    phasen.forEach(function (d) { d.hidden = !alle("li:not([hidden])", d).length; });
     phasen.forEach(function (d) {
       var ps = alle("input[type=checkbox]", d).filter(function (p) { return gilt(p, r, u); });
       var fertig = ps.filter(function (p) { return p.checked; }).length;
@@ -174,11 +175,44 @@
     setTimeout(function () { l.classList.remove("sk-blink"); }, 1600);
   }
 
-  /* Link „Lasst euch von der KI durchfragen“ klappt den Kasten auf */
+  /* Der KI-Kasten erscheint erst, wenn jemand die Abkürzung wählt */
+  var kiBox = $("#ki");
+  if (kiBox && location.hash !== "#ki") kiBox.hidden = true;
+  if (kiBox && location.hash === "#ki") kiBox.open = true;
   alle("[data-sk-ki]").forEach(function (a) {
-    a.addEventListener("click", function () { var d = $("#ki"); if (d) d.open = true; });
+    a.addEventListener("click", function () { if (kiBox) { kiBox.hidden = false; kiBox.open = true; } });
   });
-  if (location.hash === "#ki" && $("#ki")) $("#ki").open = true;
+
+  /* Immer nur eine Phase offen (für Browser ohne <details name>) */
+  var druckModus = false;
+  phasen.forEach(function (d) {
+    d.addEventListener("toggle", function () {
+      if (d.open && !druckModus) phasen.forEach(function (x) { if (x !== d) x.open = false; });
+    });
+  });
+  /* „Weiter: …“ öffnet die nächste sichtbare Phase */
+  alle("[data-weiter]", liste).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var i = phasen.indexOf(btn.closest(".sk-bereich")) + 1;
+      while (i < phasen.length && phasen[i].hidden) i++;
+      var ziel = phasen[i];
+      if (!ziel) { var e = $("#ergebnis"); if (e) e.scrollIntoView({ behavior: "smooth" }); return; }
+      ziel.open = true;
+      var abstand = (leiste ? leiste.getBoundingClientRect().bottom : 80) + 8;
+      setTimeout(function () { window.scrollTo({ top: window.scrollY + ziel.getBoundingClientRect().top - abstand, behavior: "smooth" }); }, 30);
+    });
+  });
+  /* Beim Aufklappen einer Phase an deren Anfang springen */
+  phasen.forEach(function (d) {
+    d.querySelector("summary").addEventListener("click", function () {
+      if (d.open) return;
+      setTimeout(function () {
+        var abstand = (leiste ? leiste.getBoundingClientRect().bottom : 80) + 8;
+        var top = d.getBoundingClientRect().top;
+        if (top < abstand) window.scrollTo({ top: window.scrollY + top - abstand });
+      }, 20);
+    });
+  });
 
   /* Kreis-Kacheln öffnen die Phase */
   alle("[data-kreis]").forEach(function (a) {
@@ -249,7 +283,7 @@
   if (kopieren) kopieren.addEventListener("click", function () { kopiere(kopieren, offeneListe()); zaehle("startklar/kopiert", "Startklar: offene Punkte kopiert"); });
   var link = $("[data-sk-link]");
   if (link) link.addEventListener("click", function () { kopiere(link, standLink()); zaehle("startklar/link", "Startklar: Stand als Link"); });
-  function alleAuf() { phasen.forEach(function (d) { d.open = true; }); }
+  function alleAuf() { druckModus = true; phasen.forEach(function (d) { d.removeAttribute("name"); d.open = true; }); }
   var drucken = $("[data-sk-drucken]");
   if (drucken) drucken.addEventListener("click", function () { alleAuf(); zaehle("startklar/drucken", "Startklar: gedruckt"); window.print(); });
   window.addEventListener("beforeprint", alleAuf);
@@ -263,5 +297,10 @@
 
   var geladen = standLaden();
   rechne();
+  /* Die erste sichtbare Phase ist offen, damit man sofort abhaken kann */
+  if (!phasen.some(function (d) { return d.open; })) {
+    var erste = phasen.filter(function (d) { return !d.hidden; })[0];
+    if (erste) erste.open = true;
+  }
   if (geladen) setTimeout(function () { var z = $("#ergebnis"); if (z) z.scrollIntoView(); }, 60);
 })();
