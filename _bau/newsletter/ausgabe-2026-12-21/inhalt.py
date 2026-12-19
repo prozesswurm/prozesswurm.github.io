@@ -1,146 +1,157 @@
-# Inhalt: Der Montags-Wurm · 21. Dezember 2026 (vorbereitet am 19.12.2026: Verschlimmerungsfrage als Fragekarten, beschlossen am 13.12.2026)
+# Inhalt: Der Montags-Wurm · 21. Dezember 2026 (neu geschrieben am 19.12.2026 auf Wunsch: Schwerpunkt KI im Prozessmanagement, Startklar-Liste mit zwei Wegen, Sprachwerkstatt aus der Praxis)
 DATUM = "21. Dezember 2026"
 KW = "KW 52"
 TITEL = "Der Montags-Wurm · 21. Dezember 2026"
-UNTERTITEL = "So werden die Feiertage richtig chaotisch"
+UNTERTITEL = "Checkliste oder KI-Coach?"
 SLUG = "21-dezember-2026"
 BILD_ORDNER = "2026-12-21"
-HEUTE_DRIN = "Neu: die Startklar-Liste · 1. Die Verschlimmerungsfrage · 2. Ruhige Stimmung, leere Läden · 3. Drei Zahlen · 4. ARTE: Patchworkfamilie · 5. Lernwerkstatt · 6. Lied der Woche · 7. Ein Satz zum Mitnehmen"
+HEUTE_DRIN = "Aus der Werkstatt: Sprachwerkstatt · 1. Checkliste oder KI-Coach? · 2. KI-Nachrichten der Woche · 3. Drei Zahlen · 4. ARTE: Können wir ohne Arbeit leben? · 5. Lernwerkstatt · 6. Lied der Woche · 7. Ein Satz zum Mitnehmen"
 AUSGABE_URL = "https://www.prozesswurm.de/montags-wurm/21-dezember-2026/"
 APP = "https://www.prozesswurm.de/lernwerkstatt"
 WEB = "https://www.prozesswurm.de/"
-VORLAGEN = "https://www.prozesswurm.de/vorlagen/"
-VORLAGE = "https://www.prozesswurm.de/verschlimmerungsfrage/"
 STARTKLAR = "https://www.prozesswurm.de/wurmloch/startklar/"
+VORLAGE = "https://www.prozesswurm.de/verschlimmerungsfrage/"
+SPRACH_INFO = "https://www.prozesswurm.de/englisch-mit-legasthenie/"
+SPRACH_APP = "https://www.prozesswurm.de/sprachwerkstatt/"
 SPIEL = "https://www.prozesswurm.de/spiel/"
 
-L_IPSOS = ("Ipsos infas, Pressemitteilung „X-Mas-ROI“, 1.12.2026", "https://www.ipsos.com/sites/default/files/ct/news/documents/2026-12/ipsos-infas-pressemitteilung-x-mas-roi.pdf")
-L_IFO = ("VerkehrsRundschau, ifo-Geschäftsklima, 17.12.2026", "https://www.verkehrsrundschau.de/nachrichten/transport-logistik/oekonomen-deutsche-wirtschaft-tritt-auf-der-stelle-3965964")
-L_IFO2 = ("retail-news, ifo und Handel, Dezember 2026", "https://retail-news.de/ifo-geschaeftsklima-dezember-2026-handel/")
-L_BITKOM = ("Bitkom, KI und Weihnachtsgeschenke, 27.11.2026", "https://www.bitkom.org/Presse/Presseinformation/Jede-und-jeder-Vierte-wuerde-die-Weihnachtsgeschenke-einer-KI-ueberlassen")
-L_ARTE = "https://www.zdf.de/video/reportagen/collection-index-page-artede-collection-artede-rc-019950-6852/page-video-artede-twist---patchworkfamilie-chaos-oder-chance-100"
-L_LIED = "https://suno.com/song/db29e9ba-dc4b-4523-ad11-c47d6d456f5e"
+L_JOBS = ("Skill Sprinters, Quality Jobs Act der EU-Kommission, Dezember 2026", "https://skill-sprinters.de/blog/news/eu-quality-jobs-act-algorithmisches-management-ki-arbeitsplatz-2026/")
+L_JOBS2 = ("Berliner Zeitung, KI darf nicht allein entlassen, Dezember 2026", "https://www.berliner-zeitung.de/article/eu-plant-neue-regel-ki-darf-arbeitnehmer-nicht-allein-entlassen-10686661")
+L_BGH = ("beck-aktuell, BGH fragt EuGH zu KI-Training, 17.12.2026", "https://www.beck-aktuell.de/heute-im-recht/rechtsprechung/bgh-izr28125-vorlagefrage-eugh-data-mining-ki-training-2026-12-17")
+L_SKY = ("KI-Weekly, Schlagzeilen vom 15.12.2026", "https://www.kiweekly.de/schlagzeilen")
+L_SKY2 = ("NGO-Online, KI-Update Dezember 2026", "https://www.ngo-online.de/artikel/ki-update-dezember-2026-101830/")
+L_BITKOM = ("Bitkom, Erstmals nutzt die Mehrheit der Unternehmen KI, 14.9.2026", "https://www.bitkom.org/Presse/Presseinformation/Erstmals-nutzt-Mehrheit-Unternehmen-KI")
+L_SF = ("Salesforce, Small and Medium Business Trends, 8.12.2026", "https://www.salesforce.com/news/stories/smb-ai-trends/")
+L_ARTE = "https://www.zdf.de/video/dokus/collection-index-page-artede-collection-artede-rc-021159-6258/page-video-artede-koennen-wir-ohne-arbeit-leben---42---die-antwort-auf-fast-alles-100"
+L_LIED = "https://suno.com/song/97d06403-7d59-4254-a7e6-0de79433c8be"
 L_HOEREN = "https://www.prozesswurm.de/hoeren-und-sehen/"
-L_JACOBI = ("MAA Convergence, Quotations in Context: Jacobi", "https://old.maa.org/press/periodicals/convergence/quotations-in-context-jacobi")
+L_DIRKS = ("basic thinking, Dumme Digitalisierung erkennen, 16.9.2021", "https://basicthinking.de/blog/2021/09/16/dumme-digitalisierung-erkennen")
 
 def a(t, u): return f'<a href="{u}">{t}</a>'
 
 EINSTIEG = [
- ("p", "<b>SALVE!</b> Noch drei Tage bis Heiligabend. Der Familienchat glüht, keiner weiß, wer den Kartoffelsalat macht, und das Geschenk für Tante Gerda liegt noch im Laden. Diese Woche stellt ausnahmsweise Doktor Kuddelmuddel die Frage. Und sie ist besser, als sie klingt."),
- ("kud", "Ich hätte da eine Frage an euch: Was müssten wir tun, damit die Feiertage so richtig chaotisch werden?"),
+ ("p", "<b>SALVE!</b> Im Januar starten viele Teams mit einem neuen Ablauf. Im Februar macht ihn dann keiner mehr. Diese Woche geht es um die Frage, die gerade in jedem Podcast rauf und runter läuft: Wo hilft KI eigentlich wirklich? Und zwar ganz praktisch, bei so einer Einführung."),
+ ("kud", "KI? Endlich jemand, der die Checkliste für mich liest. Ich mach dann die Kaffeepause."),
 ]
 
-EIGENE_SACHE = dict(label="Neu im Wurmloch", titel="Die Startklar-Liste ist da", blocks=[
- ("img", "wurmloch.jpg", "Der Prozesswurm schaut in einen leuchtenden Tunnel, das Wurmloch.", None),
- ("p", "Im Januar starten viele Teams mit neuen Abläufen. Im Februar macht es dann keiner mehr. Kennst du das? Meistens hat vorher etwas gefehlt: der Zugang, die Schulung, das freigegebene Geld oder die Zustimmung vom Betriebsrat."),
- ("p", "Die neue Startklar-Liste prüft das vor dem Start. Zuerst sagst du, ob es eine kleine Änderung, ein Umbau oder ein ganz neuer Ablauf ist. Dann zeigen zehn Ja-Nein-Fragen, wie groß die Auswirkung ist und wen ihr vorher fragen müsst, vom Datenschutz bis zur Geschäftsführung. Danach hakt ihr ab, und eine Ampel sagt: starten, starten mit Plan oder noch nicht."),
- ("p", "Klein heißt dabei nicht harmlos. Hat eine kleine Änderung große Folgen, holt die Liste die Punkte zu Recht und Regeln von allein dazu. Keine Zeit für alle Punkte? Dann fragt euch eine KI wie Claude durch und schreibt das Protokoll. Dazu gibt es fünf neue Vorlagen: Startklar-Plan, Informationsplan, Schulungsplan, Risikoliste und Begehungszettel."),
- ("btn", "Zur Startklar-Liste", STARTKLAR),
- ("kud", "Startklar? Ich starte immer sofort. Aufräumen kann man hinterher."),
- ("p", "Einen eigenen Bereich in der Liste hat er trotzdem bekommen: die Verschlimmerungsfrage von unten. Was müssten wir tun, damit die Einführung so richtig schiefgeht? Probier die Liste mit deinem nächsten Vorhaben aus und schick den Link an dein Team."),
+EIGENE_SACHE = dict(label="Aus der Werkstatt", titel="Sprachwerkstatt: was eure Rückmeldungen verändert haben", blocks=[
+ ("img", "sprachwerkstatt.jpg", "Drei Handybildschirme der Sprachwerkstatt: der Tagesplan mit einem Startknopf, ein englischer Satz in farbigen Bausteinen zum Anhören und die Übung Nachsprechen.", None),
+ ("p", "Die Sprachwerkstatt ist unsere Englisch-App für Erwachsene mit Legasthenie und Dysgrammatismus. Ganze Sätze statt Vokabellisten, Farben statt Grammatikregeln. Seit dem Start als Testpilot kamen viele Rückmeldungen. Und sie haben die App ziemlich umgekrempelt."),
+ ("p", "Ein paar Dinge aus der Praxis: Am Anfang gab es zu viele Knöpfe. Jetzt führt ein Tagesplan mit einem einzigen Hauptknopf durch die Übungen. Die abgehackte Computerstimme bei einzelnen Satzteilen hat gestört, deshalb sprechen jetzt nur noch ganze Sätze, in einer aufgenommenen Frauenstimme. Und Sätze, die noch wackeln, kommen wieder dran. Eine neue Lektion gibt es erst, wenn nicht mehr zu viele Sätze wackeln."),
+ ("p", "Was wir dabei gelernt haben: Weniger auf dem Bildschirm hilft mehr als noch eine Übung. Umgebaut haben wir mit Hilfe von KI, oft noch am selben Tag. Was umgebaut wird, haben aber die Menschen entschieden, die die App jeden Tag nutzen."),
+ ("btn", "Sprachwerkstatt ausprobieren", SPRACH_APP),
+ ("p", "Kostenlos, ohne Anmeldung. Mehr dazu auf der Seite " + a("Englisch mit Legasthenie", SPRACH_INFO) + ". Schreib uns, was hilft und was fehlt. Jede Rückmeldung landet wirklich in der App."),
 ])
 
 ABSCHNITTE = [
- dict(nr=1, name="Aktuelles aus dem Prozessmanagement", headline="Die Frage, die alles umdreht", blocks=[
-  ("img", "titel.jpg", "Doktor Kuddelmuddel kippt Mehl, Eier, Zucker und Milch gleichzeitig in eine Schüssel, es staubt überall. Der Prozesswurm zeigt lachend auf die Zutatenliste am Kühlschrank.", "So geht Chaos in der Küche: alles gleichzeitig in die Schüssel."),
+ dict(nr=1, name="Aktuelles aus dem Prozessmanagement", headline="Checkliste oder KI-Coach?", blocks=[
+  ("img", "titel.jpg", "Ein kleiner Roboter sortiert einen Berg Papiere auf einem Schreibtisch. Der Prozesswurm freut sich über die geordneten Stapel, Doktor Kuddelmuddel schaut skeptisch.", "Die KI sortiert. Entscheiden müssen Prozesswurm und Kuddelmuddel trotzdem selbst."),
   ("h3", "Kennst du das?"),
-  ("p", "Jedes Jahr nimmst du dir vor, dass es diesmal ruhiger wird. Und jedes Jahr stehst du am 23. Dezember im überfüllten Laden, während zu Hause drei Leute denselben Nachtisch planen. Die guten Vorsätze helfen wenig, weil sie so allgemein sind. „Diesmal entspannter“ kann man nicht abhaken."),
-  ("p", "Dabei wissen wir ziemlich genau, was uns Kraft kostet. Ipsos infas hat im Oktober rund 1.000 Menschen gefragt, was an Weihnachten wichtig ist und was Aufwand macht. Geschenke landen dabei ganz hinten: Nur 22 Prozent finden sie besonders wichtig, 34 Prozent nennen sie besonders aufwendig. Beim Familienbesuch ist es umgekehrt. 53 Prozent finden ihn wichtig, nur 20 Prozent empfinden ihn als Aufwand."),
-  ("src", [L_IPSOS]),
-  ("h3", "Warum die verdrehte Frage hilft"),
-  ("p", "Frag eine Runde „Wie machen wir die Feiertage schön?“, und alle schauen auf den Tisch. Frag „Wie machen wir sie richtig chaotisch?“, und plötzlich reden alle durcheinander. Über Fehler reden fällt leichter als über Wünsche. Man muss sich nicht festlegen, man darf übertreiben, und meistens wird gelacht."),
-  ("p", "Fachleute nennen das eine systemische Frage: eine Frage, die den Blickwinkel wechselt. Die Verschlimmerungsfrage ist die bekannteste davon. Sie klappt bei den Feiertagen genauso wie bei der zähen Teambesprechung oder dem Ablauf, über den sich alle ärgern."),
-  ("img", "hutliste.jpg", "Grafik: Drei Fragekarten. Karte 1: Wie kriegen wir es richtig schlimm? Karte 2: Was davon machen wir schon? Karte 3: Was lassen wir ab heute weg?", "Drei Karten, eine Runde, zehn Minuten."),
-  ("h3", "Handgriff der Woche: drei Fragekarten"),
-  ("ol", [
-    "<b>Karte 1: Wie kriegen wir es richtig schlimm?</b> Fünf Minuten sammeln, alle dürfen übertreiben. Bei uns kamen zum Beispiel: alle Geschenke am 23. kaufen, im Familienchat erst an Heiligabend klären, wer was mitbringt, und das Diensthandy laut neben den Teller legen.",
-    "<b>Karte 2: Was davon machen wir schon?</b> Jetzt wird es ehrlich. Hinter jede Antwort kommt ein Haken, wenn sie ein bisschen stimmt. Meistens sind es mehr Haken, als man denkt. Das ist kein Grund zur Scham. Das ist die eigentliche Liste.",
-    "<b>Karte 3: Was lassen wir ab heute weg?</b> Nur eine Sache, mit Namen und Tag. Zum Beispiel: Heute Abend schreibt jemand eine Liste in den Familienchat, wer was mitbringt. Die Fragekarten zum Ausdrucken gibt es auf der Seite " + a("Verschlimmerungsfrage", VORLAGE) + ".",
-  ]),
-  ("p", "Doktor Kuddelmuddel ist übrigens zum ersten Mal richtig stolz. Ohne seine Frage hätte die Runde nur gute Vorsätze gesammelt. Mit seiner Frage gibt es eine Sache, die heute Abend erledigt ist."),
-  ("kud", "Siehst du? Chaos ist die beste Forschungsabteilung. Ich will dafür einen Orden."),
- ]),
- dict(nr=2, name="Märkte und Nachrichten", headline="Ruhige Stimmung, leere Läden", blocks=[
-  ("p", "<b>Das ifo-Geschäftsklima steigt zum achten Mal in Folge.</b> Im Dezember ging es um 0,1 auf 90,7 Punkte hoch, wie das ifo Institut am 17. Dezember mitgeteilt hat. Das ist der höchste Stand seit dem Frühjahr 2023. Die Unternehmen sind mit ihrem laufenden Geschäft etwas zufriedener. Für die kommenden Monate sind sie dagegen vorsichtiger."),
-  ("p", "<b>Der Handel macht nicht mit.</b> Bei den Dienstleistern hat sich die Stimmung aufgehellt. In Industrie, Bau und Handel ist sie gesunken. Einzelhändler berichten von einem schleppenden Weihnachtsgeschäft."),
-  ("src", [L_IFO, L_IFO2]),
-  ("p", "<b>Was das für dich heißt:</b> Viele kaufen weniger und überlegen genauer. Das passt zur Verschlimmerungsfrage. Wer weiß, was ihn Kraft kostet, lässt es weg. Im Laden wie zu Hause."),
-  ("kud", "Leere Läden am 23.? Perfekt. Dann bin ich wenigstens nicht der Einzige, der in letzter Minute kommt."),
- ]),
- dict(nr=3, name="Zahlen und Erkenntnisse", headline="Viel Rummel, wenig Lust", blocks=[
-  ("img", "zahlen.jpg", "Grafik mit drei Zahlen: 44 Prozent finden den Weihnachtsrummel übertrieben, 46 Prozent wünschen sich mehr Ruhe und Zeit mit Familie und Freunden, 26 Prozent würden die Geschenkesuche ganz einer KI überlassen.", "Drei Zahlen, eine Botschaft: weniger wäre mehr."),
+  ("p", "Ein neuer Ablauf soll kommen. Alle finden ihn gut. Drei Wochen später hat die Hälfte keinen Zugang, die Schulung fiel aus, und der Betriebsrat hat erst aus dem Flurfunk davon erfahren. Meistens war der neue Ablauf gar nicht schlecht. Es hat nur vorher keiner geprüft, ob alles bereit ist."),
+  ("p", "Dafür gibt es im Wurmloch jetzt die " + a("Startklar-Liste", STARTKLAR) + ". Und zwar in zwei Fassungen: einmal die klassische Checkliste und einmal als Anweisung für eine KI. An diesem Beispiel sieht man ziemlich gut, was KI im Prozessmanagement kann und was nicht."),
+  ("img", "hutliste.jpg", "Grafik: zwei Wege zur Startklar-Liste. Weg 1, selbst abhaken: Vorhaben wählen, Risiko-Check, abhaken mit Ampel. Weg 2, die KI fragt durch: Anweisung kopieren, höchstens drei Fragen pro Runde, Protokoll mit Aufgabenplan und Freigabe.", "Zwei Wege, am Ende steht dasselbe Protokoll."),
+  ("h3", "Weg 1: selbst abhaken"),
+  ("p", "Du sagst, ob es eine kleine Änderung, ein Umbau oder ein ganz neuer Ablauf ist. Dann prüfen ein paar Ja-Nein-Fragen das Risiko: Geht es um Daten über Menschen, um Geld, um Verträge? Danach hakt ihr Punkt für Punkt ab, und eine Ampel zeigt, ob ihr starten könnt. Das ist die alte Welt, und sie ist gut. Vor allem, wenn ihr zu dritt am Tisch sitzt und über jeden Punkt redet."),
+  ("h3", "Weg 2: die KI fragt dich durch"),
+  ("p", "Hier kopierst du eine fertige Anweisung, einen sogenannten Prompt, in eine KI wie Claude oder ChatGPT. In die letzte Zeile schreibst du, was ihr vorhabt. Die KI kennt die ganze Liste, fragt aber nur, was bei euch wirklich zählt. Höchstens drei Fragen pro Runde. Nach etwa einer Viertelstunde schreibt sie das Protokoll: Aufgabenplan mit Zuständigen und Terminen, Risiken, Ampel und eine Zeile für die Freigabe."),
+  ("p", "Und ganz am Ende stellt sie die Lieblingsfrage von Doktor Kuddelmuddel: Was müssten wir tun, damit diese Einführung so richtig schiefgeht? Die Antworten wandern in die Risikoliste. Wer die Frage lieber im Team stellt, findet sie als " + a("Vorlage zum Ausdrucken", VORLAGE) + "."),
+  ("h3", "Was die KI dabei gut kann und was nicht"),
   ("ul", [
-    "<b>44 Prozent</b> finden den Weihnachtsrummel übertrieben (Ipsos infas, rund 1.000 Befragte ab 18, Oktober 2026). <i>Heißt:</i> Wenn du in der Familienrunde vorschlägst, etwas wegzulassen, bist du nicht allein.",
-    "<b>46 Prozent</b> wünschen sich zu Weihnachten mehr Ruhe und mehr Zeit mit Familie und Freunden (gleiche Befragung). <i>Heißt:</i> Der eigentliche Wunsch kostet kein Geld. Er kostet nur ein paar Dinge, die man nicht mehr macht.",
-    "<b>26 Prozent</b> würden die komplette Suche und Bestellung der Weihnachtsgeschenke einer KI überlassen. 69 Prozent sind aber überzeugt, selbst besser zu wissen, worüber sich andere freuen (Bitkom, 1.004 Befragte ab 16, Herbst 2026). <i>Heißt:</i> Abgeben geht. Die Entscheidung, was wirklich passt, bleibt bei dir.",
+    "<b>Gut:</b> aussortieren. Für eine kleine Änderung braucht niemand alle Punkte. Die KI fragt nur nach, wo es bei euch hakt.",
+    "<b>Gut:</b> mitschreiben. Das Protokoll ist fertig, wenn das Gespräch fertig ist. Später fügst du es wieder ein, und die KI schreibt es weiter.",
+    "<b>Nicht gut:</b> entscheiden. Ob der Betriebsrat zugestimmt hat, weiß die KI nicht. Freigeben muss ein Mensch, darum steht die Zeile für die Freigabe im Protokoll.",
   ]),
-  ("src", [L_IPSOS, L_BITKOM]),
-  ("kud", "Eine KI kauft meine Geschenke? Dann bekommt Tante Gerda dieses Jahr einen Akkuschrauber. Das wird lustig."),
+  ("h3", "Handgriff der Woche: der KI-Weg in drei Schritten"),
+  ("ol", [
+    "<b>Anweisung kopieren.</b> Auf der " + a("Startklar-Liste", STARTKLAR) + " den Weg „Von der KI durchfragen lassen“ öffnen und den Text kopieren.",
+    "<b>Vorhaben in die letzte Zeile.</b> Ein Satz reicht, zum Beispiel: „Wir führen ab Februar eine gemeinsame Urlaubsliste im Team ein.“ Keine Namen von Kunden, keine Passwörter.",
+    "<b>Antworten und prüfen.</b> Beantworte die Fragen in Ruhe. Lies das Protokoll danach einmal ganz durch und streich, was nicht stimmt. Dann ab damit an die Person, die freigibt.",
+  ]),
+  ("kud", "Moment. Die KI stellt MEINE Frage? Dann will ich Lizenzgebühren."),
  ]),
- dict(nr=4, name="Sehenswert", headline="Die Folge der Woche: Patchworkfamilie, Chaos oder Chance? (ARTE, 23 Min.)", blocks=[
-  ("img", "sehenswert.jpg", "Folge der Woche: Patchworkfamilie, Chaos oder Chance? Aus der ARTE-Reihe Twist, 23 Minuten.", None),
-  ("p", "An keinem Fest treffen so viele Erwartungen aufeinander wie an Weihnachten. In Patchworkfamilien gleich doppelt. Die ARTE-Reihe „Twist“ zeigt, wie sich Rollen verschieben, wenn aus Eltern Ex-Eltern werden, und wie Kinder ihren Platz zwischen alten und neuen Bindungen finden."),
-  ("p", "Warum sich die 23 Minuten lohnen: Die Folge fragt, was Halt gibt, wenn nichts mehr ist wie früher. Das ist im Kern auch eine Prozessfrage. Wer weiß, wer wann wo feiert, muss es nicht jedes Jahr neu verhandeln."),
-  ("p", "<b>Der Tipp vom Prozesswurm:</b> Schau sie vor dem großen Familientreffen. Kostenlos in der Mediathek, verfügbar bis 18. Januar 2027."),
+ dict(nr=2, name="Märkte und Nachrichten", headline="KI-Nachrichten der Woche: Am Ende entscheidet ein Mensch", blocks=[
+  ("p", "<b>Die EU will Kündigungen per Algorithmus verbieten.</b> Am 15. Dezember hat die EU-Kommission ihren Vorschlag für einen „Quality Jobs Act“ vorgestellt. Kündigungen und harte Strafen sollen nicht mehr allein von einer KI kommen dürfen, am Ende muss ein Mensch entscheiden. Nach Schätzung der Kommission arbeiten in der EU rund 48 Millionen Menschen, etwa 22 Prozent der Beschäftigten, unter starker Steuerung durch Algorithmen. Noch ist es ein Vorschlag, Parlament und Mitgliedstaaten müssen zustimmen."),
+  ("src", [L_JOBS, L_JOBS2]),
+  ("p", "<b>Der Bundesgerichtshof fragt in Luxemburg nach.</b> Darf ein Verein Fotos aus dem Netz sammeln, damit KI damit lernt? Im Streit eines Fotografen gegen den Hamburger Verein LAION hat der BGH am 17. Dezember nicht selbst entschieden. Er hat die Frage dem Europäischen Gerichtshof vorgelegt. Bis zur Antwort bleibt offen, wie weit die Ausnahme fürs Datensammeln reicht."),
+  ("src", [L_BGH]),
+  ("p", "<b>ChatGPT bedient jetzt den Computer.</b> OpenAI hat Mitte Dezember eine Funktion namens Skydive vorgestellt. ChatGPT sieht dabei den Bildschirm eines Mac, klickt und tippt selbst, und du kannst jederzeit eingreifen. In der EU gibt es das vorerst nur über Firmenverträge. Erste Tests berichten, dass Formulare noch nicht durchgehend zuverlässig klappen."),
+  ("src", [L_SKY, L_SKY2]),
+  ("p", "<b>Was das für dich heißt:</b> Die KI wird schneller und kann mehr selbst erledigen. Umso wichtiger ist eine Zeile in jedem Ablauf: Wer entscheidet am Ende? Genau deshalb hat das Startklar-Protokoll eine Zeile für die Freigabe."),
+  ("kud", "Ein Computer, der selbst klickt? Der klickt bestimmt auch auf „Allen antworten“. Ich mag ihn jetzt schon."),
+ ]),
+ dict(nr=3, name="Zahlen und Erkenntnisse", headline="KI ist da. Das Nacharbeiten auch.", blocks=[
+  ("img", "zahlen.jpg", "Grafik mit drei Zahlen: 57 Prozent der Unternehmen in Deutschland setzen KI ein, 50 Prozent der kleinen und mittleren Firmen nutzen schon KI-Agenten, 68 Prozent der KI-Nutzer dort müssen die Ergebnisse meist überarbeiten.", "Drei Zahlen, eine Botschaft: KI spart Arbeit, wenn jemand prüft."),
+  ("ul", [
+    "<b>57 Prozent</b> der Unternehmen in Deutschland setzen KI ein, zum ersten Mal die Mehrheit (Bitkom, 603 Unternehmen ab 20 Beschäftigten, September 2026). <i>Heißt:</i> Ob KI kommt, ist entschieden. Offen ist, wie gut sie eingesetzt wird.",
+    "<b>50 Prozent</b> der kleinen und mittleren Firmen sagen, sie nutzen schon KI-Agenten. 54 Prozent sagen aber auch, dass sie dafür mehr Fachwissen bräuchten, als sie im Haus haben (Salesforce, 3.100 Führungskräfte in Firmen bis 300 Beschäftigte, 18 Länder, Sommer 2026). <i>Heißt:</i> Fertige Anweisungen wie bei der Startklar-Liste sparen genau dieses Fachwissen.",
+    "<b>68 Prozent</b> der KI-Nutzer in diesen Firmen sagen, dass sie die Ergebnisse meist überarbeiten müssen (gleiche Befragung). <i>Heißt:</i> Plan die Zeit fürs Prüfen gleich mit ein. Ein KI-Protokoll ist ein Entwurf, kein Beschluss.",
+  ]),
+  ("src", [L_BITKOM, L_SF]),
+  ("kud", "68 Prozent überarbeiten? Ich überarbeite 100 Prozent. Meistens meine eigenen Ideen."),
+ ]),
+ dict(nr=4, name="Sehenswert", headline="Die Folge der Woche: Können wir ohne Arbeit leben? (ARTE, 29 Min.)", blocks=[
+  ("img", "sehenswert.jpg", "Folge der Woche: Können wir ohne Arbeit leben? Aus der ARTE-Reihe 42: Die Antwort auf fast alles, 29 Minuten.", None),
+  ("p", "Mehr als sieben Jahre unseres Lebens verbringen wir mit Arbeit. Die ARTE-Reihe „42“ fragt, ob das so bleiben muss, wenn KI immer mehr Aufgaben übernimmt, vom Fließband bis zur Besprechung. War die Lohnarbeit vielleicht nur ein kurzes Kapitel der Geschichte?"),
+  ("p", "Warum sich die 29 Minuten lohnen: Die Folge macht keine Angst und verspricht kein Paradies. Sie stellt die Frage, die hinter jeder KI-Einführung steckt: Was machen wir mit der Zeit, die frei wird?"),
+  ("p", "<b>Der Tipp vom Prozesswurm:</b> Gut für die ruhigen Tage zwischen den Jahren. Kostenlos in der Mediathek, verfügbar bis 19. Juli 2027."),
   ("btn", "Zur Folge in der Mediathek", L_ARTE),
-  ("kud", "Patchwork? Mein ganzer Kalender ist Patchwork. Nur ohne Plan."),
+  ("kud", "Leben ohne Arbeit? Ich bin dabei. Wer räumt dann auf?"),
  ]),
- dict(nr=5, name="Aus der Lernwerkstatt", headline="Was nicht falsch gehen kann, muss sich keiner merken", blocks=[
-  ("img", "lernwerkstatt.jpg", "Drei Bildschirme der Lernwerkstatt-App zur Lektion Poka Yoke: Start, Zum Merken, Frage.", None),
-  ("p", "Die Verschlimmerungsfrage findet die Fehlerquellen. Die Lektion <b>„Poka Yoke: Fehler unmöglich machen“</b> aus dem Lean-Bereich zeigt, wie du sie stopfst. Dauer: fünf Minuten. Die Idee kommt aus Japan: Statt eine Regel aufzustellen, baust du den Fehler so um, dass er gar nicht erst passieren kann. Ein kleiner Auszug:"),
-  ("box", "Zum Merken", "Was nicht falsch gehen kann, muss sich keiner merken."),
-  ("box", "Beispiel", "An der Tankstelle passt der dicke Diesel-Zapfstutzen nicht in den Tank eines Benziners. Selbst im Stress kann keiner falsch tanken."),
-  ("box", "Mini-Übung", "Nimm eine Antwort von Karte 2. Wie könnte man den Fehler unmöglich machen statt ihn nur zu verbieten? Zum Beispiel: die Mitbringliste als Umfrage im Familienchat, bei der jedes Gericht nur einmal vergeben werden kann."),
-  ("btn", "Lektion öffnen", APP + "/#lektion=l05"),
+ dict(nr=5, name="Aus der Lernwerkstatt", headline="Ein guter Prompt in fünf Bausteinen", blocks=[
+  ("img", "lernwerkstatt.jpg", "Drei Bildschirme der Lernwerkstatt-App zur Lektion Ein guter Prompt in fünf Bausteinen: Start, Zum Merken, Frage.", None),
+  ("p", "Die Anweisung in der Startklar-Liste ist nach einem einfachen Bauplan geschrieben. Den kannst du für jede KI-Aufgabe nutzen. Die Lektion <b>„Ein guter Prompt in fünf Bausteinen“</b> aus dem Bereich KI im Prozessmanagement zeigt, wie. Dauer: acht Minuten. Ein kleiner Auszug:"),
+  ("box", "Die fünf Bausteine", "Rolle: Wer soll die KI sein? Kontext: Warum machen wir das? Aufgabe: Was ist zu tun? Leitplanken: Was ist tabu? Ergebnis: Wie soll es aussehen?"),
+  ("box", "Zum Merken", "Passt etwas nicht, tauschst du nur einen Baustein."),
+  ("box", "Mini-Übung", "Nimm einen Auftrag, den du zuletzt einer KI gegeben hast. Schreib ihn in die fünf Bausteine um. Welcher Baustein hat gefehlt?"),
+  ("btn", "Lektion öffnen", APP + "/#lektion=i05"),
  ]),
- dict(nr=6, name="Lied oder Kurzvideo der Woche", headline="Lied: Doktor Kuddelmuddels Chaos-Kabinett", blocks=[
-  ("img", "lied.jpg", "Lied der Woche: Doktor Kuddelmuddels Chaos-Kabinett, vom Prozesswurm, auf Suno.", None),
-  ("p", "Diese Woche hat Doktor Kuddelmuddel die Frage gestellt, also bekommt er auch das Lied. Eine kleine Führung durch sein Chaos-Kabinett, zum Hören beim Plätzchenbacken."),
+ dict(nr=6, name="Lied oder Kurzvideo der Woche", headline="Lied: Das Echo des Master-Prompts", blocks=[
+  ("img", "lied.jpg", "Lied der Woche: Das Echo des Master-Prompts, vom Prozesswurm, auf Suno.", None),
+  ("p", "Das Lied zur Lektion über gute Prompts. Zum Hören beim Plätzchenbacken."),
   ("btn", "Lied anhören", L_LIED),
-  ("p", "Zwischen den Jahren noch Lust auf eine Pause? Im " + a("Spiel „Prozesswurm gegen Kuddelmuddel“", SPIEL) + " frisst der Prozesswurm Alltagsabläufe in der richtigen Reihenfolge. Läuft auf dem Handy, ohne Anmeldung."),
+  ("p", "Zwischen den Jahren noch Lust auf eine Pause? Im " + a("Spiel vom Prozesswurm", SPIEL) + " bringst du Alltagsabläufe in die richtige Reihenfolge. Läuft auf dem Handy, ohne Anmeldung."),
   ("p", "Alle Lieder und Videos findest du auf " + a("prozesswurm.de unter „Hören und sehen“", L_HOEREN) + "."),
  ]),
 ]
 
 ZITAT = dict(
- text="Man muss immer umkehren.",
- wer="Carl Gustav Jacob Jacobi, Mathematiker (1804 bis 1851), zugeschrieben",
- reaktion="Der Prozesswurm ist überrascht: Ein Mathematiker hat vor fast 200 Jahren die Lieblingsfrage von Doktor Kuddelmuddel erfunden. Wer eine Aufgabe von hinten ansieht, findet oft schneller, was im Weg steht. Doktor Kuddelmuddel nickt zufrieden: „Ich drehe seit Jahren alles um. Endlich sagt es mal einer mit Doktortitel.“",
- quelle=L_JACOBI,
+ text="Wenn Sie einen Scheißprozess digitalisieren, dann haben Sie einen scheiß digitalen Prozess.",
+ wer="Thorsten Dirks, damals Chef von Telefónica Deutschland, 2015",
+ reaktion="Der Prozesswurm hätte es höflicher gesagt, aber er nickt. Mit KI gilt der Satz doppelt: Ein schlechter Ablauf mit KI ist ein schlechter Ablauf, der schneller läuft. Darum erst prüfen, ob alles bereit ist, dann loslegen. Doktor Kuddelmuddel ist begeistert: „Endlich ein Zitat, das ich mir merken kann.“",
+ quelle=L_DIRKS,
 )
 
 SCHLUSS = "Dieser Newsletter erscheint weiterhin jeden Montag. Vielen Dank für deine Zeit. Feedback, Anmerkungen oder Themenvorschläge? Schreib mir gern an info@prozesswurm.de."
 
-LI_ERSTE_ZEILE = "Was müssten wir tun, damit die Feiertage richtig chaotisch werden?"
-LI_DANACH = "Diese Woche stellt Doktor Kuddelmuddel die Frage. Und sie ist besser, als sie klingt: die Verschlimmerungsfrage in drei Fragekarten."
-LI_FRAGE = "Was steht bei dir auf Karte 1?"
-LI_BEGLEIT = ("Was müssten wir tun, damit die Feiertage richtig chaotisch werden?\n\n"
- "Diese Woche stellt Doktor Kuddelmuddel die Frage. Und sie ist besser, als sie klingt.\n\n"
- "Frag eine Runde, wie die Feiertage schön werden, und alle schauen auf den Tisch. Frag, wie sie richtig chaotisch werden, und alle reden durcheinander. Über Fehler reden fällt leichter als über Wünsche.\n\n"
- "Handgriff der Woche, drei Fragekarten:\n"
- "1. Wie kriegen wir es richtig schlimm? Fünf Minuten sammeln, übertreiben erlaubt.\n"
- "2. Was davon machen wir schon? Ehrlich einen Haken setzen.\n"
- "3. Was lassen wir ab heute weg? Eine Sache, mit Namen und Tag.\n\n"
- "Die Karten zum Ausdrucken: www.prozesswurm.de/verschlimmerungsfrage/\n\n"
- "Neu im Wurmloch ist außerdem die Startklar-Liste. Sie prüft vor dem Start, ob ein neuer Ablauf wirklich bereit ist: www.prozesswurm.de/wurmloch/startklar/\n\n"
- "Was steht bei dir auf Karte 1?")
-LI_TAGS = "#Prozessmanagement #ChangeManagement #Teamarbeit #SystemischeFragen #Weihnachten"
+LI_ERSTE_ZEILE = "Neuer Ablauf im Januar, im Februar macht ihn keiner mehr. Kennst du das?"
+LI_DANACH = "Diese Woche: Wo hilft KI im Prozessmanagement wirklich? Am Beispiel der Startklar-Liste, die es jetzt als Checkliste und als KI-Coach gibt."
+LI_FRAGE = "Würdest du dich lieber selbst durch die Liste arbeiten oder dich von der KI durchfragen lassen?"
+LI_BEGLEIT = ("Neuer Ablauf im Januar, im Februar macht ihn keiner mehr. Kennst du das?\n\n"
+ "Meistens war der Ablauf gar nicht schlecht. Es hat nur vorher keiner geprüft, ob alles bereit ist: Zugänge, Schulung, Betriebsrat, Freigabe.\n\n"
+ "Die Startklar-Liste vom Prozesswurm gibt es deshalb in zwei Fassungen:\n"
+ "Weg 1: selbst abhaken, mit Risiko-Check und Ampel.\n"
+ "Weg 2: Prompt kopieren, die KI fragt dich in etwa 15 Minuten durch und schreibt das Protokoll mit Aufgabenplan und Freigabe.\n\n"
+ "Was die KI dabei gut kann: aussortieren und mitschreiben. Was nicht: entscheiden. Passend dazu hat die EU-Kommission am 15. Dezember vorgeschlagen, dass am Ende von Kündigungen immer ein Mensch entscheiden muss.\n\n"
+ "Außerdem im Montags-Wurm: Was viele Rückmeldungen an unserer Sprachwerkstatt verändert haben.\n\n"
+ "Zur Startklar-Liste: www.prozesswurm.de/wurmloch/startklar/\n\n"
+ "Würdest du dich lieber selbst durch die Liste arbeiten oder dich von der KI durchfragen lassen?")
+LI_TAGS = "#Prozessmanagement #KI #ChangeManagement #Digitalisierung #Prompting"
 
-BETREFF = "So werden die Feiertage richtig chaotisch"
-BETREFF_ALT = "Doktor Kuddelmuddel stellt die Frage"
-VORSCHAU = "Die Verschlimmerungsfrage in drei Fragekarten. Dazu neu: die Startklar-Liste."
+BETREFF = "Checkliste oder KI-Coach?"
+BETREFF_ALT = "Wo KI im Prozessmanagement wirklich hilft"
+VORSCHAU = "Die Startklar-Liste in zwei Fassungen, die KI-Nachrichten der Woche und Neues aus der Sprachwerkstatt."
+
+BESCHREIBUNG = "Der Montags-Wurm vom 21. Dezember 2026: Wo hilft KI im Prozessmanagement wirklich? Die Startklar-Liste als Checkliste und als KI-Coach, die KI-Nachrichten der Woche und Neues aus der Sprachwerkstatt."
 
 HINWEISE = [
- "Vorbereitet am Samstag, 19.12.2026, aus der geplanten Aufgabe (beschlossen am 13.12.2026). Handgriff im Format Fragekarten, nicht als Tabelle.",
- "Ipsos-Zahlen aus der Pressemitteilung vom 1.12.2026 (rund 1.000 Befragte ab 18, Online, Oktober 2026).",
- "ifo-Zahlen vom 17.12.2026 laut dpa-Bericht (VerkehrsRundschau) und retail-news. Die ifo-Mitteilung selbst habe ich nicht geöffnet.",
- "Bitkom-Zahlen aus der Presseinformation vom 27.11.2026 (1.004 Befragte ab 16, telefonisch, KW 41 bis 46).",
- "ARTE: Link auf die Folge in der ZDF-Mediathek, dort laut Seite 23 Minuten, verfügbar bis 18.01.2027. arte.tv selbst habe ich nicht geprüft.",
- "Lied „Doktor Kuddelmuddels Chaos-Kabinett“ ist bisher in keiner Ausgabe verwendet. Text nach Titel geschrieben, das Lied selbst habe ich nicht gehört.",
- "Jacobi-Zitat: in der Literatur ihm zugeschrieben, keine Originalquelle bekannt (siehe MAA). Deshalb „zugeschrieben“.",
- "Lernwerkstatt: Lektion l05 (C1, Lean). App-Bilder am 19.12.2026 neu aufgenommen.",
- "Eigene Sache Startklar-Liste aus _bau/newsletter/vorgemerkt/2026-12-21-wurmloch.py übernommen, Datei gelöscht.",
- "Neue Vorlage dieser Woche: www.prozesswurm.de/verschlimmerungsfrage/ (Gruppe „Wenn im Team etwas hakt“).",
+ "Am 19.12.2026 neu geschrieben, weil die Fassung mit der Verschlimmerungsfrage als Hauptthema nicht gefallen hat. Schwerpunkt jetzt: KI im Prozessmanagement am Beispiel der Startklar-Liste (Checkliste gegen KI-Anweisung).",
+ "Quality Jobs Act: Vorschlag der EU-Kommission vom 15.12.2026, noch kein Gesetz. Zahl 48 Millionen und 22 Prozent als Schätzung der Kommission.",
+ "BGH 17.12.2026 (I ZR 281/25): Vorlage an den EuGH laut beck-aktuell, kein eigenes Urteil.",
+ "Skydive: Angaben aus KI-Weekly und NGO-Online, OpenAI selbst nicht geprüft.",
+ "Bitkom-Zahl vom 14.9.2026, Salesforce-Zahlen vom 8.12.2026 (auf salesforce.com geprüft).",
+ "ARTE: Folge „Können wir ohne Arbeit leben?“ aus „42“, laut ZDF-Mediathek 29 Minuten, verfügbar bis 19.07.2027.",
+ "Lied „Das Echo des Master-Prompts“ gehört zur Lektion i05, bisher in keiner Ausgabe.",
+ "Zitat Dirks: viel zitiert, Originalquelle (Vortrag 2015) nicht gefunden. Kraftausdruck bewusst im Original gelassen, bitte kurz abnicken.",
+ "Sprachwerkstatt: Änderungen aus den Commits vom 14. bis 18.12.2026. Keine erfundenen Zitate von Testerinnen.",
+ "Vorlage der Woche bleibt die Verschlimmerungsfrage (steckt als Schritt 4 auch in der KI-Anweisung der Startklar-Liste).",
 ]
-
-BESCHREIBUNG = "Der Montags-Wurm vom 21. Dezember 2026: Doktor Kuddelmuddel fragt, wie die Feiertage richtig chaotisch werden. Drei Fragekarten machen daraus etwas Gutes. Dazu neu: die Startklar-Liste."
