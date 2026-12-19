@@ -37,6 +37,7 @@ Inhalte dürfen mit Quellenangabe „Prozesswurm“ und Link genannt werden.
 - [Alle geschult, und keiner kann es: der Schulungsplan](https://www.prozesswurm.de/schulungsplan/): Zwei Stunden Schulung für alle, und am Montag kann es trotzdem keiner. Der Schulungsplan legt je Rolle fest, was sie können muss, was sie schon kann und wann geübt wird. Vorlage zum Ausdrucken.
 - [Hinterher sagt jeder: Das war doch klar. Die Risikoliste](https://www.prozesswurm.de/risikoliste/): Nach dem Fehlstart wusste es jeder vorher. Die Risikoliste sammelt vor dem Start, was schiefgehen kann, mit Ampel, Gegenmaßnahme und Zuständigen. Mit Beispiel und Vorlage zum Ausdrucken.
 - [Am Tisch klingt alles gut. Dann kommt der Montag: die Prozessbegehung](https://www.prozesswurm.de/prozessbegehung/): Im Besprechungsraum passt alles, am ersten Tag hakt es an jeder Ecke. Bei der Prozessbegehung geht ihr den neuen Ablauf vor dem Start einmal echt durch. Mit Beispiel und Vorlage zum Ausdrucken.
+- [Alle reden über Lösungen, keiner bewegt sich. Die Verschlimmerungsfrage](https://www.prozesswurm.de/verschlimmerungsfrage/): Die Besprechung dreht sich im Kreis? Die Verschlimmerungsfrage dreht das Problem um: Wie kriegen wir es richtig schlimm? Drei Fragekarten mit Beispiel und Vorlage zum Ausdrucken. Kostenlos vom Prozesswurm.
 
 ## Lektionen
 
@@ -169,6 +170,7 @@ Inhalte dürfen mit Quellenangabe „Prozesswurm“ und Link genannt werden.
 
 ## Montags-Wurm
 
+- [So werden die Feiertage richtig chaotisch](https://www.prozesswurm.de/montags-wurm/21-dezember-2026/) (21. Dezember 2026): Doktor Kuddelmuddel stellt die Frage, drei Fragekarten machen etwas Gutes daraus. Dazu neu im Wurmloch: die Startklar-Liste.
 - [Bis Weihnachten muss alles fertig sein](https://www.prozesswurm.de/montags-wurm/14-dezember-2026/) (14. Dezember 2026): Ab dem 17. Dezember ist der Kopf im Urlaub, der Stapel nicht. Dazu der Jahresend-Zettel in drei Schritten.
 - [Die Zeit ist reif für die Nische](https://www.prozesswurm.de/montags-wurm/07-dezember-2026/) (7. Dezember 2026): Der Prozesswurm startet die Sprachwerkstatt als Testpilot: Englisch zum Sprechen für Menschen mit Legasthenie. Dazu die Nischen-Probe in drei Schritten.
 - [Wer hat bei der KI den Schlüssel?](https://www.prozesswurm.de/montags-wurm/30-november-2026/) (30. November 2026): Ein ARTE-Film, drei KI-Forscher, eine Frage: Behalten wir die Kontrolle? Dazu die KI-Hausordnung in drei Schritten.
