@@ -28,3 +28,7 @@ Alltagsärgernis als Überschrift, Kuddelmuddel-Kasten, Handgriff mit Beispiel, 
 Eintrag in _bau/website/daten/vorlagen.json in der passenden Gruppe (neue Gruppe nur, wenn keine passt). Sitemap-Eintrag ergänzen.
 Im Newsletter, auf LinkedIn und Instagram auf diese Seite verlinken. Geht mit dem Newsletter zusammen live, nach „veröffentlichen“.
 Warteliste der nächsten Vorlagen: Projekt-Dokument claude/Prozesswurm_Methodenkatalog.md, Abschnitt „Vorlagen-Warteliste“.
+
+## Sonderausgaben (seit 24.12.2026)
+Muster: ausgabe-2026-12-24 (Weihnachten, Donnerstag). In inhalt.py WOCHENTAG und KOPF_ALT setzen, Abschnitte mit nr=None (ohne Nummer),
+ZITAT = None, wenn kein Zitat vorkommt. Kopfbild: tpl/kopf-weihnachten.html (als kopf.jpg speichern). Ein Bild wird antippbar, wenn als fünftes Feld ein Link steht.
