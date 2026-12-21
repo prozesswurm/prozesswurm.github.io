@@ -32,11 +32,12 @@ def ausgabe(linkedin=False):
         o.append("<h3>" + _t + "</h3>" if not linkedin else "<h2>" + _t + "</h2>")
         o += blocks_html(EIGENE_SACHE["blocks"], linkedin)
     for s in ABSCHNITTE:
-        o.append(f"<h3>{s['nr']}. {s['name']}</h3>" if not linkedin else f"<h2>{s['nr']}. {s['name']}</h2>")
+        n = f"{s['nr']}. " if s["nr"] else ""
+        o.append(f"<h3>{n}{s['name']}</h3>" if not linkedin else f"<h2>{n}{s['name']}</h2>")
         o.append(f"<p><b>{s['headline']}</b></p>")
         o += blocks_html(s["blocks"], linkedin)
-    o.append("<h3>7. Zum Schluss: Ein Satz zum Mitnehmen</h3>" if not linkedin else "<h2>7. Zum Schluss: Ein Satz zum Mitnehmen</h2>")
-    o.append(f"<p><i>„{ZITAT['text']}“</i></p><p>{ZITAT['wer']}</p><p>{ZITAT['reaktion']}</p>")
+    if ZITAT: o.append("<h3>7. Zum Schluss: Ein Satz zum Mitnehmen</h3>" if not linkedin else "<h2>7. Zum Schluss: Ein Satz zum Mitnehmen</h2>")
+    if ZITAT: o.append(f"<p><i>„{ZITAT['text']}“</i></p><p>{ZITAT['wer']}</p><p>{ZITAT['reaktion']}</p>")
     if linkedin:
         o.append(f"<p><b>Frage an dich:</b> {LI_FRAGE}</p>")
     o.append(f"<p>{SCHLUSS}</p><p><b>Dein Prozesswurm</b></p>")

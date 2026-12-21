@@ -1,0 +1,5 @@
+/* Weihnachtsbilder: Abendhimmel, Schnee und Lichterkette. Die Figuren bleiben unverändert. */
+.nacht{background:radial-gradient(circle at 50% 120%,#2F5A3A 0,#1B3324 45%,#101C16 100%);color:#F2F5F0}
+.kette{position:absolute;left:0;top:0;width:100%}
+.schnee{position:absolute;left:0;top:0;width:1200px;height:700px;opacity:.3}
+.boden{position:absolute;left:-40%;right:-40%;bottom:-78px;height:130px;border-radius:50%;background:#F2F5F0}

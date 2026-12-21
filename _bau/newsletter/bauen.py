@@ -2,7 +2,11 @@ import re, sys, html, json
 sys.path.insert(0, sys.argv[3] if len(sys.argv) > 3 else '.')
 from inhalt import *
 try: EIGENE_SACHE
-except NameError: EIGENE_SACHE = None  # optionaler Kasten „In eigener Sache“: dict(titel=..., blocks=[...])
+except NameError: EIGENE_SACHE = None
+# Sonderausgaben (seit 24.12.2026): WOCHENTAG, KOPF_ALT, ZITAT = None, Abschnitte mit nr=None (ohne Nummer)
+WOCHENTAG = globals().get("WOCHENTAG", "Montag")
+KOPF_ALT = globals().get("KOPF_ALT", "Der Montags-Wurm – Prozessmanagement in einfachen Worten, mit dem Prozesswurm und Doktor Kuddelmuddel")
+# EIGENE_SACHE: optionaler Kasten „In eigener Sache“: dict(titel=..., blocks=[...])
 
 IMG_BASE = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] != "auto" else f"https://www.prozesswurm.de/newsletter/{BILD_ORDNER}/"
 OUT = sys.argv[2] if len(sys.argv) > 2 else "out/newsletter-brevo.html"
@@ -45,7 +49,9 @@ def block(b):
     k = b[0]
     if k == "p": return f'<p style="{P}">{links(b[1])}</p>'
     if k == "h3": return f'<h3 style="margin:26px 0 10px;font-family:{F};font-size:19px;line-height:1.3;color:{DUNKEL};">{b[1]}</h3>'
-    if k == "img": return img(b[1], b[2], b[3])
+    if k == "img":  # optional b[4]: Link, macht das Bild antippbar
+        h = img(b[1], b[2], b[3])
+        return re.sub(r'(<img [^>]+>)', lambda m: f'<a href="{b[4]}" target="_blank">{m.group(1)}</a>', h, count=1) if len(b) > 4 else h
     if k == "kud": return kud(b[1])
     if k == "wurm": return f'<p style="{P}"><b style="color:{GRUEN};">Der Prozesswurm:</b> „{b[1]}“</p>'
     if k == "src": return src(b[1])
@@ -59,7 +65,7 @@ def block(b):
 HR = f'<hr style="border:0;border-top:1px solid #D3DBCE;margin:30px 0;">'
 
 def section(s):
-    out = [f'<div style="font-family:{F};font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:{GRUEN};margin:0 0 6px;">{s["nr"]}. {s["name"]}</div>',
+    out = [f'<div style="font-family:{F};font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:{GRUEN};margin:0 0 6px;">{str(s["nr"]) + ". " if s["nr"] else ""}{s["name"]}</div>',
            f'<h2 style="margin:0 0 16px;font-family:{F};font-size:24px;line-height:1.25;color:{DUNKEL};">{s["headline"]}</h2>']
     out += [block(b) for b in s["blocks"]]
     return "\n".join(out)
@@ -68,12 +74,12 @@ def section(s):
 ALLE = ABSCHNITTE + ([EIGENE_SACHE] if EIGENE_SACHE else [])
 alltext = " ".join(text_of(b[1]) if isinstance(b[1], str) else " ".join(map(text_of, b[1])) if b[0] in ("ul","ol") else "" for s in ALLE for b in s["blocks"] if b[0] in ("p","h3","kud","ul","ol"))
 alltext += " " + " ".join(text_of(b[1]) for b in EINSTIEG) + " " + " ".join(b[2] for s in ALLE for b in s["blocks"] if b[0]=="box")
-alltext += " " + ZITAT["text"] + " " + ZITAT["reaktion"] + " " + SCHLUSS
+alltext += (" " + ZITAT["text"] + " " + ZITAT["reaktion"] if ZITAT else "") + " " + SCHLUSS
 WORDS = len(alltext.split()); WORDS_R = round(WORDS / 50) * 50; MIN = max(1, round(WORDS / 200))
 
 intro = f'''<p style="{P}">{EINSTIEG[0][1]}</p>
 {kud(EINSTIEG[1][1]) if len(EINSTIEG) > 1 else ""}
-<p style="{P}">Diese Ausgabe hat rund <b>{WORDS_R} Wörter</b>, etwa <b>{MIN} Minuten</b> Lesezeit. Heute ist <b>Montag, der {DATUM}</b>, willkommen in der <b>{KW}</b>.</p>
+<p style="{P}">Diese Ausgabe hat rund <b>{WORDS_R} Wörter</b>, etwa <b>{MIN} Minuten</b> Lesezeit. Heute ist <b>{WOCHENTAG}, der {DATUM}</b>, willkommen in der <b>{KW}</b>.</p>
 <p style="margin:0;font-family:{F};font-size:15px;line-height:1.6;color:{GRAU};">Du kennst jemanden, der plötzlich Prozesse am Hals hat? Leite ihm diese Mail weiter. Anmelden geht kostenlos über <a style="{LINK}" target="_blank" href="https://www.prozesswurm.de/montags-wurm/">prozesswurm.de</a>.</p>'''
 
 inhalt = f'''<div style="font-family:{F};font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:{GRAU};margin:0 0 4px;">Der Montags-Wurm · {DATUM}</div>
@@ -98,12 +104,13 @@ def eigene_sache(e):
 {inner}</td></tr></table>'''
 
 body = [intro, HR] + ([eigene_sache(EIGENE_SACHE), HR] if EIGENE_SACHE else []) + [inhalt] + [section(s) + HR for s in ABSCHNITTE]
-zitat = f'''<div style="font-family:{F};font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:{GRUEN};margin:0 0 6px;">7. Zum Schluss: Ein Satz zum Mitnehmen</div>
+if ZITAT:
+    zitat = f'''<div style="font-family:{F};font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:{GRUEN};margin:0 0 6px;">7. Zum Schluss: Ein Satz zum Mitnehmen</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 14px;"><tr><td style="border-left:5px solid {GRUEN};padding:6px 0 6px 18px;">
 <div style="font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.4;font-style:italic;color:{DUNKEL};">„{ZITAT["text"]}“</div>
 <div style="margin-top:8px;font-family:{F};font-size:14px;color:{GRAU};">{ZITAT["wer"]}</div></td></tr></table>
 <p style="{P}">{ZITAT["reaktion"]}</p>'''
-body.append(zitat + HR)
+    body.append(zitat + HR)
 schluss = f'''<p style="{P}">{SCHLUSS.replace("info@prozesswurm.de", f'<a style="{LINK}" href="mailto:info@prozesswurm.de">info@prozesswurm.de</a>')}</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:6px 0 4px;"><tr><td valign="middle" style="padding-right:12px;"><img src="{IMG_BASE}wurm.png" width="56" alt="Der Prozesswurm" style="display:block;width:56px;height:auto;border:0;"></td>
 <td valign="middle" style="font-family:{F};font-size:17px;font-weight:bold;color:{DUNKEL};">Dein Prozesswurm</td></tr></table>
@@ -128,7 +135,7 @@ doc = f'''<!DOCTYPE html>
 <div style="display:none;max-height:0;overflow:hidden;">{VORSCHAU}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F2F5F0;"><tr><td align="center" style="padding:16px 8px;">
 <table role="presentation" width="640" cellpadding="0" cellspacing="0" style="width:100%;max-width:640px;background:#ffffff;border:1px solid #D3DBCE;border-radius:12px;overflow:hidden;">
-<tr><td><a href="https://www.prozesswurm.de/montags-wurm/" target="_blank"><img src="{IMG_BASE}kopf.jpg" width="640" alt="Der Montags-Wurm – Prozessmanagement in einfachen Worten, mit dem Prozesswurm und Doktor Kuddelmuddel" style="display:block;width:100%;max-width:640px;height:auto;border:0;"></a></td></tr>
+<tr><td><a href="https://www.prozesswurm.de/montags-wurm/" target="_blank"><img src="{IMG_BASE}kopf.jpg" width="640" alt="{KOPF_ALT}" style="display:block;width:100%;max-width:640px;height:auto;border:0;"></a></td></tr>
 <tr><td class="inhalt" style="padding:28px 30px;">
 {chr(10).join(body)}
 </td></tr></table>
