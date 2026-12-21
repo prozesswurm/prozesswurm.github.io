@@ -1,13 +1,14 @@
-# Inhalt: Der Montags-Wurm · Weihnachtsausgabe · Donnerstag, 24. Dezember 2026 (Sonderausgabe, geschrieben am 21.12.2026)
+# Inhalt: Der Montags-Wurm · Sonderausgabe · Donnerstag, 24. Dezember 2026 (Sonderausgabe, geschrieben am 21.12.2026)
 # Kein Wirtschaftsteil, keine Zahlen: Geschichte, Danke, Freunde, Geschenke, Danke-Zettel, Wunsch. Der Jahresrückblick kommt am 31.12.
 DATUM = "24. Dezember 2026"
 WOCHENTAG = "Donnerstag"
+AUSGABE_NAME = "Sonderausgabe · "
 KW = "KW 52"
-TITEL = "Der Montags-Wurm · Weihnachtsausgabe · 24. Dezember 2026"
+TITEL = "Der Montags-Wurm · Sonderausgabe · 24. Dezember 2026"
 UNTERTITEL = "Danke, dass du da bist"
 SLUG = "24-dezember-2026"
 BILD_ORDNER = "2026-12-24"
-KOPF_ALT = "Der Montags-Wurm, Weihnachtsausgabe, mit dem Prozesswurm und Doktor Kuddelmuddel unter einer Lichterkette"
+KOPF_ALT = "Der Montags-Wurm, Sonderausgabe, mit dem Prozesswurm und Doktor Kuddelmuddel unter einer Lichterkette"
 HEUTE_DRIN = "Eine kleine Weihnachtsgeschichte · Ein großes Danke · Unsere Freunde · Drei Geschenke · Der Danke-Zettel"
 AUSGABE_URL = "https://www.prozesswurm.de/montags-wurm/24-dezember-2026/"
 APP = "https://www.prozesswurm.de/lernwerkstatt"
@@ -98,8 +99,8 @@ LI_FRAGE = "Wem willst du dieses Jahr noch Danke sagen? Schreib es in die Kommen
 
 BETREFF = "Ein Montags-Wurm am Donnerstag?"
 BETREFF_ALT = "Danke, dass du da bist"
-VORSCHAU = "Unsere Weihnachtsausgabe: eine kleine Geschichte, ein großes Danke und drei Geschenke für dich."
-BESCHREIBUNG = "Die Weihnachtsausgabe vom Montags-Wurm: eine kleine Geschichte unterm Weihnachtsbaum, ein großes Danke an alle Leser und Partner und drei Geschenke zum Schauen, Hören und Spielen."
+VORSCHAU = "Unsere Sonderausgabe zu Weihnachten: eine kleine Geschichte, ein großes Danke und drei Geschenke für dich."
+BESCHREIBUNG = "Die Sonderausgabe vom Montags-Wurm zu Weihnachten: eine kleine Geschichte unterm Weihnachtsbaum, ein großes Danke an alle Leser und Partner und drei Geschenke zum Schauen, Hören und Spielen."
 
 HINWEISE = [
  "Partner nur laut daten/partner.json (ReVibe Institut, Todorotech). Lernraupe hat noch nicht zugesagt, deshalb nicht genannt.",

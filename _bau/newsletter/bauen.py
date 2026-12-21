@@ -4,6 +4,7 @@ from inhalt import *
 try: EIGENE_SACHE
 except NameError: EIGENE_SACHE = None
 # Sonderausgaben (seit 24.12.2026): WOCHENTAG, KOPF_ALT, ZITAT = None, Abschnitte mit nr=None (ohne Nummer)
+AUSGABE_NAME = globals().get("AUSGABE_NAME", "")  # z. B. "Sonderausgabe · "
 WOCHENTAG = globals().get("WOCHENTAG", "Montag")
 KOPF_ALT = globals().get("KOPF_ALT", "Der Montags-Wurm – Prozessmanagement in einfachen Worten, mit dem Prozesswurm und Doktor Kuddelmuddel")
 # EIGENE_SACHE: optionaler Kasten „In eigener Sache“: dict(titel=..., blocks=[...])
@@ -82,7 +83,7 @@ intro = f'''<p style="{P}">{EINSTIEG[0][1]}</p>
 <p style="{P}">Diese Ausgabe hat rund <b>{WORDS_R} Wörter</b>, etwa <b>{MIN} Minuten</b> Lesezeit. Heute ist <b>{WOCHENTAG}, der {DATUM}</b>, willkommen in der <b>{KW}</b>.</p>
 <p style="margin:0;font-family:{F};font-size:15px;line-height:1.6;color:{GRAU};">Du kennst jemanden, der plötzlich Prozesse am Hals hat? Leite ihm diese Mail weiter. Anmelden geht kostenlos über <a style="{LINK}" target="_blank" href="https://www.prozesswurm.de/montags-wurm/">prozesswurm.de</a>.</p>'''
 
-inhalt = f'''<div style="font-family:{F};font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:{GRAU};margin:0 0 4px;">Der Montags-Wurm · {DATUM}</div>
+inhalt = f'''<div style="font-family:{F};font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:{GRAU};margin:0 0 4px;">Der Montags-Wurm · {AUSGABE_NAME}{DATUM}</div>
 <h1 style="margin:0 0 18px;font-family:{F};font-size:30px;line-height:1.2;color:{DUNKEL};">{UNTERTITEL}</h1>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F7F9F5;border-radius:10px;margin:0 0 28px;"><tr><td style="padding:12px 16px;font-family:{F};font-size:13px;color:{GRAU};">
 <b style="color:{DUNKEL};">Heute drin:</b> {HEUTE_DRIN}</td></tr></table>
