@@ -281,7 +281,7 @@ def fuss(p):
 {kanaele}
         </ul>
       </nav>
-      <p class="footer-partner">In Kooperation mit dem <a href="https://www.revibe-institut.com/" rel="noopener">ReVibe Institut</a> · <a href="{p}freunde/">Alle Freunde vom Prozesswurm</a></p>
+      <p class="footer-partner">Kooperationen: <a href="{p}freunde/">Freunde vom Prozesswurm</a></p>
     </div>
   </div>
   <div class="footer-bottom">
@@ -599,23 +599,27 @@ def lernpfad(p, name, ids):
 </article>"""
 
 
-def baustein_partner(p, seite):
-    """Kooperation mit dem ReVibe Institut (seit November 2026). Logo kommt aus assets/img/partner-revibe.webp,
-    sobald die Datei dort liegt; bis dahin steht der Name als Schriftzug da."""
-    logo = os.path.join(HAUPT, "assets", "img", "partner-revibe.webp")
-    if os.path.exists(logo):
-        marke = f'<img src="{p}assets/img/partner-revibe.webp" width="480" height="173" alt="Logo ReVibe Institut für systemische Entwicklungsdynamik" loading="lazy">'
+def _partner_karte(p, x):
+    """Eine Partnerkarte. Logo aus assets/img/, sobald es die Datei gibt, sonst der Name als Schriftzug ("wort")."""
+    if x.get("logo") and os.path.exists(os.path.join(HAUPT, x["logo"])):
+        marke = f'<img src="{p}{x["logo"]}" width="480" height="173" alt="{e(x["logo_alt"])}" loading="lazy">'
     else:
-        marke = '<span class="partner-wort"><b>ReVibe</b> Institut<small>für systemische Entwicklungsdynamik</small></span>'
+        marke = f'<span class="partner-wort partner-wort-{x["id"]}">{x["wort"]}</span>'
     return f"""<article class="partner">
-      <a class="partner-logo" href="https://www.revibe-institut.com/" rel="noopener">{marke}<span class="visually-hidden"> (öffnet die Website des ReVibe Instituts)</span></a>
+      <a class="partner-logo" href="{x["url"]}" rel="noopener">{marke}<span class="visually-hidden"> (öffnet die Website von {e(x["name"])})</span></a>
       <div class="partner-text">
         <span class="eyebrow">Kooperation</span>
-        <h2 id="partner-titel">Gemeinsam mit dem ReVibe Institut</h2>
-        <p>Ein neuer Ablauf hält nur, wenn die Menschen ihn mittragen. Der Prozesswurm sortiert den Ablauf, das ReVibe Institut kümmert sich um das Miteinander dahinter.</p>
-        <a class="partner-link" href="https://www.revibe-institut.com/" rel="noopener">Zum ReVibe Institut {ICON["pfeil"]}</a>
+        <h2 id="partner-{x["id"]}">{e(x["titel"])}</h2>
+        <p>{e(x["text"])}</p>
+        <a class="partner-link" href="{x["url"]}" rel="noopener">{e(x["link"])} {ICON["pfeil"]}</a>
       </div>
     </article>"""
+
+
+def baustein_partner(p, seite):
+    """Alle Partner aus daten/partner.json, nur für die Seite „Freunde vom Prozesswurm“ (seit 21.12.2026).
+    Neuer Partner: Eintrag in partner.json ergänzen, mehr ist nicht nötig. Startseite und Fußzeile verweisen nur auf /freunde/."""
+    return '<div class="partner-liste">\n    ' + "\n    ".join(_partner_karte(p, x) for x in daten("partner.json")) + "\n    </div>"
 
 
 def baustein_fragen(p, seite):
@@ -760,7 +764,7 @@ def paket_seiten():
         if lesen:
             bloecke.append('<div class="paket-block"><h2 class="h2-small">Zum Nachlesen und Hören</h2><ul class="prob-list">\n'
                            + "\n".join(lesen) + "\n</ul></div>")
-        partner = ('\n<section class="section-tight" aria-labelledby="partner-titel"><div class="wrap">{{partner}}</div></section>'
+        partner = ('\n<section class="section-tight" aria-labelledby="partner-' + x["partner"] + '"><div class="wrap">{{partner:' + x["partner"] + '}}</div></section>'
                    if x.get("partner") else "")
 
         inhalt = f"""<section class="page-head">
@@ -900,6 +904,7 @@ def bauen():
         inhalt = re.sub(r"\{\{lernpfad:([^|}]+)\|([a-z0-9, ]+)\}\}", lambda m: lernpfad(p, m.group(1).strip(), m.group(2).split(",")), inhalt)
         inhalt = re.sub(r"\{\{vorlage:([^}]+)\}\}", lambda m: vorlage(m.group(1).split("|")[0].strip(), [x.strip() for x in m.group(1).split("|")[1:]]), inhalt)
         inhalt = re.sub(r"\{\{lektionen:([a-z0-9, ]+)\}\}", lambda m: lektionen_liste(p, m.group(1).split(",")), inhalt)
+        inhalt = re.sub(r"\{\{partner:([a-z0-9]+)\}\}", lambda m: next(_partner_karte(p, x) for x in daten("partner.json") if x["id"] == m.group(1)), inhalt)
         inhalt = re.sub(r"\{\{symbol:([a-z]+)\}\}", lambda m: symbol(m.group(1)), inhalt)
         if "{{" in inhalt:
             sys.exit(f"Unbekannter Platzhalter in {seite['pfad']}: " + re.search(r"\{\{[^}]*\}\}", inhalt).group(0))

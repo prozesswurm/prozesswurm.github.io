@@ -1,0 +1,22 @@
+[
+ {
+  "id": "revibe",
+  "name": "ReVibe Institut",
+  "titel": "Gemeinsam mit dem ReVibe Institut",
+  "text": "Ein neuer Ablauf hält nur, wenn die Menschen ihn mittragen. Der Prozesswurm sortiert den Ablauf, das ReVibe Institut kümmert sich um das Miteinander dahinter.",
+  "url": "https://www.revibe-institut.com/",
+  "link": "Zum ReVibe Institut",
+  "logo": "assets/img/partner-revibe.webp",
+  "logo_alt": "Logo ReVibe Institut für systemische Entwicklungsdynamik",
+  "wort": "<b>ReVibe</b> Institut"
+ },
+ {
+  "id": "todorotech",
+  "name": "Todorotech",
+  "titel": "Gemeinsam mit Todorotech",
+  "text": "Der Prozesswurm erklärt, wie ein guter Ablauf funktioniert. Todorotech kommt in den Betrieb und setzt ihn dort um, mit Beratung und Workshops zu Abläufen und KI.",
+  "url": "https://todorotech.de/",
+  "link": "Zu Todorotech",
+  "wort": "<b>Todo<i>rotech.</i></b>"
+ }
+]
