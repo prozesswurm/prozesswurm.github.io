@@ -839,7 +839,7 @@ html.spiel-offen, html.spiel-offen body { overflow: hidden; overscroll-behavior:
 .partner-liste .partner-logo { min-height: 5rem; }
 .partner-liste .partner-wort { font-size: 1rem; }
 .partner-liste .partner-wort b { font-size: 1.35rem; }
-.article .partner-hinweis { max-width: none; margin-top: 26px; }
+.article .partner-hinweis { width: 100%; max-width: none; margin-top: 26px; }
 @media (max-width: 40rem) { .partner-liste .partner { grid-template-columns: 1fr; gap: 14px; padding: 16px; } .partner-liste .partner-logo { min-height: 4rem; } }
 .partner-wort-todorotech { font-family: inherit; }
 .partner-wort-todorotech b { letter-spacing: -0.02em; color: #14182B; }
