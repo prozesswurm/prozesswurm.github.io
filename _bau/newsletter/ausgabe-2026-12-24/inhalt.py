@@ -13,14 +13,14 @@ HEUTE_DRIN = "Eine kleine Weihnachtsgeschichte · Ein großes Danke · Unsere Fr
 AUSGABE_URL = "https://www.prozesswurm.de/montags-wurm/24-dezember-2026/"
 APP = "https://www.prozesswurm.de/lernwerkstatt"
 FREUNDE = "https://www.prozesswurm.de/freunde/"
-SPIEL = "https://www.prozesswurm.de/spiel/"
+SPIEL = "https://www.prozesswurm.de/spiel/kuddelmuddel-huepfen/"
 L_VIDEO = "https://www.youtube.com/watch?v=rm0Dm5k50jE"
 L_LIED = "https://suno.com/song/89faa972-675d-46db-96a1-8b76516f2e8b"
 
 def a(t, u): return f'<a href="{u}">{t}</a>'
 
 EINSTIEG = [
- ("p", "<b>SALVE!</b> Heute gibt es keine Nachrichten, keine Zahlen und keinen Stapel, der noch weg muss. Es ist Heiligabend. Wir haben eine kleine Geschichte für dich, ein großes Danke und drei Geschenke."),
+ ("p", "<b>SALVE!</b> Heute gibt es keine Nachrichten, keine Zahlen und keinen Stapel, der noch weg muss. Es ist Heiligabend. Wir haben eine kleine Geschichte für dich, ein großes Danke und drei Geschenke. Eins davon ist nagelneu, und du kannst es sofort spielen."),
  ("kud", "Ein Montags-Wurm am Donnerstag? Endlich hält sich hier mal einer nicht an den Plan."),
 ]
 
@@ -57,7 +57,13 @@ ABSCHNITTE = [
   ("p", "Du machst auch etwas, das anderen den Alltag leichter macht? Dann " + a("schau bei unseren Freunden vorbei", FREUNDE) + " und schreib uns. Wir verlinken uns gegenseitig, kostenlos."),
   ("kud", "Zwei neue Freunde, und beide räumen auf. Kann bitte auch mal jemand kommen, der Unordnung macht?"),
  ]),
- dict(nr=None, name="Drei Geschenke", headline="Zum Schauen, zum Hören, zum Spielen", blocks=[
+ dict(nr=None, name="Drei Geschenke", headline="Zum Spielen, zum Schauen, zum Hören", blocks=[
+  ("h3", "Das Spiel: Raus aus dem Kuddelmuddel"),
+  ("img", "spiel.jpg", "Szene aus dem Spiel: Der Prozesswurm hüpft durch eine Landschaft aus Papier. Doktor Kuddelmuddel schwebt im Ballon darüber und fragt: Wozu denn Ordnung?", None, SPIEL),
+  ("p", "Das hier haben wir extra für euch gebaut, und es ist gerade erst fertig geworden. Du hüpfst mit dem Prozesswurm auf Zettelstapel und wütende Mails, über wackelnde Termine und mitten durch eine Mauer, auf der „Haben wir immer so gemacht“ steht. Am Ende wartet Doktor Kuddelmuddel. Auf Rollen."),
+  ("p", "Neun goldene Ideen sind in den drei Welten versteckt, und irgendwo gibt es ein Wurmloch. Eine Runde dauert rund fünf Minuten. Läuft auf dem Handy, kostenlos und ohne Anmeldung."),
+  ("btn", "Geschenk auspacken und spielen", SPIEL),
+  ("kud", "Ich bin der Endgegner. Endlich nimmt mich mal jemand ernst."),
   ("img", "nikolaus.jpg", "Standbild aus dem Video: Der Nikolaus sitzt im roten Sessel vor dem Weihnachtsbaum und erzählt.", None, "https://www.youtube.com/watch?v=rm0Dm5k50jE"),
   ("h3", "Das Video: Der Nikolaus verrät sein größtes Geheimnis"),
   ("p", "Vor Weihnachten ist es jedes Jahr hektisch. Und trotzdem ist der Nikolaus immer pünktlich. Wie macht der Mann das? Er verrät es dir selbst. Nur so viel: Ein guter Ablauf hat damit zu tun."),
@@ -65,9 +71,6 @@ ABSCHNITTE = [
   ("h3", "Das Lied: Chaos unterm Weihnachtsbaum"),
   ("p", "Der Prozesswurm sitzt mit heißem Tee am Tisch, die Liste ist lang. Dann stolpert Doktor Kuddelmuddel durch die Tür, mit viel zu viel Gepäck. Drei Minuten zum Zurücklehnen."),
   ("btn", "Lied anhören", L_LIED),
-  ("h3", "Das Spiel: Prozesswurm gegen Kuddelmuddel"),
-  ("p", "Für die Zeit zwischen Kaffee und Abendessen. Bring Alltagsabläufe in die richtige Reihenfolge und lass dich nicht vom Kuddelmuddel erwischen. Läuft auf dem Handy, kostenlos und ohne Anmeldung."),
-  ("btn", "Jetzt spielen", SPIEL),
  ]),
  dict(nr=None, name="Ein Handgriff geht immer", headline="Der Danke-Zettel in drei Sätzen", blocks=[
   ("p", "Zum Jahresende sagen viele „Danke für alles“. Das ist nett gemeint und schnell vergessen. Hängen bleibt ein Danke, wenn es genau ist."),
@@ -94,12 +97,12 @@ ZITAT = None
 SCHLUSS = "Dieser Newsletter erscheint weiterhin jeden Montag. Vielen Dank für deine Zeit. Feedback, Anmerkungen oder Themenvorschläge? Schreib mir gern an info@prozesswurm.de."
 
 LI_ERSTE_ZEILE = "Ein Montags-Wurm am Donnerstag? An Heiligabend geht das."
-LI_DANACH = "Heute ohne Nachrichten und ohne Zahlen. Dafür mit einer kleinen Geschichte, einem großen Danke und drei Geschenken."
+LI_DANACH = "Heute ohne Nachrichten und ohne Zahlen. Dafür mit einer kleinen Geschichte, einem großen Danke und drei Geschenken. Eins davon ist ein nagelneues Spiel."
 LI_FRAGE = "Wem willst du dieses Jahr noch Danke sagen? Schreib es in die Kommentare."
 
 BETREFF = "Ein Montags-Wurm am Donnerstag?"
 BETREFF_ALT = "Danke, dass du da bist"
-VORSCHAU = "Unsere Sonderausgabe zu Weihnachten: eine kleine Geschichte, ein großes Danke und drei Geschenke für dich."
+VORSCHAU = "Mit einem nagelneuen Spiel als Geschenk, einer kleinen Geschichte und einem großen Danke."
 BESCHREIBUNG = "Die Sonderausgabe vom Montags-Wurm zu Weihnachten: eine kleine Geschichte unterm Weihnachtsbaum, ein großes Danke an alle Leser und Partner und drei Geschenke zum Schauen, Hören und Spielen."
 
 HINWEISE = [
