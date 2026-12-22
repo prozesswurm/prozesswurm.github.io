@@ -956,18 +956,32 @@ def bauen():
         )
         print("weiterleitung:", alt, "->", neu)
 
-    # Suchverzeichnis für die Suche auf der Seite: alle Seiten, Probleme, Lieder und Videos
+    # Suchverzeichnis für die Suche auf der Seite: alle Seiten, Probleme, Lektionen, Lieder und Videos.
+    # Alltagswörter dazu stehen in daten/suchworte.json (seit 22.12.2026).
     suche = []
+    worte = json.load(open(os.path.join(DATEN, "suchworte.json"), encoding="utf-8"))
+    lektionen = json.load(open(os.path.join(DATEN, "lektionen.json"), encoding="utf-8"))
+    begriffe = json.load(open(os.path.join(DATEN, "begriffe.json"), encoding="utf-8"))
+    fremd = (set(worte["lektionen"]) - {x["id"] for x in lektionen}) | (set(worte["seiten"]) - {s["pfad"] for s in seiten})
+    if fremd:
+        sys.exit("suchworte.json: unbekannt " + ", ".join(sorted(fremd)))
+    ohne = [x["id"] for x in lektionen if x["id"] not in worte["lektionen"]]
+    if ohne:
+        print("HINWEIS: Lektionen ohne Suchworte:", ", ".join(ohne))
     for s in seiten:
         if s.get("verstecken"):
             continue
         suche.append({"titel": s["titel"] if s["pfad"] else "Startseite", "url": s["pfad"] or "./",
-                      "text": s["beschreibung"], "stichworte": s.get("stichworte", "")})
+                      "text": s["beschreibung"], "stichworte": (s.get("stichworte", "") + " " + worte["seiten"].get(s["pfad"], "")).strip()})
     probleme = json.load(open(os.path.join(DATEN, "probleme.json"), encoding="utf-8"))
     for bereich, liste in (("Im Job", probleme["job"]), ("Zu Hause", probleme["home"])):
         for x in liste:
             suche.append({"titel": x["t"], "url": x.get("seite") or f'{LERNWERKSTATT}#problem={x["id"]}',
-                          "text": f'Lernwerkstatt · {bereich}: {x["k"]}', "stichworte": "problem nervt hilfe"})
+                          "text": f'Lernwerkstatt · {bereich}: {x["k"]}', "stichworte": ("problem nervt hilfe " + worte["probleme"].get(x["id"], "")).strip()})
+    for x in lektionen:
+        fach = " ".join(b["t"] for b in begriffe if b.get("lektion") == x["id"])
+        suche.append({"titel": x["t"], "url": f'{LERNWERKSTATT}#lektion={x["id"]}', "text": f'Lektion · {x["d"]}',
+                      "stichworte": ("lektion " + worte["lektionen"].get(x["id"], "") + " " + fach).strip()})
     medien = json.load(open(os.path.join(DATEN, "medien.json"), encoding="utf-8"))
     for x in medien["lieder"]:
         suche.append({"titel": x["titel"], "url": f'https://suno.com/song/{x["id"]}', "text": "Lied auf Suno", "stichworte": "lied musik song"})
