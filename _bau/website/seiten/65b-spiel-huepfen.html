@@ -1,0 +1,51 @@
+<!--{"pfad": "spiel/kuddelmuddel-huepfen/", "seitentitel": "Hüpfspiel: Raus aus dem Kuddelmuddel", "titel": "Raus aus dem Kuddelmuddel", "beschreibung": "Hüpfspiel für die Pause: Lauf mit dem Prozesswurm durch drei Welten, finde goldene Ideen und triff Doktor Kuddelmuddel. Kostenlos, ohne Anmeldung, auch am Handy.", "menue": "entdecken", "skript": "huepfspiel.js", "og_titel": "Schaffst du es raus aus dem Kuddelmuddel?", "og_oben": "Hüpfspiel vom Prozesswurm", "bild": "assets/img/spiel-huepfen.webp", "stichworte": "spiel hüpfspiel springen laufen jump and run game pause prozesswurm kuddelmuddel lean projekt change handy"}-->
+<article class="article spiel-seite">
+  <div class="wrap narrow">
+    <p class="eyebrow"><a href="{{p}}spiel/">Spiele</a></p>
+    <h1>Raus aus dem Kuddelmuddel</h1>
+    <p class="lead">Hüpf auf das Chaos, sammle Häkchen und finde neun goldene Ideen.</p>
+
+    <section class="spiel huepf" id="huepf" aria-label="Hüpfspiel">
+      <div class="spiel-kopf">
+        <dl class="spiel-zahlen">
+          <div><dt>Punkte</dt><dd id="hu-punkte">0</dd></div>
+          <div><dt>Häkchen</dt><dd id="hu-haken">0</dd></div>
+          <div><dt>Ideen</dt><dd id="hu-ideen">0/9</dd></div>
+          <div><dt>Nerven</dt><dd id="hu-nerven" class="huepf-nerven" role="img" aria-label="3 von 3"><i></i><i></i><i></i></dd></div>
+        </dl>
+        <button type="button" class="spiel-klein" id="hu-pause" aria-label="Pause"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
+        <button type="button" class="spiel-klein" id="hu-ton" aria-pressed="true" aria-label="Ton an oder aus"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="welle" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+        <button type="button" class="spiel-klein" id="hu-zu" aria-label="Spiel schließen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+
+      <div class="spiel-feld">
+        <canvas id="hu-feld" width="600" height="600" role="img" aria-label="Spielfeld: Der Prozesswurm läuft durch eine Landschaft aus Papier."></canvas>
+        <div class="huepf-tafel start" id="hu-tafel">
+          <div class="huepf-karte">
+            <img class="huepf-kopf" id="hu-kopfbild" src="{{p}}assets/img/kuddelmuddel.webp" width="196" height="240" alt="Doktor Kuddelmuddel" hidden>
+            <div class="spiel-gegner" id="hu-figuren" hidden>
+              <img src="{{p}}assets/img/prozesswurm.webp" width="240" height="218" alt="Prozesswurm">
+              <span>und</span>
+              <img src="{{p}}assets/img/kuddelmuddel.webp" width="196" height="240" alt="Doktor Kuddelmuddel">
+            </div>
+            <h2 id="hu-titel"></h2>
+            <p id="hu-text" hidden></p>
+            <div class="spiel-knoepfe">
+              <button type="button" class="button button-primary" id="hu-start">Spielen</button>
+              <button type="button" class="button button-secondary" id="hu-teilen" hidden>Teilen</button>
+            </div>
+            <p class="spiel-weiter" id="hu-weiter" hidden><a href="{{p}}lernwerkstatt/">Echtes Kuddelmuddel aufräumen</a></p>
+          </div>
+        </div>
+        <p class="spiel-meldung" id="hu-meldung" aria-live="polite"></p>
+        <span class="ai-note">Mit KI erstellt</span>
+      </div>
+
+      <div class="huepf-steuerung" id="hu-steuerung">
+        <button type="button" class="huepf-taste huepf-links" data-tun="links" aria-label="Nach links"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 12l11-7v14z"/></svg></button><button type="button" class="huepf-taste huepf-rechts" data-tun="rechts" aria-label="Nach rechts"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 12L7 19V5z"/></svg></button><button type="button" class="huepf-taste huepf-sprung" data-tun="sprung" aria-label="Springen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5l8 10h-5v5H9v-5H4z"/></svg></button>
+      </div>
+    </section>
+
+    <p>Drei Welten, ein Finale, zusammen rund fünf Minuten. Gespeichert wird beim Spielen nichts.</p>
+  </div>
+</article>

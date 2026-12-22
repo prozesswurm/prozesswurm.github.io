@@ -35,8 +35,8 @@
   };
 
   // Originalbilder der Figuren (nur ausgeschnitten, nie verändert)
-  var bildWurm = new Image(); bildWurm.src = "../assets/img/prozesswurm.webp";
-  var bildKuddel = new Image(); bildKuddel.src = "../assets/img/kuddelmuddel.webp";
+  var bildWurm = new Image(); bildWurm.src = "../../assets/img/prozesswurm.webp";
+  var bildKuddel = new Image(); bildKuddel.src = "../../assets/img/kuddelmuddel.webp";
 
   var zustand = "bereit";        // bereit | wartet | laeuft | pause | vorbei
   var wurm, richtung, warteschlange, schritte, naechster, kuddel, gold, punkte, ablaeufe, level, best = 0;
@@ -419,7 +419,7 @@
   el.zu.addEventListener("click", schliessen);
 
   el.teilen.addEventListener("click", function () {
-    var url = "https://www.prozesswurm.de/spiel/";
+    var url = "https://www.prozesswurm.de/spiel/schritt-fuer-schritt/";
     var text = "Ich hab " + ablaeufe + (ablaeufe === 1 ? " Ablauf" : " Abläufe") + " sauber erledigt und " + punkte +
       " Punkte geholt. Doktor Kuddelmuddel hatte keine Chance. Schaffst du mehr?";
     zaehlen("spiel/geteilt", "Spielergebnis geteilt");
