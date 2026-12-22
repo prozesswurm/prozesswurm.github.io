@@ -1160,3 +1160,8 @@ html.spiel-offen, html.spiel-offen body { overflow: hidden; overscroll-behavior:
   .huepf-tafel { z-index: 4; }
 }
 @media (hover: hover) and (pointer: fine) { .huepf.vollbild .huepf-steuerung { display: none; } }
+
+/* Montags-Wurm: Filter nach Thema (seit 22.12.2026) */
+.mw-filter { display: grid; gap: 8px; margin: 12px 0 16px; }
+.mw-filter .chip { min-height: 44px; }
+.mw-filter .muted { margin: 4px 0 0; }

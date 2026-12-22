@@ -278,6 +278,35 @@
   });
   window.addEventListener("afterprint", function () { doc.body.classList.remove("drucke-vorlage"); });
 
+  /* Montags-Wurm: Ausgaben nach Thema (und Jahr) filtern. Lange Listen zeigen zuerst zehn Ausgaben. */
+  var mwFilter = doc.getElementById("mw-filter");
+  if (mwFilter) {
+    var mwWahl = { thema: "", jahr: "" }, mwAlle = false, mwMehr = doc.getElementById("mw-mehr"), mwAnzahl = doc.getElementById("mw-anzahl");
+    var mwListe = Array.prototype.slice.call(doc.querySelectorAll("#mw-liste > li"));
+    var mwZeigen = function (ansagen) {
+      var treffer = mwListe.filter(function (li) {
+        return (!mwWahl.thema || li.getAttribute("data-themen").split(" ").indexOf(mwWahl.thema) > -1) && (!mwWahl.jahr || li.getAttribute("data-jahr") === mwWahl.jahr);
+      });
+      var gekuerzt = !mwAlle && treffer.length > 12;
+      mwListe.forEach(function (li) { var i = treffer.indexOf(li); li.hidden = i < 0 || (gekuerzt && i >= 10); });
+      mwMehr.hidden = !gekuerzt;
+      if (ansagen) mwAnzahl.textContent = treffer.length === 1 ? "Eine Ausgabe gefunden" : treffer.length ? treffer.length + " Ausgaben gefunden" : "Dazu gibt es noch keine Ausgabe";
+      mwAnzahl.className = ansagen && !treffer.length ? "muted" : "visually-hidden";
+    };
+    mwFilter.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      var art = b.hasAttribute("data-thema") ? "thema" : "jahr";
+      mwWahl[art] = b.getAttribute("data-" + art); mwAlle = false;
+      Array.prototype.forEach.call(b.parentNode.children, function (k) { k.setAttribute("aria-pressed", k === b ? "true" : "false"); });
+      mwZeigen(true);
+    });
+    mwMehr.addEventListener("click", function () {
+      var erste = mwListe.filter(function (li) { return li.hidden; })[0];
+      mwAlle = true; mwZeigen(true); if (erste && !erste.hidden) erste.querySelector("a").focus({ preventScroll: true });
+    });
+    mwFilter.hidden = false; mwZeigen(false);
+  }
+
   /* Tempo: Seiten vorladen, sobald jemand auf einen Link zeigt */
   var prefetched = {};
   function prefetch(a) {
