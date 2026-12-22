@@ -4,7 +4,7 @@
   var doc = document;
   var root = doc.documentElement;
   var base = (doc.querySelector('link[rel="stylesheet"][href*="assets/css/style.css"]') || {}).getAttribute
-    ? doc.querySelector('link[rel="stylesheet"][href*="assets/css/style.css"]').getAttribute("href").replace("assets/css/style.css", "")
+    ? doc.querySelector('link[rel="stylesheet"][href*="assets/css/style.css"]').getAttribute("href").replace(/assets\/css\/style\.css.*$/, "")
     : "";
 
   /* Farbdarstellung: steckt komplett in assets/js/theme.js (gemeinsam mit der Lernwerkstatt) */

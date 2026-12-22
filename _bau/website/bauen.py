@@ -305,7 +305,7 @@ def fuss(p):
     <h2 id="suche-titel" class="visually-hidden">Seite durchsuchen</h2>
     <div class="search-row">
       <label for="suchfeld" class="visually-hidden">Suchbegriff</label>
-      <input id="suchfeld" type="search" placeholder="Wonach suchst du? Zum Beispiel Ablage" autocomplete="off">
+      <input id="suchfeld" type="search" placeholder="Wonach suchst du? Zum Beispiel Urlaub" autocomplete="off">
       <button type="submit" class="icon-button" value="schliessen">Schließen</button>
     </div>
   </form>
