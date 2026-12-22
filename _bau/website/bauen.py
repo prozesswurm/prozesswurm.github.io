@@ -62,6 +62,7 @@ CSP = ("default-src 'self'; img-src 'self' data: https://prozesswurm.goatcounter
        "base-uri 'self'; object-src 'none'; upgrade-insecure-requests")
 
 ICON = {
+    "brief": '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg>',
     "suche": '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
     "menue": '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
     "pfeil": '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -515,8 +516,10 @@ def baustein_neueste_kachel(p, seite=None):
     a = daten("ausgaben.json")[0]
     bild = (f'<figure class="ai-figure tile-img"><img src="{p}{e(a["bild"])}" width="960" height="540" alt="" loading="lazy"><span class="ai-note">Mit KI erstellt</span></figure>'
             if a.get("bild") else "")
-    return (f'<li><a class="tile" href="{p}montags-wurm/{a["pfad"]}/">{bild}<span class="tile-body"><span class="eyebrow">Montags-Wurm · {e(a["datum"])}</span>'
-            f'<b>{e(a["titel"])}</b><span>{e(a["teaser"])}</span><i aria-hidden="true">Lesen →</i></span></a></li>')
+    # Seit 22.12.2026 Lesen und Abonnieren in einer Kachel, der große Kasten auf der Startseite ist dafür weg.
+    return (f'<li class="tile tile-doppelt"><a class="tile-lesen" href="{p}montags-wurm/{a["pfad"]}/">{bild}<span class="tile-body"><span class="eyebrow">Montags-Wurm</span>'
+            f'<b>{e(a["titel"])}</b><span>{e(a["teaser"])}</span><i aria-hidden="true">Lesen →</i></span></a>'
+            f'<a class="tile-abo" href="{BREVO}" rel="noopener">{ICON["brief"]}Jeden Montag per E-Mail</a></li>')
 
 
 def baustein_teilen(p, seite=None):
