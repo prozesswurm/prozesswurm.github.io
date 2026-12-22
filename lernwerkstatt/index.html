@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.prozesswurm.de/lernwerkstatt https://prozesswurm.goatcounter.com; font-src 'self'; connect-src 'self' https://prozesswurm.goatcounter.com; frame-src https://suno.com https://www.youtube-nocookie.com; media-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.prozesswurm.de/lernwerkstatt https://prozesswurm.goatcounter.com; font-src 'self'; connect-src 'self' https://prozesswurm.goatcounter.com; frame-src 'self' https://suno.com https://www.youtube-nocookie.com; media-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script src="/assets/js/theme.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Prozessmanagement lernen wie eine Sprache: von A1 bis C2, kostenlos und so erklärt, dass es jeder versteht.">
@@ -648,6 +648,17 @@ pre{white-space:pre-wrap;background:var(--sunk);border-radius:10px;padding:12px;
 .streak-fest{display:grid;justify-items:center;gap:4px;margin-top:4px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,#F2C94C 22%,var(--surface,#fff));color:var(--fg)}
 .streak-fest b{font-family:var(--display);font-weight:800;font-size:20px}
 .streak-fest span{font-size:14px}
+.pause-ein{display:flex;align-items:center;gap:14px;width:100%;margin:16px 0 0;padding:0;border:0;background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.pause-ein img{flex:none;width:58px;height:auto}
+.pause-ein>span{position:relative;flex:1;display:grid;gap:2px;padding:12px 16px;border-radius:16px;background:var(--kuddel-soft)}
+.pause-ein>span::before{content:"";position:absolute;left:-7px;top:50%;width:14px;height:14px;margin-top:-7px;transform:rotate(45deg);background:var(--kuddel-soft)}
+.pause-ein b{font-family:var(--display);font-size:17px;line-height:1.25}
+.pause-ein small{font-size:14px;color:var(--kuddel);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.pause-ein:focus-visible{outline:3px solid var(--kuddel);outline-offset:4px;border-radius:16px}
+.spielpause{position:fixed;inset:0;z-index:1000;background:#183F4C}
+.spielpause iframe{display:block;width:100%;height:100%;border:0}
+.spielpause button{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;padding:12px 16px;border:0;border-radius:12px;background:#FFF6DC;color:#183F4C;font:700 16px var(--body,inherit)}
+html.pause-offen,html.pause-offen body{overflow:hidden}
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:999}
 .confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:conf 2.2s cubic-bezier(.2,.6,.4,1) forwards}
 @keyframes conf{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),105vh) rotate(var(--r));opacity:.9}}
@@ -1763,6 +1774,27 @@ function digDoneHtml(plus, newWeek){ const m=depth(), st=streak(), first=S.done.
   return `<div class="dig-done">${first?`<span class="dig-badge">Erster Spatenstich!</span>`:''}
     <div class="dig-row"><b>+${plus} m</b><span>Jetzt ${fmtM(m)} tief gegraben</span></div>
     ${fest || (st.n?`<div class="dig-streak">${lamp(lampState(st),30)}<span>${streakText(st)}</span></div>`:'')}</div>`; }
+/* Spielpause (seit 22.12.2026): Nach jeder zweiten geschafften Lektion am selben Tag lädt Doktor Kuddelmuddel zu einem Level
+   „Nur mal kurz“ ein. Das Spiel liegt als eigene Seite über der Lektion, so bleibt der Stand auch in der App vom Startbildschirm da.
+   Es meldet sich mit pause-bereit, pause-weiter (nächste Lektion) oder pause-zu (zurück zu „Geschafft!“). */
+function pauseAnbieten(box, weiter){
+  box.innerHTML=`<button type="button" class="pause-ein"><img src="kuddel.png?v=1" width="58" height="70" alt="Doktor Kuddelmuddel"><span><b>„Genug gelernt. Spielst du mit?“</b><small>Kurze Pause, ein Level</small></span></button>`;
+  const ein=box.firstChild; ein.onclick=()=>spielpause((Math.floor(S.done.length/2)+5)%6+1, ein, weiter);
+}
+function spielpause(level, ein, weiter){
+  if(document.querySelector('.spielpause')) return;
+  const d=document.createElement('div'); d.className='spielpause'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label','Spielpause');
+  d.innerHTML=`<iframe src="/spiel/nur-mal-kurz/#pause=${level}" title="Spielpause: Nur mal kurz"></iframe><button type="button">Schließen</button>`;
+  const f=d.querySelector('iframe'), x=d.querySelector('button');
+  const zu=()=>{ window.removeEventListener('message',hoeren); document.removeEventListener('keydown',taste); d.remove(); document.documentElement.classList.remove('pause-offen'); if(ein.isConnected) ein.focus({preventScroll:true}); };
+  const taste=e=>{ if(e.key==='Escape') zu(); };
+  const hoeren=e=>{ if(e.origin!==location.origin || e.source!==f.contentWindow) return;
+    if(e.data==='pause-bereit'){ x.hidden=true; f.focus(); }
+    else if(e.data==='pause-zu') zu();
+    else if(e.data==='pause-weiter'){ gc('spielpause/weitergelernt','Spielpause: weitergelernt',true); zu(); weiter.click(); } };
+  window.addEventListener('message',hoeren); document.addEventListener('keydown',taste); x.onclick=zu;
+  document.documentElement.classList.add('pause-offen'); document.body.appendChild(d); x.focus(); gc('spielpause/gestartet','Spielpause gestartet',true);
+}
 /* Konfetti zur Feier, nur wenn Bewegung erwünscht ist. Farben der Figuren. */
 function confetti(){ try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(e){}
   const box=document.createElement('div'); box.className='confetti'; box.setAttribute('aria-hidden','true');
@@ -2523,7 +2555,7 @@ function openLesson(id){
   (l.quiz||[]).forEach((q,qi)=>cards.push({k:'q', qi, h:`<div class="lc-label">${I('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1M12 16.5h.01"/>')}${l.quiz.some(x=>x.typ)?'Aufgabe':'Frage'} ${qi+1} von ${l.quiz.length}</div>
       ${q.typ?`<div class="q lc-q tk" data-q="${qi}">${taskHtml(q)}</div>`:`<div class="q lc-q" data-q="${qi}"><p class="lc-qt">${esc(q.q)}</p><div class="opts">${mixOrder(q.q,q.o.length).map(oi=>`<button type="button" class="opt" data-o="${oi}">${esc(q.o[oi])}</button>`).join('')}</div><div class="fb" hidden></div></div>`}`}));
   const last = pos>=ctx.ids.length-1;
-  cards.push({k:'done', h:`<div class="lc-done"><div class="lc-medal" id="lcMedal"></div><h2 id="lcHead">Geschafft!</h2><p class="lc-sub" id="lcSub"></p><p class="lead">${esc(l.t)}</p><div id="lcScore"></div><div id="digDone"></div></div>
+  cards.push({k:'done', h:`<div class="lc-done"><div class="lc-medal" id="lcMedal"></div><h2 id="lcHead">Geschafft!</h2><p class="lc-sub" id="lcSub"></p><p class="lead">${esc(l.t)}</p><div id="pauseEin"></div><div id="lcScore"></div><div id="digDone"></div></div>
     <div class="mrows">
       <details class="mrow"><summary>${I('<path d="M4 20h4L19 9l-4-4L4 16z"/>')}<span><b>Für deinen Alltag</b><small>Freiwillig, 2 Minuten</small></span><i class="chev" aria-hidden="true"></i></summary>
         <div class="mrow-in"><p>${taskH}</p><textarea id="note-${id}" placeholder="Deine Notiz, nur für dich">${esc(S.notes[id]||'')}</textarea>
@@ -2564,8 +2596,9 @@ function openLesson(id){
     if(c.k==='q' && btn.disabled) btn.textContent = l.quiz[c.qi].typ ? 'Erst die Aufgabe lösen' : 'Antwort antippen';
     v.querySelector('[data-over]').hidden = c.k!=='done';
     if(c.k==='done'){ const ok=passed(); renderScore(ok); doneLook(ok); btn.textContent = ok ? (c.btn||'Weiter') : 'Nochmal üben';
-      const dd=v.querySelector('#digDone'); if(dd) dd.innerHTML='';
-      if(ok && !isDone(id)){ S.done.push(id); S.doneAt[id]=today(); logDone(); const nw=markActive(); save(); gc('lektion-geschafft/'+id, l.t, true); stats(); renderLadder(); renderHero(); if(dd) dd.innerHTML=digDoneHtml(10, nw); }
+      const dd=v.querySelector('#digDone'); if(dd) dd.innerHTML=''; const pe=v.querySelector('#pauseEin'); pe.innerHTML='';
+      if(ok && !isDone(id)){ S.done.push(id); S.doneAt[id]=today(); logDone(); const nw=markActive(); save(); gc('lektion-geschafft/'+id, l.t, true); stats(); renderLadder(); renderHero(); if(dd) dd.innerHTML=digDoneHtml(10, nw);
+        if(S.log[today()]%2===0 && ctx.ids.some(x=>!isDone(x))) pauseAnbieten(pe, btn); }
       if(ok) confetti(); else if(allWrong()) traurig(); }
     window.scrollTo(0,0);
   }

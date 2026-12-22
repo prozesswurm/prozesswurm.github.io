@@ -2,6 +2,7 @@
    Eigene Welt, eigene Gegner, eigene Klänge, alles hier gezeichnet und gerechnet. Doktor Kuddelmuddel ist das
    Originalbild, in Teile geschnitten (_bau/spieltest/kuddel_teile.py) und an den Gelenken bewegt, nichts neu gezeichnet.
    Speichert nichts im Browser. Gezählt werden nur drei Ereignisse (gestartet, geschafft, geteilt).
+   Spielpause der Lernwerkstatt: eingebettet mit #pause=1 bis 6 läuft genau ein Level, danach geht es zurück zur Lektion.
    Physik: assets/js/matter.min.js (Matter.js 0.20.0, MIT-Lizenz), liegt auf der eigenen Seite. */
 (function () {
 "use strict";
@@ -44,6 +45,7 @@ const wurm=new Image();wurm.src="../../assets/img/prozesswurm-gross.webp";
 const cv=document.getElementById('nk-feld'),c=cv.getContext('2d',{alpha:false}),$=i=>document.getElementById('nk-'+i);
 const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches,zuf=(a,b)=>a+Math.random()*(b-a);
 let schaerfe=2,langsam=0,offen=false,gezaehlt=false,S,nr=0,frei=0,uhr=0,dpr=1,bw=1,bh=1,cam={x:0,y:0,w:1180},zug=null,lage='bereit',warte=0,schau=0,teilchen=[],texte=[],blase=null,ruettel=0,gesamt=[],finale=0,zeitlupe=0,wurmDa=0;
+const pm=window.parent!==window&&location.hash.match(/^#pause=([1-6])$/),pause=pm?+pm[1]:0,melde=t=>window.parent.postMessage(t,location.origin),uebt=()=>(nr===0||pause)&&!gesamt[nr];
 const G={kopf:{a:0,v:0,s:90,d:7},uL:{a:0,v:0,s:46,d:4.4},fL:{a:0,v:0,s:60,d:4},uR:{a:0,v:0,s:46,d:4.4},fR:{a:0,v:0,s:60,d:4}};
 /* Ton */
 let audio=null,ton=true;function an(){try{audio=audio||new(window.AudioContext||webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch(e){}}
@@ -59,7 +61,7 @@ function groesse(){const r=cv.getBoundingClientRect();dpr=Math.min(devicePixelRa
 const bereich=document.getElementById('nk');
 function vollbild(a){offen=a;bereich.classList.toggle('vollbild',a);document.documentElement.classList.toggle('spiel-offen',a);groesse();kamera(0,true)}
 function zaehlen(p,t){if(window.goatcounter&&window.goatcounter.count){try{window.goatcounter.count({path:p,title:t,event:true})}catch(e){/* egal */}}}
-function schliessen(){S.k&&M.Composite.remove(S.e.world,S.k);S.k=null;finale=0;zug=null;blase=null;lage='tafel';vollbild(false);tafel('','',null,'Weiterspielen',()=>start(nr),0)}
+function schliessen(){if(pause){melde('pause-zu');return}S.k&&M.Composite.remove(S.e.world,S.k);S.k=null;finale=0;zug=null;blase=null;lage='tafel';vollbild(false);tafel('','',null,'Weiterspielen',()=>start(nr),0)}
 /* Kulisse: Amtsflur mit großen Fenstern */
 function hinten(){const vh=cam.w*bh/bw,x0=cam.x,y0=cam.y;
  const v=c.createLinearGradient(0,-1100,0,0);v.addColorStop(0,'#2E6E7E');v.addColorStop(1,'#7FC0B8');c.fillStyle=v;c.fillRect(x0,y0,cam.w,vh);
@@ -108,11 +110,12 @@ function ereignisse(){for(const e of S.ev){if(e.a==='rums'){ruettel=Math.min(1,r
 /* Ablauf */
 function start(n){nr=n;S=neueWelt(M,n);for(let i=0;i<6;i++)rechnen(S);S.ev=[];lage='zeigen';schau=1.5;warte=0;finale=0;wurmDa=0;zug=null;teilchen=[];texte=[];blase=null;$('tafel').hidden=true;$('level').textContent=LEVEL[n].name;knoepfe();anzeige()}
 function anzeige(){$('punkte').textContent=gesamt.reduce((a,b,i)=>a+(i!==nr&&b?b.p:0),0)+S.punkte;const a=$('anlaeufe');a.textContent='';for(let i=0;i<LEVEL[nr].schuss;i++){const e=document.createElement('i');if(i>=S.schuesse)e.className='weg';a.append(e)}a.setAttribute('aria-label',S.schuesse+' Anläufe übrig')}
-function knoepfe(){const b=$('wahl');b.textContent='';LEVEL.forEach((l,i)=>{const k=document.createElement('button');k.type='button';k.textContent=i+1;k.disabled=i>frei;k.setAttribute('aria-label',`Level ${i+1}: ${l.name}`+(gesamt[i]?`, ${gesamt[i].b} von 3 Glühbirnen`:''));if(i===nr)k.setAttribute('aria-current','true');const s=document.createElement('small');s.textContent=gesamt[i]?'●'.repeat(gesamt[i].b)+'○'.repeat(3-gesamt[i].b):'';k.append(s);k.onclick=()=>{an();start(i)};b.append(k)})}
+function knoepfe(){if(pause)return;const b=$('wahl');b.textContent='';LEVEL.forEach((l,i)=>{const k=document.createElement('button');k.type='button';k.textContent=i+1;k.disabled=i>frei;k.setAttribute('aria-label',`Level ${i+1}: ${l.name}`+(gesamt[i]?`, ${gesamt[i].b} von 3 Glühbirnen`:''));if(i===nr)k.setAttribute('aria-current','true');const s=document.createElement('small');s.textContent=gesamt[i]?'●'.repeat(gesamt[i].b)+'○'.repeat(3-gesamt[i].b):'';k.append(s);k.onclick=()=>{an();start(i)};b.append(k)})}
 function geschafft(){const rest=S.schuesse,b=rest>=LEVEL[nr].schuss-1?3:rest>=1?2:1;S.punkte+=rest*500;if(!gesamt[nr]||gesamt[nr].p<S.punkte)gesamt[nr]={p:S.punkte,b:Math.max(b,gesamt[nr]?gesamt[nr].b:0)};frei=Math.max(frei,Math.min(LEVEL.length-1,nr+1));[523,659,784,1047].forEach((f,i)=>klang(f,.25,'triangle',.1,i*.1));knoepfe();anzeige();
- if(nr===LEVEL.length-1){zaehlen('spiel/nurmalkurz-geschafft','Nur mal kurz geschafft');lage='finale';finale=.01;sag('Ein paar Regeln hätten wir brauchen können.',3,'p');setTimeout(()=>finale&&sag('Stimmt. Die mit der Kaffeepause!',3),3100);setTimeout(()=>finale&&tafel('Der Amtsflur ist frei',gesamt.reduce((a,x)=>a+(x?x.p:0),0)+' Punkte. Ein bisschen Chaos muss sein, ein paar Regeln auch.',gesamt.reduce((a,x)=>a+(x?x.b:0),0)+' von '+LEVEL.length*3+' Glühbirnen','Nochmal von vorn',()=>start(0),0,true),6500)}
+ if(pause){lage='finale';finale=.01;sag('Gut durchgelüftet. Weiter geht’s!',2.6,'p');setTimeout(()=>{if(!finale)return;lage='tafel';tafel('Pause vorbei',S.punkte+' Punkte',null,'Weiterlernen',()=>melde('pause-weiter'),b)},2700)}
+ else if(nr===LEVEL.length-1){zaehlen('spiel/nurmalkurz-geschafft','Nur mal kurz geschafft');lage='finale';finale=.01;sag('Ein paar Regeln hätten wir brauchen können.',3,'p');setTimeout(()=>finale&&sag('Stimmt. Die mit der Kaffeepause!',3),3100);setTimeout(()=>finale&&tafel('Der Amtsflur ist frei',gesamt.reduce((a,x)=>a+(x?x.p:0),0)+' Punkte. Ein bisschen Chaos muss sein, ein paar Regeln auch.',gesamt.reduce((a,x)=>a+(x?x.b:0),0)+' von '+LEVEL.length*3+' Glühbirnen','Nochmal von vorn',()=>start(0),0,true),6500)}
  else{lage='tafel';tafel(['','Knapp, aber weg','Schön durcheinander','Mit einem Schlag'][b],S.punkte+' Punkte',null,'Weiter',()=>start(nr+1),b)}}
-function daneben(){lage='tafel';klang(280,.6,'sawtooth',.05,0,70);tafel('Die Ordnung hält noch','Ziel mal auf die dünnen Stützen. Und tipp im Flug für den Papierknall.',null,'Nochmal',()=>start(nr),0)}
+function daneben(){lage='tafel';klang(280,.6,'sawtooth',.05,0,70);tafel('Die Ordnung hält noch','Ziel mal auf die dünnen Stützen. Und tipp im Flug für den Papierknall.',null,'Nochmal',()=>start(nr),0);if(pause)$('teilen').hidden=false}
 function tafel(t,x,k,b,f,birnen,teilbar){$('titel').textContent=t;$('text').textContent=x;$('klein').textContent=k||'';$('klein').hidden=!k;const e=$('birnen');e.textContent='';e.hidden=!birnen;if(birnen){for(let i=0;i<3;i++){const s=document.createElement('i');if(i>=birnen)s.className='aus';e.append(s)}e.setAttribute('aria-label',birnen+' von 3 Glühbirnen')}$('los').textContent=b;$('teilen').hidden=!teilbar;$('los').onclick=()=>{an();if(!offen)vollbild(true);if(!gezaehlt){gezaehlt=true;zaehlen('spiel/nurmalkurz-gestartet','Nur mal kurz gestartet')}f()};$('tafel').hidden=false;if(offen)$('los').focus({preventScroll:true})}
 /* Kamera: zum Zielen alles sehen, im Flug nah dran */
 function kamera(dt,sofort){let w=1180,x=0;const hoch=bh/bw,nah=hoch>1?760:900;if(lage==='zeigen'&&schau>.55){w=nah;x=1120-nah*.98+60}else if(S.k&&S.flug>3){w=nah;x=S.k.position.x-w*.42}else if(lage==='rollt'){w=nah+80;x=1180-w}else if(finale){w=nah;x=60}
@@ -121,7 +124,7 @@ function schritt(dt){uhr+=dt;ruettel=Math.max(0,ruettel-dt*2.6);const f=dt*60;te
 let vor=0,rest=0;function bild(t){const dt=Math.min(.05,(t-vor)/1000||0);vor=t;if(!offen&&(cv.getBoundingClientRect().bottom<0||cv.getBoundingClientRect().top>innerHeight)){requestAnimationFrame(bild);return}
  if(offen){langsam=dt>.024?langsam+1:Math.max(0,langsam-.5);if(langsam>45&&dpr>1){schaerfe=Math.max(1,dpr-.5);langsam=0;groesse()}}zeitlupe=Math.max(0,zeitlupe-dt);const tempo=zeitlupe>0?.3:1;schritt(dt*tempo);
  if(lage!=='pause'){rest+=dt*tempo;while(rest>1/60){rest-=1/60;rechnen(S);ereignisse()}}
- if(lage==='zeigen'){schau-=dt;if(schau<=0){lage='bereit';if(nr===0&&!gesamt[0])sag('Ich will nur kurz ein Formular abgeben.',2.6)}}
+ if(lage==='zeigen'){schau-=dt;if(schau<=0){lage='bereit';if(uebt())sag(pause?'Zieh mich zurück und lass los!':'Ich will nur kurz ein Formular abgeben.',pause?3.4:2.6)}}
  if(lage==='flug'&&!S.k){lage='rollt';warte=0;anzeige()}
  if(lage==='flug'||lage==='rollt'){anzeigeLauf();if(gegnerDa(S)===0){warte+=dt;if(warte>1.5&&(!S.k||warte>2.6)){if(S.k){M.Composite.remove(S.e.world,S.k);S.k=null}geschafft()}}else if(lage==='rollt'){warte+=dt;if(still(S)&&warte>.35||warte>4.5){if(S.schuesse>0){lage='bereit'}else daneben()}}}
  if(finale)finale+=dt;kamera(dt);malen();requestAnimationFrame(bild)}
@@ -134,7 +137,7 @@ function malen(){const m=bw/cam.w*dpr,r=ruhig?0:ruettel*8;c.setTransform(m,0,0,m
  teilchen.forEach(p=>{c.globalAlpha=Math.min(1,p.t*2);c.save();c.translate(p.x,p.y);c.rotate(p.a);if(p.papier)c.scale(1,.5+Math.abs(Math.sin(uhr*5+p.p))*.5);c.fillStyle=p.f;c.fillRect(-p.b/2,-p.h/2,p.b,p.h);c.restore()});c.globalAlpha=1;
  const g=Math.max(24,15*cam.w/bw);texte.forEach(t=>{c.globalAlpha=Math.min(1,t.z*2);const s=t.g?g*1.7:g;c.font=`800 ${s}px "Bricolage Grotesque",sans-serif`;c.textAlign='center';c.lineWidth=s*.28;c.strokeStyle='#fff';c.lineJoin='round';c.strokeText(t.t,t.x,t.y);c.fillStyle=t.g?'#D9503F':'#24404A';c.fillText(t.t,t.x,t.y)});c.globalAlpha=1;
  if(blase&&uhr<blase.bis){if(blase.wer==='p')sprech(660,-172,blase.t,'#14532A');else{const p=S.k?S.k.position:z||START;sprech(p.x,p.y-132,blase.t,'#5B3290')}}
- if(lage==='bereit'&&!zug&&nr===0&&!gesamt[0]&&S.schuesse===3){const q=(uhr%1.8)/1.8,x=START.x-20-q*120,y=START.y+20+q*66;c.globalAlpha=1-q;kreis(x,y,22,'rgba(255,255,255,.55)');kreis(x,y,12,'#fff');c.globalAlpha=1}}
+ if(lage==='bereit'&&!zug&&uebt()&&S.schuesse===LEVEL[nr].schuss){const q=(uhr%1.8)/1.8,x=START.x-20-q*120,y=START.y+20+q*66;c.globalAlpha=1-q;kreis(x,y,22,'rgba(255,255,255,.55)');kreis(x,y,12,'#fff');c.globalAlpha=1}}
 /* Bedienung */
 const pos=e=>{const r=cv.getBoundingClientRect();return{x:cam.x+(e.clientX-r.left)*cam.w/bw,y:cam.y+(e.clientY-r.top)*cam.w/bw}};let griff=null;
 cv.addEventListener('pointerdown',e=>{if(!offen)return;an();if(lage==='flug'&&S.k){knallen(S);return}if(lage==='zeigen'){schau=.5;return}if(lage!=='bereit')return;griff=pos(e);zug={x:START.x,y:START.y};cv.setPointerCapture(e.pointerId)});
@@ -144,10 +147,11 @@ cv.addEventListener('pointerup',los);cv.addEventListener('pointercancel',()=>zug
 let tw=-.45,tk=.85;cv.addEventListener('keydown',e=>{const w={ArrowUp:[-.05,0],ArrowDown:[.05,0],ArrowRight:[0,.05],ArrowLeft:[0,-.05]}[e.key];if(e.key===' '||e.key==='Enter'){e.preventDefault();an();if(lage==='flug')knallen(S);else if(lage==='bereit'&&zug)los();return}if(!w||lage!=='bereit')return;e.preventDefault();tw=Math.max(-1.3,Math.min(.2,tw+w[0]));tk=Math.max(.3,Math.min(1,tk+w[1]));zug={x:START.x-Math.cos(tw)*tk*ZUG_MAX,y:START.y-Math.sin(tw)*tk*ZUG_MAX}});
 $('ton').onclick=()=>{ton=!ton;$('ton').setAttribute('aria-pressed',ton);};$('neu').onclick=()=>{an();start(nr)};
 $('zu').onclick=schliessen;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&offen)schliessen()});
-$('teilen').onclick=()=>{const url='https://www.prozesswurm.de/spiel/nur-mal-kurz/',text='Ich hab mit Doktor Kuddelmuddel das Amt für Ordnung aufgemischt: '+gesamt.reduce((a,x)=>a+(x?x.p:0),0)+' Punkte und '+gesamt.reduce((a,x)=>a+(x?x.b:0),0)+' von '+LEVEL.length*3+' Glühbirnen. Schaffst du mehr?';zaehlen('spiel/nurmalkurz-geteilt','Nur mal kurz geteilt');if(navigator.share)navigator.share({title:'Nur mal kurz',text,url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(text+' '+url).then(()=>{$('teilen').textContent='Text kopiert'},()=>{})};
+$('teilen').onclick=()=>{if(pause){melde('pause-weiter');return}const url='https://www.prozesswurm.de/spiel/nur-mal-kurz/',text='Ich hab mit Doktor Kuddelmuddel das Amt für Ordnung aufgemischt: '+gesamt.reduce((a,x)=>a+(x?x.p:0),0)+' Punkte und '+gesamt.reduce((a,x)=>a+(x?x.b:0),0)+' von '+LEVEL.length*3+' Glühbirnen. Schaffst du mehr?';zaehlen('spiel/nurmalkurz-geteilt','Nur mal kurz geteilt');if(navigator.share)navigator.share({title:'Nur mal kurz',text,url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(text+' '+url).then(()=>{$('teilen').textContent='Text kopiert'},()=>{})};
 bereich.addEventListener('touchmove',e=>{if(offen)e.preventDefault()},{passive:false});bereich.addEventListener('contextmenu',e=>{if(offen)e.preventDefault()});
 addEventListener('resize',()=>{groesse();kamera(0,true)});groesse();start(0);lage='tafel';kamera(0,true);
 tafel('','',null,'Spielen',()=>start(0),0);
+if(pause){gezaehlt=true;$('teilen').textContent='Weiterlernen';vollbild(true);start(pause-1);cv.focus({preventScroll:true});melde('pause-bereit')}
 /* PRUEFSTELLE */requestAnimationFrame(bild);
 }
 })();
