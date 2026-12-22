@@ -196,8 +196,8 @@
   doc.querySelectorAll("[data-teilen]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var url = location.origin + location.pathname;
-      var alt = btn.textContent;
-      var done = function () { btn.textContent = "Link kopiert"; setTimeout(function () { btn.textContent = alt; }, 1600); };
+      var wort = btn.querySelector("span") || btn; /* nur das Wort tauschen, das Symbol bleibt */
+      var done = function () { wort.textContent = "Link kopiert"; setTimeout(function () { wort.textContent = "Weitergeben"; }, 1600); };
       if (navigator.share) { navigator.share({ title: doc.title, url: url }).catch(function () {}); return; }
       if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done, function () {}); }
     });

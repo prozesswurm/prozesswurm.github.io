@@ -22,7 +22,7 @@ Regeln seit 29.10.2026 (bitte einhalten):
   Sie steht damit groß auf der Startseite und auf „Für Teams“, alle Ausgaben mit Bild in der Übersicht.
 - Kopfzeile der Ausgabe: "bild" setzen (gleiches Titelbild). Daraus baut das Skript automatisch
   das Vorschaubild für LinkedIn (assets/og/…jpg, 1200 × 627). Dafür braucht es Node und Playwright.
-- {{teilen}} wird nicht mehr gebraucht (seit 13.12.2026): „Seite weitergeben“ steht klein in der Fußzeile.
+- {{teilen}} wird nicht mehr gebraucht (seit 13.12.2026): „Seite weitergeben“ ist ein Knopf in der Fußzeile.
 - Abschnitt 6 heißt auf der Website „6. Lied oder Kurzvideo der Woche“.
 - Handgriff der Woche als Text (Liste) im Kasten; eine Beispieltabelle als echte HTML-Tabelle
   (class="example-table" in div.table-wrap), nicht als Bild, damit sie vorlesbar ist.
@@ -83,6 +83,8 @@ ICON = {
     "farbe": ('<svg class="ic-auto" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>'
               '<svg class="ic-light" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
               '<svg class="ic-dark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>'),
+    "herz": '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>',
+    "teilen": '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 7.5l4-4 4 4M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
     "zurueck": '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
 }
 
@@ -265,40 +267,33 @@ def kopf(seite, p):
 
 
 def fuss(p):
-    """Fußzeile seit 16.12.2026 schlank: keine eigene Linkliste mehr, nur ein Weg zu „Entdecken“ (dort steht alles einmal)."""
+    """Fußzeile seit 22.12.2026: vier Knöpfe, Kanäle als Symbole, Pflichtangaben. Kein Werbetext, nichts, was schon im Menü oder auf der Startseite steht."""
     kanaele = "\n".join(
-        f'          <li><a href="{url}" rel="noopener" aria-label="{name}" title="{name}">{ICON[k]}</a></li>' for k, name, _, url in KANAELE
+        f'        <li><a href="{url}" rel="noopener" aria-label="{name}" title="{name}">{ICON[k]}</a></li>' for k, name, _, url in KANAELE
     )
     return f"""
 <footer class="site-footer">
   <div class="wrap footer-main">
-    <div class="footer-brand">
-      <strong>Prozesswurm</strong>
-      <p>Prozessmanagement, endlich verständlich.</p>
-      <p class="footer-fair">Kostenlos. Keine Cookies, keine Werbung, kein Google-Tracking.</p>
-      <p class="footer-kontakt"><a href="mailto:info@prozesswurm.de">info@prozesswurm.de</a> · <a href="{FEEDBACK}">Rückmeldung geben</a></p>
-      <p class="footer-entdecken"><a href="{p}entdecken/">Alles vom Prozesswurm entdecken {ICON["pfeil"]}</a></p>
+    <div class="footer-knoepfe">
+      <a class="footer-knopf" href="{p}ueber-uns/">{ICON["team"]}<span>Über uns</span></a>
+      <a class="footer-knopf" href="{p}freunde/">{ICON["herz"]}<span>Freunde</span></a>
+      <a class="footer-knopf" href="{FEEDBACK}">{ICON["brief"]}<span>Schreib mir</span></a>
+      <button type="button" class="footer-knopf" data-teilen>{ICON["teilen"]}<span aria-live="polite">Weitergeben</span></button>
     </div>
-    <div class="footer-follow">
-      <h2 id="fuss-kanaele">Folgen</h2>
-      <nav aria-labelledby="fuss-kanaele">
-        <ul class="social-row">
+    <nav aria-label="Prozesswurm auf anderen Kanälen">
+      <ul class="social-row">
 {kanaele}
-        </ul>
-      </nav>
-      <p class="footer-partner">Kooperationen: <a href="{p}freunde/">Freunde vom Prozesswurm</a></p>
-    </div>
+      </ul>
+    </nav>
   </div>
   <div class="footer-bottom">
     <div class="wrap">
-      <p>© 2026 Prozesswurm · Figuren, Lieder und Texte geschützt · Bilder mit KI erstellt</p>
       <nav class="footer-legal" aria-label="Rechtliches">
         <a href="{p}impressum/">Impressum</a>
         <a href="{p}datenschutz/">Datenschutz</a>
         <a href="{p}barrierefreiheit/">Barrierefreiheit</a>
-        <a href="{p}ueber-uns/">Über uns</a>
-        <button type="button" class="footer-teilen" data-teilen>Seite weitergeben</button>
       </nav>
+      <p>© 2026 Prozesswurm · Bilder mit KI erstellt</p>
     </div>
   </div>
 </footer>
@@ -550,7 +545,7 @@ def baustein_neueste_kachel(p, seite=None):
 
 
 def baustein_teilen(p, seite=None):
-    """Seit 13.12.2026 leer: „Seite weitergeben“ steht klein in der Fußzeile jeder Seite (Wunsch: weniger Knöpfe).
+    """Seit 13.12.2026 leer: „Seite weitergeben“ ist ein Knopf in der Fußzeile jeder Seite (Wunsch: weniger Knöpfe).
     Der Platzhalter {{teilen}} bricht den Bau nicht ab, erzeugt aber nichts mehr."""
     return ""
 

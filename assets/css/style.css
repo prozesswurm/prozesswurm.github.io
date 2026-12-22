@@ -331,36 +331,30 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .not-found img { width: 120px; }
 .not-found .prob-mini { margin-top: 8px; }
 
-/* Fußzeile */
+/* Fußzeile seit 22.12.2026: vier Knöpfe, Kanäle, Pflichtangaben */
 .site-footer { margin-top: 40px; background: var(--surface); border-top: 1px solid var(--line); }
-.footer-main { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; padding-block: 48px 40px; align-items: start; }
-.footer-brand { display: flex; flex-direction: column; gap: 6px; }
-.footer-brand strong { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; }
-.site-footer p, .site-footer li { font-size: 0.98rem; color: var(--muted); }
-.footer-brand > p:first-of-type { color: var(--fg-soft); font-size: 1.05rem; }
-.footer-fair { font-size: 0.9rem !important; }
-.footer-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-.footer-btn { min-height: 44px; padding: 0 16px; font-size: 0.95rem; border-radius: 12px; }
-.footer-btn svg { width: 18px; height: 18px; }
-.site-footer h2 { font-family: var(--font-body); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.footer-main { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 32px; padding-block: 28px; }
+.footer-knoepfe { display: flex; flex-wrap: wrap; gap: 10px; }
+.footer-knopf { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: inherit; font-size: 1rem; font-weight: 700; text-decoration: none; cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease; }
+.footer-knopf:hover { border-color: var(--worm); background: var(--worm-soft); color: var(--fg); }
+.footer-knopf svg { width: 20px; height: 20px; flex: none; color: var(--worm); }
 .site-footer ul { list-style: none; margin: 0; padding: 0; }
 .social-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .social-row a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--worm-soft); color: var(--worm); text-decoration: none; transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease; }
 .social-row a:hover { background: var(--worm); color: var(--on-worm); transform: translateY(-1px); }
 .social-row svg { width: 20px; height: 20px; }
-.footer-partner { margin-top: 18px; font-size: 0.9rem !important; }
-.footer-partner a { color: var(--fg); font-weight: 700; }
 .footer-bottom { border-top: 1px solid var(--line); }
-.footer-bottom .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; padding-block: 16px; }
-.footer-bottom p { font-size: 0.85rem; margin: 0; }
-.footer-legal { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-right: auto; }
-.footer-legal a { font-size: 0.85rem; color: var(--muted); text-decoration: none; }
+.footer-bottom .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 20px; padding-block: 8px; }
+.footer-bottom p { font-size: 0.85rem; margin: 0; color: var(--muted); }
+.footer-legal { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.footer-legal a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9rem; color: var(--muted); text-decoration: none; }
 .footer-legal a:hover { color: var(--fg); text-decoration: underline; }
-@media (max-width: 56rem) { .footer-main { grid-template-columns: 1fr; } }
 @media (max-width: 40rem) {
-  .footer-main { grid-template-columns: 1fr; gap: 28px; padding-block: 36px 28px; }
-  .footer-actions .footer-btn { flex: 1 1 100%; }
-  .footer-bottom .wrap { flex-direction: column; align-items: flex-start; }
+  .footer-main { flex-direction: column; align-items: stretch; padding-block: 24px; }
+  .footer-knoepfe { display: grid; grid-template-columns: 1fr 1fr; }
+  .footer-knopf { padding: 0 14px; }
+  .social-row, .footer-legal { justify-content: center; }
+  .footer-bottom .wrap { flex-direction: column; padding-bottom: 16px; }
 }
 .theme-switch { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--sunk); }
 .theme-switch button { min-height: 36px; padding: 0 12px; border-radius: 9px; border: none; background: transparent; color: var(--fg); font: inherit; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
@@ -772,11 +766,8 @@ html.spiel-offen, html.spiel-offen body { overflow: hidden; overscroll-behavior:
 .vorlagen-gruppe { font-size: 1.15rem; margin: 28px 0 0; }
 
 /* Aufgeräumt 13.12.2026: weniger Knöpfe, ruhigere Fußzeile, kompakte Ausgabenliste */
-.footer-kontakt { margin-top: 10px; font-size: 0.98rem; }
-.footer-kontakt a { color: var(--fg); font-weight: 700; }
-.footer-teilen, .text-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.footer-teilen { font-size: 0.85rem; min-height: 24px; }
-.footer-teilen:hover, .text-btn:hover { color: var(--fg); }
+.text-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.text-btn:hover { color: var(--fg); }
 .text-btn { font-size: 0.95rem; font-weight: 600; min-height: 44px; color: var(--fg-soft); }
 .ent-liste { margin-top: 18px; color: var(--fg-soft); }
 @media (max-width: 520px) {
@@ -812,10 +803,6 @@ html.spiel-offen, html.spiel-offen body { overflow: hidden; overscroll-behavior:
 .ent-marke { justify-self: start; padding: 1px 8px; border-radius: 999px; background: #86E294; color: #0E2A14; font-style: normal; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
 .ent-marke-lila { background: var(--kuddel); color: #FFFFFF; }
 @media (prefers-reduced-motion: reduce) { .ent { transition: none; } }
-.footer-entdecken { margin-top: 6px; }
-.footer-entdecken a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--worm-strong); font-weight: 700; text-decoration: none; }
-.footer-entdecken a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.footer-entdecken svg { width: 18px; height: 18px; }
 
 /* Teampakete (seit 16.12.2026): Kacheln auf /fuer-teams/ und Paketseiten fuer-teams/<id>/ */
 .paket-kacheln { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
