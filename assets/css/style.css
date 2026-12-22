@@ -1211,3 +1211,12 @@ html.spiel-offen, html.spiel-offen body { overflow: hidden; overscroll-behavior:
   .article .nk #nk-level { font-size: 1rem; } #nk-punkte { margin: 0; }
   #nk-wahl { flex-direction: column; gap: 4px; } #nk-wahl button { min-height: 0; max-width: none; } .nk-knopf { order: -1; padding: 0; min-height: 44px; }
 }
+
+/* Die Helfer im Bau (Über uns): KI-Agenten, immer mit Schild */
+.helfer { list-style: none; margin: 26px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: 24px 16px; }
+.helfer li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
+.helfer svg { width: 104px; height: 104px; }
+.helfer-schild { margin-top: -14px; margin-bottom: 6px; padding: 3px 10px; border-radius: 999px; background: var(--band); color: var(--band-fg); font-size: 0.85rem; font-weight: 700; line-height: 1.3; position: relative; }
+.helfer b { font-family: var(--font-display); font-size: 1.15rem; }
+.helfer i { font-style: normal; color: var(--worm); font-weight: 700; font-size: 0.95rem; }
+.helfer li > span:last-child { color: var(--fg-soft); font-size: 0.98rem; line-height: 1.4; }
