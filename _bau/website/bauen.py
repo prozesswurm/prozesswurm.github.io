@@ -15,7 +15,8 @@ Optional "seitentitel": kürzerer Titel nur fürs Suchergebnis (<title>, og:titl
 Regeln seit 29.10.2026 (bitte einhalten):
 - ausgaben.json: jeder Eintrag hat zusätzlich "stichwort" (ein, zwei Wörter, z. B. "Zuständigkeit")
   und "bild" (Titelbild, z. B. "assets/img/mw-JJJJ-MM-TT-titel.webp"). Die neueste Ausgabe erscheint
-  damit groß auf der Startseite und auf „Für Teams“, alle Ausgaben mit Bild in der Übersicht.
+  und "themen" (Liste, ein bis zwei aus MW_THEMEN: ki, zustaendig, zeit, ablauf, team) für den Filter.
+  Sie steht damit groß auf der Startseite und auf „Für Teams“, alle Ausgaben mit Bild in der Übersicht.
 - Kopfzeile der Ausgabe: "bild" setzen (gleiches Titelbild). Daraus baut das Skript automatisch
   das Vorschaubild für LinkedIn (assets/og/…jpg, 1200 × 627). Dafür braucht es Node und Playwright.
 - {{teilen}} wird nicht mehr gebraucht (seit 13.12.2026): „Seite weitergeben“ steht klein in der Fußzeile.
@@ -476,17 +477,40 @@ def ausgabe_bild(p, a, klasse, laden="lazy"):
             f'<span class="ai-note">Mit KI erstellt</span></figure>')
 
 
+# Themen zum Filtern auf der Montags-Wurm-Seite (seit 22.12.2026). Höchstens sechs, damit es übersichtlich bleibt.
+MW_THEMEN = [("ki", "KI im Alltag"), ("zustaendig", "Wer ist zuständig?"), ("zeit", "Zeit und Ruhe"),
+             ("ablauf", "Abläufe ändern"), ("team", "Lernen und Team")]
+
+
+def ausgaben_filter(liste):
+    """Knöpfe zum Filtern. Sichtbar erst mit JavaScript, ohne bleibt die ganze Liste stehen."""
+    erlaubt = {k for k, _ in MW_THEMEN}
+    for a in liste:
+        if not a.get("themen") or set(a["themen"]) - erlaubt:
+            raise SystemExit(f'ausgaben.json: "{a["pfad"]}" braucht "themen" aus {sorted(erlaubt)}')
+    knopf = lambda art, wert, name, an: f'<button type="button" class="chip" data-{art}="{wert}" aria-pressed="{an}">{name}</button>'
+    zeile = knopf("thema", "", "Alle", "true") + "".join(
+        knopf("thema", k, e(n), "false") for k, n in MW_THEMEN if any(k in a["themen"] for a in liste))
+    aus = f'<div class="chips" role="group" aria-label="Nach Thema filtern">{zeile}</div>'
+    jahre = sorted({a["pfad"][-4:] for a in liste}, reverse=True)
+    if len(jahre) > 1:  # Jahre erscheinen von selbst, sobald es Ausgaben aus zwei Jahren gibt
+        aus += ('<div class="chips" role="group" aria-label="Nach Jahr filtern">' + knopf("jahr", "", "Alle Jahre", "true")
+                + "".join(knopf("jahr", j, j, "false") for j in jahre) + "</div>")
+    return f'<div class="mw-filter" id="mw-filter" hidden>{aus}<p class="visually-hidden" id="mw-anzahl" aria-live="polite"></p></div>\n'
+
+
 def baustein_ausgaben(p, seite=None):
     out = []
     for i, a in enumerate(daten("ausgaben.json")):
         neu = '<span class="pill">Neu</span>' if i == 0 else ""
         stich = f'<span class="tag">{e(a["stichwort"])}</span>' if a.get("stichwort") else ""
         out.append(
-            f'<li><a class="issue-card" href="{p}montags-wurm/{a["pfad"]}/">{ausgabe_bild(p, a, "issue-img")}'
+            f'<li data-themen="{" ".join(a["themen"])}" data-jahr="{a["pfad"][-4:]}"><a class="issue-card" href="{p}montags-wurm/{a["pfad"]}/">{ausgabe_bild(p, a, "issue-img")}'
             f'<span class="issue-body"><span class="issue-date">{e(a["datum"])} {neu}{stich}</span>'
             f'<b>{e(a["titel"])}</b><small>{e(a["teaser"])}</small></span></a></li>'
         )
-    return '<ul class="issue-list">\n' + "\n".join(out) + "\n</ul>"
+    return (ausgaben_filter(daten("ausgaben.json")) + '<ul class="issue-list" id="mw-liste">\n' + "\n".join(out) + "\n</ul>"
+            + '\n<button type="button" class="button button-secondary" id="mw-mehr" hidden>Ältere Ausgaben zeigen</button>')
 
 
 def baustein_neueste(p, seite=None):

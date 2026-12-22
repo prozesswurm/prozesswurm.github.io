@@ -32,3 +32,7 @@ Warteliste der nächsten Vorlagen: Projekt-Dokument claude/Prozesswurm_Methodenk
 ## Sonderausgaben (seit 24.12.2026)
 Muster: ausgabe-2026-12-24 (Weihnachten, Donnerstag). In inhalt.py WOCHENTAG und KOPF_ALT setzen, Abschnitte mit nr=None (ohne Nummer),
 ZITAT = None, wenn kein Zitat vorkommt. Kopfbild: tpl/kopf-weihnachten.html (als kopf.jpg speichern). Ein Bild wird antippbar, wenn als fünftes Feld ein Link steht.
+
+## Themenfilter auf der Montags-Wurm-Seite (seit 22.12.2026)
+Jeder Eintrag in ausgaben.json braucht "themen": ein bis zwei aus ki, zustaendig, zeit, ablauf, team (Namen in MW_THEMEN in bauen.py).
+Fehlt das Feld, bricht bauen.py mit einem Hinweis ab. Das Jahr zum Filtern erscheint von selbst, sobald es Ausgaben aus zwei Jahren gibt.
