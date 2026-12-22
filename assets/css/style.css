@@ -1220,3 +1220,11 @@ html.spiel-offen, html.spiel-offen body { overflow: hidden; overscroll-behavior:
 .helfer b { font-family: var(--font-display); font-size: 1.15rem; }
 .helfer i { font-style: normal; color: var(--worm); font-weight: 700; font-size: 0.95rem; }
 .helfer li > span:last-child { color: var(--fg-soft); font-size: 0.98rem; line-height: 1.4; }
+
+/* Entdecken: breite Kachel mit den beiden Originalfiguren, führt zu Über uns */
+@media (min-width: 760px) { .article .entdecken .ent-breit { grid-column: 1 / -1; } }
+.ent-figuren { background: var(--worm-soft); border-color: transparent; padding-block: 8px 0; overflow: hidden; }
+.ent-duo { flex: none; display: flex; align-items: flex-end; align-self: flex-end; gap: 2px; }
+.article .ent-duo img { display: block; width: auto; height: 92px; margin: 0; border-radius: 0; }
+.article .ent-duo img + img { height: 104px; }
+@media (min-width: 760px) { .article .ent-duo img { height: 116px; } .article .ent-duo img + img { height: 128px; } .ent-duo { gap: 14px; padding-right: 24px; } }
