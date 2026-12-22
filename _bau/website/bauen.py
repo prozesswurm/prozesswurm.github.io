@@ -794,7 +794,7 @@ def paket_seiten():
         if lesen:
             bloecke.append('<div class="paket-block"><h2 class="h2-small">Zum Nachlesen und Hören</h2><ul class="prob-list">\n'
                            + "\n".join(lesen) + "\n</ul></div>")
-        partner = ('\n<section class="section-tight" aria-labelledby="partner-' + x["partner"] + '"><div class="wrap">{{partner:' + x["partner"] + '}}</div></section>'
+        partner = ('\n<section class="section-tight" aria-labelledby="partner-' + x["partner"] + '"><div class="wrap"><p class="muted">Werbung in Freundschaft: gegenseitige Verlinkung, ohne Geld</p>{{partner:' + x["partner"] + '}}</div></section>'
                    if x.get("partner") else "")
 
         inhalt = f"""<section class="page-head">

@@ -15,11 +15,17 @@
   var settings = {};
   try { settings = JSON.parse((tag && tag.getAttribute("data-goatcounter-settings")) || "{}"); } catch (e) { settings = {}; }
 
+  /* „Nicht verfolgen“ (Do Not Track) oder „Global Privacy Control“ im Browser gilt als Widerspruch: dann wird nicht gezählt. */
+  function nichtVerfolgen() {
+    try { return navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" || window.doNotTrack === "1"; } catch (e) { return false; }
+  }
+
   function erlaubt() {
     if (!endpoint || !/^https:\/\/[a-z0-9-]+\.goatcounter\.com\/count$/.test(endpoint)) return false;
     if (!/(^|\.)prozesswurm\.de$/.test(location.hostname)) return false;   // keine Zählung in Vorschau und Tests
     if (window.top !== window.self) return false;                           // nicht in fremden Rahmen
     if (document.visibilityState === "prerender") return false;
+    if (nichtVerfolgen()) return false;                                      // Widerspruch per Browser-Einstellung
     return true;
   }
 

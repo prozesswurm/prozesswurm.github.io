@@ -108,7 +108,7 @@ const terminWoche = () => !!S.termin.d && diffDays(S.termin.d, today()) < 7;
 function deutscheStimme() {
   if (!('speechSynthesis' in window)) return null;
   const vs = speechSynthesis.getVoices().filter(v => /^de[-_]/i.test(v.lang)); if (!vs.length) return null;
-  return vs.find(v => /Anna|Petra|Helena|Google Deutsch/.test(v.name)) || vs.find(v => v.localService) || vs[0];
+  return vs.find(v => v.localService && /Anna|Petra|Helena/.test(v.name)) || vs.find(v => v.localService) || vs[0];
 }
 function sprichDe(text, btn) {
   return new Promise(res => {
@@ -187,7 +187,7 @@ async function aufnahmeToggle(btn) {
   } catch (e) { if (box) box.innerHTML = '<p class="muted">Das Mikrofon ist nicht freigegeben. Du kannst es in den Einstellungen deines Browsers erlauben.</p>'; }
 }
 function feedbackLink(mitBericht) {
-  const body = 'Das hilft mir:\n\nDas fehlt mir:\n\nHier hakt es:\n\nIch habe Legasthenie oder Dysgrammatismus (ja, nein, weiß nicht):\n' + (mitBericht ? '\n\n' + bericht() : '');
+  const body = 'Das hilft mir:\n\nDas fehlt mir:\n\nHier hakt es:\n\n' + (mitBericht ? '\n\n' + bericht() : '');
   return `mailto:${FEEDBACK_MAIL}?subject=${encodeURIComponent('Feedback Sprachwerkstatt')}&body=${encodeURIComponent(body)}`;
 }
 const PL = new Audio(); PL.preload = 'auto'; PL.setAttribute('playsinline', '');
@@ -236,7 +236,9 @@ function englischeStimme() {
   if (!('speechSynthesis' in window)) return null;
   const vs = speechSynthesis.getVoices().filter(v => /^en[-_]/i.test(v.lang)); if (!vs.length) return null;
   const gut = ['Samantha', 'Karen', 'Serena', 'Moira', 'Google UK English Female', 'Google US English', 'Daniel'];
-  for (const n of gut) { const v = vs.find(x => x.name.indexOf(n) === 0); if (v) return v; }
+  /* Zuerst Stimmen auf dem Gerät: eigene Sätze gehen dann an keinen fremden Dienst */
+  const lokal = vs.filter(v => v.localService);
+  for (const liste of [lokal, lokal.length ? [] : vs]) for (const n of gut) { const v = liste.find(x => x.name.indexOf(n) === 0); if (v) return v; }
   return vs.find(v => /^en[-_]GB/i.test(v.lang) && v.localService) || vs.find(v => v.localService) || vs[0];
 }
 try { if ('speechSynthesis' in window) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices(); } } catch (e) { }
@@ -475,7 +477,7 @@ function erinKarte(kurz, innen) {
 function feedbackKarte() {
   return `<section class="card gruen"><h3>Sag uns, wie es läuft</h3><p>Die Sprachwerkstatt ist ein Testpilot. Jede Rückmeldung macht sie besser. Was hilft dir, was fehlt, wo hakt es?</p>
   <a class="btn full fb" href="${feedbackLink(true)}">Feedback schreiben</a>
-  <p class="muted mb0 mt8">Öffnet dein E-Mail-Programm, dein Pilotbericht ist schon drin. Adresse: ${FEEDBACK_MAIL}</p></section>`;
+  <p class="muted mb0 mt8">Öffnet dein E-Mail-Programm, dein Pilotbericht ist schon drin. Bitte keine Diagnosen oder Gesundheitsangaben hineinschreiben. Adresse: ${FEEDBACK_MAIL}</p></section>`;
 }
 
 function vHilfe() {
@@ -534,7 +536,7 @@ function vHilfe() {
   ${faq('Was sind Ruhetage?', 'Pro Woche darfst du zwei Tage auslassen, ohne dass deine Serie reißt. Lernen soll nicht stressen.')}
   ${faq('Wie werde ich ans Üben erinnert?', 'Unter Mein Stand, Tägliche Erinnerung, wählst du eine Uhrzeit. Dein Handy legt dann einen Kalendertermin an, der sich jeden Tag wiederholt und dich mit einem Hinweis erinnert. Dafür brauchst du kein Konto und keine Cookies. Abstellen: den Termin im Kalender löschen.')}
   ${faq('Wo liegen meine Daten?', WEB ? 'Nur in diesem Browser auf deinem Gerät. Es gibt kein Konto, nichts geht an uns. Unter Mein Stand, Sicherung, kannst du alles kopieren und wieder einspielen.' : 'Wenn du in Claude angemeldet bist, in deinem privaten Bereich dieser Seite. Den sieht niemand sonst. Sonst nur in diesem Browser.')}
-  ${WEB ? faq('Was passiert bei „Sprich und prüfe“?', 'Dafür nutzt die Sprachwerkstatt die Spracherkennung deines Browsers. Je nach Gerät schickt dein Browser deine Stimme dafür an Apple oder Google. Das passiert nur, wenn du die Funktion antippst und einmal zustimmst.') : ''}
+  ${WEB ? faq('Was passiert bei „Sprich und prüfe“?', 'Dafür nutzt die Sprachwerkstatt die Spracherkennung deines Browsers. Je nach Gerät schickt dein Browser deine Stimme dafür an Apple oder Google. Das passiert nur, wenn du die Funktion antippst und einmal zustimmst. Ausschalten kannst du es jederzeit in den Einstellungen.') : ''}
   ${faq('Darf ich Firmeninhalte eintragen?', 'Lieber nicht. Schreib in Notizen und eigene Sätze nur allgemeine Dinge, keine Namen, Zahlen oder internen Themen. Auch der Ratgeber des Bundesverbands Legasthenie warnt davor, sensible Daten in KI-Werkzeuge einzugeben, solange der Datenschutz nicht geklärt ist.')}
   ${faq('Warum genau so üben?', 'Kurz und jeden Tag, mit Wiederholungen in wachsenden Abständen, und mit Hören, Sprechen und Sehen zugleich. Genau das empfiehlt der Ratgeber des Bundesverbands Legasthenie für Erwachsene (Seite 38). Die Sprachwerkstatt überträgt es aufs Englischsprechen.')}
   ${faq('Ersetzt das eine Lerntherapie?', 'Nein. Die Sprachwerkstatt ist ein Übungswerkzeug und ein Testpilot. Beratung für Erwachsene mit Legasthenie gibt es beim Bundesverband Legasthenie und Dyskalkulie (bvl-legasthenie.de).')}
@@ -1366,6 +1368,7 @@ function setSheetUi() {
   <label class="f">Stimme</label>${seg('voice', [['buttery', 'Stimme 1'], ['airy', 'Stimme 2'], ['glassy', 'Stimme 3'], ['rounded', 'Stimme 4']])}
   <button data-say="Good morning, everyone. Thanks for joining." class="btn sec mt8">${ico('play')}Stimme testen</button>
   <label class="f">Darstellung</label>${seg('theme', [['', 'Automatisch'], ['light', 'Hell'], ['dark', 'Dunkel']])}
+  ${DICT && DICT.web ? `<label class="f">Spracherkennung bei „Sprich und prüfe“ <small class="muted">(deine Stimme geht dabei an den Hersteller deines Browsers)</small></label>${seg('sr', [['ja', 'Erlaubt'], ['nein', 'Nicht erlaubt']])}` : ''}
   <p class="muted mt16">Tipp: Die Farben haben immer dieselbe Bedeutung. Mehr dazu unter <a href="#hilfe" data-act="zu-hilfe">Hilfe</a>.</p>`, 'Einstellungen');
 }
 function sucheSheet() {
@@ -1523,7 +1526,7 @@ document.addEventListener('click', async ev => {
     case 'pruef': {
       const s = byId(a.dataset.id), out = $('#pruef', sheet); if (!out) break;
       if (curDict) { try { await DICT.stop(); } catch (e) { } break; }
-      if (DICT && DICT.web && S.set.sr !== 'ja') { out.innerHTML = `<div class="warn mt8">Für „Sprich und prüfe“ nutzt die Sprachwerkstatt die Spracherkennung deines Browsers. Je nach Gerät schickt dein Browser deine Stimme dafür an Apple oder Google. <div class="row mt8"><button class="btn" data-act="sr-ok">Einverstanden, starten</button></div></div>`; break; }
+      if (DICT && DICT.web && S.set.sr !== 'ja') { out.innerHTML = `<div class="warn mt8">Für „Sprich und prüfe“ nutzt die Sprachwerkstatt die Spracherkennung deines Browsers. Je nach Gerät schickt dein Browser deine Stimme dafür an Apple oder Google, auch in die USA. Ausschalten kannst du das jederzeit in den Einstellungen. <a href="../datenschutz/#sprachwerkstatt" target="_blank" rel="noopener">Datenschutz</a> <div class="row mt8"><button class="btn" data-act="sr-ok">Einverstanden, starten</button></div></div>`; break; }
       knopf(a, 'x', 'Stopp'); out.innerHTML = '<p class="muted">Sprich jetzt den Satz.</p>';
       const show = (txt, fertig) => { const v = vergleich(enOf(s), txt); out.innerHTML = `<div class="worte" lang="en">${v.z.map((w, i) => `<span class="${v.marks[i] ? 'ok' : ''}">${esc(w)}</span>`).join('')}</div>${fertig ? `<p><b>${v.ok} von ${v.z.length} Wörtern erkannt.</b> ${v.ok === v.z.length ? 'Klasse.' : 'Hör dir den Satz noch mal an und versuch es wieder.'} <small class="muted">Die Erkennung ist nicht perfekt.</small></p>` : `<p class="muted">${esc(txt)}</p>`}`; };
       const ok = dictStart(t => show(t, false), (fin, err) => { knopf(a, 'check', 'Prüfen'); if (err === 'not_granted') out.innerHTML = '<p class="muted">Das Mikrofon ist nicht freigegeben. Nimm dich stattdessen auf.</p>'; else if (!fin) out.innerHTML = `<p class="muted">Ich habe nichts gehört. Tipp noch mal und sprich gleich danach los.${IOS ? ' Auf dem iPhone muss die Diktierfunktion an sein: Einstellungen, Allgemein, Tastatur, Diktierfunktion.' : ''}</p>`; else show(fin, true); });

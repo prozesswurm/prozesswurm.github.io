@@ -88,7 +88,7 @@ ABSCHNITTE = [
  ]),
  dict(nr=5, name="Aus der Lernwerkstatt", headline="Wissen häppchenweise lernen", blocks=[
   ("img", "lernwerkstatt.jpg", "Drei Bildschirme der Lernwerkstatt-App zur Lektion: Start, Zum Merken, Frage.", None),
-  ("p", "Zur Lern-Viertelstunde passt die Lektion <b>„Wissen häppchenweise lernen: der Babbel-Effekt“</b> aus Stufe A1. Dauer: sechs Minuten. Ein kleiner Auszug:"),
+  ("p", "Zur Lern-Viertelstunde passt die Lektion <b>„Wissen häppchenweise lernen“</b> aus Stufe A1. Dauer: sechs Minuten. Ein kleiner Auszug:"),
   ("box", "Zum Merken", "Kleine Häppchen, regelmäßig wiederholt, bleiben besser hängen als viel Stoff auf einmal."),
   ("box", "Mini-Übung", "Schreib eine Sache aus deinem Job auf, die du selten brauchst und jedes Mal wieder nachschlagen musst. Notiere, wie du dich alle paar Wochen kurz daran erinnern könntest."),
   ("box", "Teste dich", "Was machen Sprachlern-Apps laut Lektion anders als eine lange Schulung? Die Auflösung steht in der Lektion."),
