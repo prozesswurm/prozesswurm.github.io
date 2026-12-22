@@ -210,8 +210,8 @@ def kopf(seite, p):
         f'<link rel="stylesheet" href="{p}assets/css/style.css?v={STAND["css"]}">',
         f'<script src="{p}assets/js/theme.js?v={STAND["theme"]}"></script>',
     ] + ([f'<script src="{p}assets/js/weiche.js"></script>'] if seite.get("weiche") else []) + (
-        # Seiteneigenes Skript (z. B. das Spiel): "skript": "spiel.js" in der Kopfzeile, Datei liegt in assets/js/
-        [f'<script src="{p}assets/js/{seite["skript"]}?v={_stand("assets/js/" + seite["skript"])}" defer></script>'] if seite.get("skript") else []) + [
+        # Seiteneigenes Skript (z. B. das Spiel): "skript": "spiel.js" in der Kopfzeile (mehrere mit Leerzeichen), Datei liegt in assets/js/
+        [f'<script src="{p}assets/js/{s}?v={_stand("assets/js/" + s)}" defer></script>' for s in seite["skript"].split()] if seite.get("skript") else []) + [
         f'<script src="{p}assets/js/main.js?v={STAND["main"]}" defer></script>',
         '<script type="speculationrules">',
         # Regel über CSS-Auswahl statt Adressmuster: Google las "/*" sonst als Links und meldete 404.

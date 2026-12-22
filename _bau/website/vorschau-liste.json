@@ -186,6 +186,12 @@
   "bild": "assets/img/spiel-huepfen.webp"
  },
  {
+  "datei": "spiel-nur-mal-kurz",
+  "titel": "Er will nur mal kurz ein Formular abgeben",
+  "oben": "Wurfspiel vom Prozesswurm",
+  "bild": "assets/img/spiel-nurmalkurz-hoch.webp"
+ },
+ {
   "datei": "auftragsklaerung",
   "titel": "„Mach mal schnell“? Mit dem Auftragszettel weißt du, was gemeint ist",
   "oben": "Vorlage zum Ausdrucken",

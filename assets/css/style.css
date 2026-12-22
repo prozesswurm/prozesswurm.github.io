@@ -1165,3 +1165,49 @@ html.spiel-offen, html.spiel-offen body { overflow: hidden; overscroll-behavior:
 .mw-filter { display: grid; gap: 8px; margin: 12px 0 16px; }
 .mw-filter .chip { min-height: 44px; }
 .mw-filter .muted { margin: 4px 0 0; }
+
+/* ---------- Wurfspiel „Nur mal kurz“ (seit 22.12.2026), eigene Farben in hell und dunkel ---------- */
+@media (min-width: 1000px) { .article .spiele { grid-template-columns: repeat(3, 1fr); } }
+.nk { margin: 18px 0 24px; color: #FFFFFF; -webkit-user-select: none; user-select: none; }
+.nk-kopf, .nk-fuss { display: none; }
+.nk-buehne { position: relative; width: 100%; aspect-ratio: 5 / 4; }
+@media (min-width: 640px) { .nk-buehne { aspect-ratio: 16 / 10; } }
+.nk-buehne canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border-radius: 16px; }
+.nk-tafel { position: absolute; inset: 0; margin: auto; width: min(calc(100% - 28px), 390px); height: fit-content; padding: 20px 18px; border-radius: 16px; background: #FFF6DC; color: #183F4C; text-align: center; box-shadow: 0 12px 34px rgba(10, 35, 45, 0.45); }
+.article .nk .nk-tafel h2 { margin: 0; font-size: 1.75rem; line-height: 1.05; color: #183F4C; }
+.article .nk .nk-tafel p { margin: 8px 0 0; font-size: 1rem; line-height: 1.4; color: #183F4C; }
+.nk-tafel .spiel-knoepfe { margin-top: 16px; }
+.button.nk-los, .button.nk-los:hover { background: #C5402F; color: #FFFFFF; }
+.nk-tafel .button-secondary { background: #FFFFFF; color: #183F4C; border-color: #183F4C; }
+.nk:not(.vollbild) .nk-tafel { padding: 0; background: none; box-shadow: none; }
+.nk:not(.vollbild) .nk-tafel > :not(.spiel-knoepfe) { display: none; }
+.nk:not(.vollbild) .nk-los { padding-inline: 44px; font-size: 1.25rem; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); }
+#nk-birnen { display: flex; justify-content: center; gap: 12px; margin: 14px 0 6px; }
+#nk-birnen i { width: 32px; height: 32px; border-radius: 50%; background: #FFC93C; box-shadow: 0 0 0 6px rgba(255, 201, 60, 0.3); }
+#nk-birnen i.aus { background: #DDD3B4; box-shadow: none; }
+.nk.vollbild { position: fixed; inset: 0; z-index: 1000; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); background: #183F4C; overflow: hidden; touch-action: none; }
+.nk.vollbild .nk-kopf, .nk.vollbild .nk-fuss { display: flex; align-items: center; gap: 8px; width: min(100%, 1100px); }
+.nk.vollbild .nk-buehne { width: min(100%, 1100px); aspect-ratio: auto; height: min(calc(100dvh - 150px), 108vw, 680px); }
+.nk.vollbild canvas { touch-action: none; outline-offset: -4px; }
+.nk-kopf > div { min-width: 0; }
+.article .nk #nk-level { margin: 0; font: 800 1.15rem/1.1 var(--font-display); color: #FFFFFF; text-wrap: balance; }
+#nk-anlaeufe { display: flex; gap: 5px; margin-top: 5px; }
+#nk-anlaeufe i { width: 13px; height: 13px; border-radius: 50%; background: #E57FAD; }
+#nk-anlaeufe i.weg { background: none; box-shadow: inset 0 0 0 2px #5B8B9A; }
+#nk-punkte { margin-left: auto; font: 800 1.45rem/1 var(--font-display); color: #FFD75A; }
+.nk .spiel-klein { background: #2B6171; border-color: #2B6171; color: #FFFFFF; }
+#nk-wahl { display: flex; gap: 7px; flex: 1; }
+#nk-wahl button, .nk-knopf { min-height: 46px; padding: 0 14px; border: 0; border-radius: 10px; background: #2B6171; color: #FFFFFF; font: 700 1rem var(--font-body); cursor: pointer; }
+#nk-wahl button { flex: 1; max-width: 64px; padding: 0; line-height: 1.05; }
+#nk-wahl button small { display: block; height: 12px; font-size: 0.7rem; color: #FFD75A; }
+#nk-wahl button[aria-current] { background: #C5402F; }
+#nk-wahl button:disabled { opacity: 0.45; cursor: default; }
+.nk :focus-visible { outline-color: #FFD75A; }
+@media (max-height: 480px) and (orientation: landscape) {
+  .nk.vollbild { flex-direction: row; gap: 6px; padding: 6px max(6px, env(safe-area-inset-right)) 6px max(6px, env(safe-area-inset-left)); }
+  .nk.vollbild .nk-kopf, .nk.vollbild .nk-fuss { width: auto; flex-direction: column; align-items: stretch; align-self: stretch; }
+  .nk.vollbild .nk-kopf { width: 104px; } .nk.vollbild .nk-fuss { width: 60px; }
+  .nk.vollbild .nk-buehne { flex: 1; width: auto; height: 100%; }
+  .article .nk #nk-level { font-size: 1rem; } #nk-punkte { margin: 0; }
+  #nk-wahl { flex-direction: column; gap: 4px; } #nk-wahl button { min-height: 0; max-width: none; } .nk-knopf { order: -1; padding: 0; min-height: 44px; }
+}
