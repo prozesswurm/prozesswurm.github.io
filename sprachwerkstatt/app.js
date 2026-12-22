@@ -343,19 +343,21 @@ function vLernen() {
     hero = `<section class="hero fertig"><div class="hero-top"><span class="hero-eyebrow">Dein Plan für heute</span><span class="plan-z">${fertigN} von ${st.length}</span></div>
       <img src="../lernwerkstatt/wurm-full.png" alt="Der Prozesswurm freut sich" width="840" height="764" class="hero-wurm">
       <h2>Fertig für heute</h2><p>${warte ? 'Der Kurz-Check meldet sich in ein paar Minuten.' : next && wackelN() >= WACKEL_MAX && !LEKTIONEN.some(l => S.lekt[l.id] === today()) ? `Heute ohne neue Lektion. Erst sollen deine ${wackelN()} wackeligen Sätze fester werden. Weniger Neues, mehr bleibt hängen.` : 'Stark. Morgen geht es weiter.'}</p>
-      ${missionHtml()}
-      ${next && !warte ? `<button class="hero-link" data-act="lektion" data-l="${next.id}">Lust auf mehr? Nächste Lektion</button>` : ''}</section>`;
+      ${missionHtml()}</section>`;
   }
-  return hero + schatzHtml() + wegHtml();
+  return hero + wegHtml(!jetzt) + schatzHtml();
 }
-function wegHtml() {
-  const next = nextLektion(), e = next ? next.e : 8, et = ETAPPEN[e - 1], ls = LEKTIONEN.filter(l => l.e === e), dn = ls.filter(l => lDone(l.id)).length;
-  return `<button class="schatz weg" data-act="etappen" aria-label="Etappe ${e} von 8: ${esc(et.title)}, ${dn} von ${ls.length} Lektionen. Alle Etappen ansehen."><span class="schatz-k gruen">${e}</span><span class="schatz-t"><b>${esc(et.title)}</b><small>Etappe ${e} von 8 · ${dn} von ${ls.length} Lektionen</small><span class="bar wbar"><i data-w="${Math.round(dn / ls.length * 100)}"></i></span></span><i class="chev"></i></button>`;
+/* Weg zu den Lektionen: vier runde Knöpfe (Haken, Start, Zahl) und ein klarer Knopf zu allen Lektionen */
+function wegHtml(frei) {
+  const next = nextLektion(), e = next ? next.e : 8, ls = LEKTIONEN.filter(l => l.e === e);
+  return `<section class="lweg${frei ? ' frei' : ''}" aria-label="Deine Lektionen"><div class="lweg-reihe">${ls.map(l => { const ok = lDone(l.id), jetzt = next && next.id === l.id;
+    return `<button class="lk${ok ? ' ok' : ''}${jetzt ? ' jetzt' : ''}" data-act="lektion" data-l="${l.id}" aria-label="Lektion ${l.n}: ${esc(l.t)}${ok ? ', geschafft' : jetzt ? ', als Nächstes' : ''}">${ok ? ico('check') : jetzt ? ico('play') : l.n}</button>`; }).join('')}</div>
+    <button class="lweg-alle" data-act="etappen">${ico('buch')}<span>Alle Lektionen</span><i class="chev"></i></button></section>`;
 }
 function etappenSheet() {
   const next = nextLektion();
-  openSheet(`<h2 class="mt16">Dein Weg</h2><p class="muted mt0">8 Etappen, je 4 Lektionen. Tipp eine Etappe an, um eine Lektion zu wählen.</p><div class="ladder">${ETAPPEN.map(et => { const ls = LEKTIONEN.filter(l => l.e === et.n), dn = ls.filter(l => lDone(l.id)).length, hier = next && next.e === et.n;
-    return `<button class="layer${dn === ls.length ? ' fertig' : ''}" data-etappe="${et.n}" data-l="${(et.n - 1) % 8}" aria-label="Etappe ${et.n}: ${esc(et.title)}, ${dn} von ${ls.length} geschafft"><span class="code">${dn === ls.length ? ico('check') : et.n}</span><span class="body"><b>${esc(et.title)}</b><span class="row"><span class="bar wbar"><i data-w="${Math.round(dn / ls.length * 100)}"></i>${hier ? `<img src="../lernwerkstatt/wurm.png" width="26" height="24" alt="" class="bar-worm" data-left="${Math.round(dn / ls.length * 100)}">` : ''}</span><span>${dn} / ${ls.length}</span></span>${S.abz[et.n] ? `<span class="layer-orden">${ico('orden')}</span>` : ''}</span></button>`; }).join('')}</div>`, 'Etappen');
+  openSheet(`<div class="ladder mt16">${ETAPPEN.map(et => { const ls = LEKTIONEN.filter(l => l.e === et.n), dn = ls.filter(l => lDone(l.id)).length, hier = next && next.e === et.n;
+    return `<button class="layer${dn === ls.length ? ' fertig' : ''}${hier ? ' hier' : ''}" data-etappe="${et.n}" data-l="${(et.n - 1) % 8}" aria-label="Etappe ${et.n}: ${esc(et.title)}, ${dn} von ${ls.length} geschafft"><span class="code">${dn === ls.length ? ico('check') : et.n}</span><span class="body"><b>${esc(et.title)}</b><span class="row"><span class="bar wbar"><i data-w="${Math.round(dn / ls.length * 100)}"></i>${hier ? `<img src="../lernwerkstatt/wurm.png" width="26" height="24" alt="" class="bar-worm" data-left="${Math.round(dn / ls.length * 100)}">` : ''}</span><span>${dn} / ${ls.length}</span></span>${S.abz[et.n] ? `<span class="layer-orden">${ico('orden')}</span>` : ''}</span></button>`; }).join('')}</div>`, 'Alle Lektionen');
 }
 
 const FACH_TXT = ['kommt morgen', 'nach 2 Tagen', 'nach 4 Tagen', 'nach 1 Woche', 'nach 2 Wochen', 'nach 1 Monat'];
@@ -485,7 +487,8 @@ function vHilfe() {
    <li><b>Dein Plan für heute.</b> Auf „Lernen“ steht jeden Tag dein Plan: Aufwärmen, neue Lektion, später der Kurz-Check und einmal pro Woche das Termin-Training. Du tippst nur auf den großen Knopf, die App führt dich zum nächsten Schritt. Jede Lektion hat zwei Sätze und etwa zwölf kurze Übungen.</li>
    <li><b>Unten auf „Weiter“.</b> Der Knopf unten führt dich zum nächsten Schritt. Hast du richtig getippt, geht es nach dem Vorlesen von selbst weiter. Weitere Hilfen wie Takt und Klang findest du hinter „Mehr“.</li>
    <li><b>Erst aufwärmen.</b> Der Plan beginnt mit dem Aufwärmen: 8 Sätze aus deinen bisherigen Lektionen, gemischt, etwa 5 Minuten. So vergisst du Lektion 1 nicht, während du Lektion 5 lernst.</li>
-   <li><b>Schatzkiste und Etappen.</b> Unter dem Plan siehst du, wie viele Sätze sicher sitzen, und wo du auf deinem Weg stehst. Antippen zeigt deine Fächer oder alle Etappen. Dort kannst du auch eine Lektion gezielt wählen.</li>
+   <li><b>Deine Lektionen.</b> Unter dem Plan stehen vier runde Knöpfe. Haken heißt geschafft, das Dreieck startet die nächste Lektion. Über „Alle Lektionen“ kommst du zu jeder anderen.</li>
+   <li><b>Schatzkiste.</b> Sie zeigt, wie viele Sätze sicher sitzen. Tipp sie an, dann siehst du deine Fächer.</li>
    <li><b>Entdecken und Notfall.</b> Unter Entdecken liegen Extra-Übungen. Der Notfallkoffer hilft kurz vor oder mitten im Termin.</li>
    <li><b>Entdecken.</b> Dort findest du Gespräche, Hörquiz, Aussprache-Ecke und deinen Sprechzettel für Termine.</li></ol></section>
   <section class="card"><h3>Für wen ist die Sprachwerkstatt?</h3><p>Für Erwachsene mit Legasthenie oder Dysgrammatismus, die Englisch im Beruf sprechen müssen. Und für alle, bei denen Vokabelpauken nie hängen geblieben ist. Keine weitere Vokabel-App: Du lernst ganze Sätze über Hören und Sprechen, Schritt für Schritt.</p></section>
@@ -507,7 +510,7 @@ function vHilfe() {
   ${faq('Sag es auf Englisch', 'Hier deckst du erst auf, wenn du den Satz laut versucht hast. Abrufen aus dem Kopf ist das, was einen Satz wirklich festigt. Auch ein falscher Versuch hilft.')}
   ${faq('Aufwärmen', 'Jeden Tag zuerst: 8 Sätze aus allen bisherigen Lektionen, bunt gemischt. Erst kommen die fälligen Sätze und deine Stolpersätze, dann die, die du am längsten nicht mehr hattest. Du hörst die Situation auf Deutsch, sagst den Satz laut auf Englisch und deckst dann auf. Danach tippst du „Sitzt“ oder „Nochmal“. Gemischt abrufen ist anstrengender als eine Lektion wiederholen, bleibt aber viel länger hängen.')}
   ${faq('Bausteine bauen', 'Wackelige Sätze (Fach 1 und 2) musst du nicht aus dem Nichts sagen. Du siehst den deutschen Satz und tippst die englischen Bausteine der Reihe nach an. So übst du genau das Schwerste: welches Wort als Nächstes kommt. Sitzt ein Satz fester, holst du ihn frei aus dem Kopf. Unter „Aa“ kannst du das Bauen abschalten.')}
-  ${faq('Warum heute keine neue Lektion?', 'Wackeln 6 oder mehr Sätze, macht der Plan eine Pause bei neuen Lektionen. Erst festigen, dann Neues. Sonst schiebst du immer mehr halb gelernte Sätze vor dir her. Unter Entdecken und in den Etappen kannst du trotzdem jederzeit eine Lektion wählen.')}
+  ${faq('Warum heute keine neue Lektion?', 'Wackeln 6 oder mehr Sätze, macht der Plan eine Pause bei neuen Lektionen. Erst festigen, dann Neues. Sonst schiebst du immer mehr halb gelernte Sätze vor dir her. Über „Alle Lektionen“ kannst du trotzdem jederzeit eine Lektion wählen.')}
   ${faq('Schatzkiste und Fächer', 'Die Schatzkiste zeigt, wie viele Sätze sicher sitzen. Tippst du sie an, siehst du alle 6 Fächer mit ihren Sätzen. Fach 1 und 2 sind deine Wackelkandidaten, die kannst du dort gezielt üben. Sicher ist ein Satz ab Fach 4, wenn du ihn an drei verschiedenen Tagen gekonnt hast.')}
   ${faq('Termin-Training', 'Die Situation wird dir vorgelesen, dann läuft die Uhr. Sag den Satz laut, bevor sie abläuft. Du startest mit 6 Sekunden. Hast du 80 Prozent sofort parat, wird es eine Sekunde weniger, bis 3 Sekunden. Klappt weniger als die Hälfte, bekommst du wieder mehr Zeit. Erst sicher, dann schnell. Einmal pro Woche reicht, danach hilft ein kurzes Gespräch.')}
   ${faq('Vorlesen und Anfang', 'Beim Abrufen liest die App die Situation und den deutschen Satz vor, damit du nicht erst entziffern musst. Unter „Aa“ stellst du ein, ob das automatisch oder nur auf Knopfdruck passiert. Hängst du fest, zeigt „Anfang“ den ersten Baustein und spricht ihn langsam vor. Erst selbst versuchen, dann Hilfe.')}
