@@ -169,9 +169,21 @@
  },
  {
   "datei": "spiel",
+  "titel": "Spielst du gegen Doktor Kuddelmuddel?",
+  "oben": "Spiele vom Prozesswurm",
+  "bild": "assets/img/spiel-huepfen.webp"
+ },
+ {
+  "datei": "spiel-schritt-fuer-schritt",
   "titel": "Schaffst du mehr Abläufe als ich?",
   "oben": "Das Prozesswurm-Spiel",
   "bild": "assets/img/nachher-prozesswurm.webp"
+ },
+ {
+  "datei": "spiel-kuddelmuddel-huepfen",
+  "titel": "Schaffst du es raus aus dem Kuddelmuddel?",
+  "oben": "Hüpfspiel vom Prozesswurm",
+  "bild": "assets/img/spiel-huepfen.webp"
  },
  {
   "datei": "auftragsklaerung",

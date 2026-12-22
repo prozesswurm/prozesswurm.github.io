@@ -1103,3 +1103,60 @@ html.spiel-offen, html.spiel-offen body { overflow: hidden; overscroll-behavior:
 @media (min-width: 641px) { .tile-doppelt .tile-body i, .tile-abo { font-size: 1rem; } }
 @media (max-width: 640px) { .tile-abo { font-size: 1rem; } }
 .freunde-text b { text-wrap: balance; }
+
+/* ---------- Spielseite mit Kacheln und Hüpfspiel „Raus aus dem Kuddelmuddel“ (seit 22.12.2026) ---------- */
+.article .spiele { list-style: none; margin: 22px 0 18px; padding: 0; display: grid; gap: 16px; }
+@media (min-width: 700px) { .article .spiele { grid-template-columns: 1fr 1fr; gap: 20px; } }
+.article .spiele li { margin: 0; padding: 0; }
+.spielkachel { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: var(--radius-l); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); color: var(--fg); text-decoration: none; transition: transform .18s ease, border-color .18s ease; }
+.spielkachel:hover { transform: translateY(-2px); border-color: var(--worm); color: var(--fg); }
+.spielkachel .ai-figure { aspect-ratio: 16 / 10; }
+.spielkachel-text { display: grid; gap: 4px; padding: 14px 18px 18px; }
+.spielkachel-text b { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; line-height: 1.15; }
+.spielkachel-text > span { color: var(--fg-soft); font-size: 1rem; line-height: 1.4; }
+@media (prefers-reduced-motion: reduce) { .spielkachel { transition: none; } }
+
+.article .huepf:not(.vollbild) { border-top: 0; padding-top: 0; margin-top: 18px; }
+.huepf .spiel-feld canvas { aspect-ratio: 5 / 4; touch-action: manipulation; }
+@media (min-width: 640px) { .huepf .spiel-feld canvas { aspect-ratio: 16 / 10; } }
+.huepf .spiel-feld .ai-note { font-size: 0.6rem; right: 10px; bottom: 6px; }
+.huepf-steuerung { display: none; }
+.huepf-nerven { display: flex; justify-content: center; align-items: center; gap: 4px; height: 1.32rem; }
+.huepf-nerven i { width: 11px; height: 11px; border-radius: 50%; background: var(--worm); }
+.huepf-nerven i.weg { background: transparent; box-shadow: inset 0 0 0 2px var(--line); }
+.huepf-tafel { position: absolute; inset: 0; display: flex; align-items: safe center; justify-content: center; padding: 12px; overflow-y: auto; border-radius: var(--radius-l); background: rgba(16, 22, 18, 0.45); }
+.huepf-tafel[hidden] { display: none; }
+.huepf-karte { display: flex; flex-direction: column; align-items: center; gap: 10px; width: min(100%, 25rem); padding: 20px 18px; border-radius: var(--radius-l); background: var(--bg); text-align: center; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.3); }
+.huepf-karte h2 { margin: 0; font-size: 1.45rem; line-height: 1.15; }
+.huepf-karte p { margin: 0; color: var(--fg-soft); font-size: 1rem; line-height: 1.4; }
+.huepf-kopf { width: 84px; height: 84px; object-fit: cover; object-position: 50% 0; border-radius: 50%; background: var(--kuddel-soft); border: 3px solid var(--kuddel); }
+/* Startbild: nur der Knopf, die Landschaft bleibt zu sehen */
+.huepf-tafel.start { background: none; align-items: flex-end; padding-bottom: 34px; }
+@media (max-width: 639px) { .huepf-tafel.start { align-items: center; padding-bottom: 60px; } }
+.huepf-tafel.start .huepf-karte { width: auto; padding: 0; background: none; box-shadow: none; }
+.huepf-tafel.start h2 { display: none; }
+.huepf-tafel.start .button { padding-inline: 44px; font-size: 1.25rem; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); }
+
+.huepf.vollbild > * { max-width: none; }
+.huepf.vollbild .spiel-kopf { max-width: 44rem; }
+.huepf.vollbild .spiel-feld { flex: 1; width: 100%; min-height: 0; }
+.huepf.vollbild .spiel-feld canvas { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; touch-action: none; }
+.huepf.vollbild .huepf-steuerung { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 10px; flex: none; height: clamp(84px, 15dvh, 116px); max-width: 34rem; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.huepf-taste { display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--surface); color: var(--fg); cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.huepf-taste svg { width: 36px; height: 36px; fill: currentColor; pointer-events: none; }
+.huepf-rechts { margin-right: 8px; }
+.huepf-sprung { background: var(--worm); border-color: var(--worm); color: var(--on-worm); }
+.huepf-taste.gedrueckt { background: var(--worm-soft); color: var(--worm-strong); transform: scale(0.97); }
+/* Handy quer: Landschaft füllt alles, Tasten liegen halb durchsichtig darüber */
+@media (orientation: landscape) and (max-height: 520px) and (pointer: coarse) {
+  .huepf.vollbild { padding: 0; }
+  .huepf.vollbild .spiel-kopf { position: absolute; z-index: 3; top: 6px; left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); width: auto; margin: 0 auto; max-width: 34rem; }
+  .huepf.vollbild .spiel-feld canvas { border: 0; border-radius: 0; }
+  .huepf.vollbild .spiel-meldung { top: 58px; }
+  .huepf.vollbild .spiel-feld .ai-note { right: 50%; transform: translateX(50%); }
+  .huepf.vollbild .huepf-steuerung { position: absolute; z-index: 2; left: max(14px, env(safe-area-inset-left)); right: max(14px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); width: auto; max-width: none; height: 74px; grid-template-columns: 82px 82px 112px; justify-content: start; pointer-events: none; }
+  .huepf-taste { opacity: 0.72; pointer-events: auto; }
+  .huepf-sprung { position: absolute; right: 0; top: 0; bottom: 0; width: 112px; }
+  .huepf-tafel { z-index: 4; }
+}
+@media (hover: hover) and (pointer: fine) { .huepf.vollbild .huepf-steuerung { display: none; } }
