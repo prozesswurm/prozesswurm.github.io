@@ -12,6 +12,9 @@ Eintrag oben in _bau/website/daten/ausgaben.json ergänzen, Skript laufen lassen
 
 Optional "seitentitel": kürzerer Titel nur fürs Suchergebnis (<title>, og:title). Überschrift und Karten nutzen weiter "titel".
 
+Nach jedem Bau und vor jedem Veröffentlichen: node _bau/pruefen.js (danach mit --live für die echte Seite).
+Neue Lektion, Ausgabe oder Seite: Alltagswörter in daten/suchworte.json eintragen, sonst bricht der Bau ab.
+
 Regeln seit 29.10.2026 (bitte einhalten):
 - ausgaben.json: jeder Eintrag hat zusätzlich "stichwort" (ein, zwei Wörter, z. B. "Zuständigkeit")
   und "bild" (Titelbild, z. B. "assets/img/mw-JJJJ-MM-TT-titel.webp"). Die neueste Ausgabe erscheint
@@ -965,9 +968,12 @@ def bauen():
     fremd = (set(worte["lektionen"]) - {x["id"] for x in lektionen}) | (set(worte["seiten"]) - {s["pfad"] for s in seiten})
     if fremd:
         sys.exit("suchworte.json: unbekannt " + ", ".join(sorted(fremd)))
-    ohne = [x["id"] for x in lektionen if x["id"] not in worte["lektionen"]]
+    # Neue Lektion, neue Montags-Wurm-Ausgabe oder neue Seite ohne Alltagswörter: Bau abbrechen, sonst fehlt sie in der Suche.
+    ohne = ["Lektion " + x["id"] for x in lektionen if not worte["lektionen"].get(x["id"])]
+    ohne += ["Seite " + s["pfad"] for s in seiten if s["pfad"] and not s.get("verstecken") and s["pfad"] not in ("datenschutz/", "barrierefreiheit/")
+             and not s.get("stichworte") and not worte["seiten"].get(s["pfad"])]
     if ohne:
-        print("HINWEIS: Lektionen ohne Suchworte:", ", ".join(ohne))
+        sys.exit("ABBRUCH: Alltagswörter für die Suche fehlen in _bau/website/daten/suchworte.json: " + ", ".join(ohne))
     for s in seiten:
         if s.get("verstecken"):
             continue
@@ -1082,6 +1088,9 @@ def bauen():
     urls = [(s["pfad"], s["_quelle"]) for s in seiten if not s.get("verstecken") and not s["pfad"].endswith(".html")]
     # Eigenständige Apps außerhalb von seiten/ (die Lernwerkstatt hat ihre eigene Sitemap)
     urls += [("sprachwerkstatt/", os.path.join("..", "..", "..", "sprachwerkstatt", "index.html"))]
+
+    if subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=HAUPT, capture_output=True, text=True).stdout.strip() == "true":
+        sys.exit("ABBRUCH: Die Versionsgeschichte ist unvollständig, sitemap.xml bekäme falsche Daten. Erst: git fetch --unshallow origin main")
 
     def geaendert(quelle):
         """Letzte Änderung der Quelldatei laut Git, sonst heute (für das Feld lastmod).
