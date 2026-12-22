@@ -48,6 +48,7 @@ ABSCHNITTE = [
  ]),
  dict(nr=None, name="Unsere Freunde", headline="Allein kriecht es sich langsam", blocks=[
   ("p", "Dieses Jahr sind zwei Freunde dazugekommen. Heute sagen wir ihnen Danke und stellen sie dir kurz vor."),
+  ("p", "Werbung in Freundschaft: Wir verlinken uns gegenseitig. Geld fließt dafür nicht."),
   ("h3", "ReVibe Institut"),
   ("p", "Das ReVibe Institut begleitet Eltern, Familien und Kitas. Und neurodivergente Menschen, also Menschen, deren Kopf anders arbeitet als bei den meisten. Dort schaut man auf das ganze Umfeld statt nur auf das eine Problem. Das passt gut zu uns, denn ein neuer Ablauf hält nur, wenn die Menschen ihn mittragen. Danke, dass ihr als Erste Ja gesagt habt."),
   ("btn", "Zum ReVibe Institut", "https://www.revibe-institut.com/"),
