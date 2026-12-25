@@ -128,6 +128,48 @@ const enc = s => encodeURIComponent(s);
     const refLeak = /Erika|Mustermann/.test(decodeURIComponent(r.extra));
     add('Urkunde: Name geht nicht an Zähler oder Folgeseite', leak.length || refLeak ? 'FEHLER' : 'ok', leak.length ? 'an ' + leak[0].slice(0, 80) : r.extra); }
 
+  // ---------- Neue Eingabestellen seit Dezember 2026 ----------
+  // Startklar-Liste: Stand im Link (#stand=)
+  { let fail = null;
+    const G = 'wurmloch/startklar/';
+    for (const h of [...PAYLOADS.map(pl => '#stand=' + enc(pl)), '#stand=3-ff-' + enc(PAYLOADS[0]), '#stand=9-zz-zz', '#stand=3-' + 'f'.repeat(9000) + '-0', '#stand=1--']) {
+      const r = await open(G + h); if (bad(r)) { fail = why(r) + ' bei ' + h.slice(0, 60); break; } }
+    if (!fail) { const r = await open(G + '#stand=2-0-8', { after: p => p.evaluate(() => String(document.querySelectorAll('[data-startklar] input[type=checkbox]:checked').length)) });
+      if (bad(r) || r.extra !== '1') fail = 'gültiger Stand wird nicht geladen: ' + (why(r) || r.extra); }
+    add('Startklar-Liste: #stand= mit Schadtext und Müll', fail ? 'FEHLER' : 'ok', fail || ''); }
+
+  // Spiel „Nur mal kurz“: #pause= mit Schadtext, und keine Nachricht an fremde Seiten
+  { let fail = null;
+    for (const h of [...PAYLOADS.map(pl => '#pause=' + enc(pl)), '#pause=0', '#pause=7', '#pause=1']) {
+      const r = await open('spiel/nur-mal-kurz/' + h); if (bad(r)) { fail = why(r) + ' bei ' + h.slice(0, 60); break; } }
+    const srv = http.createServer((q, s) => { s.setHeader('content-type', 'text/html');
+      s.end(`<script>window.post=[];addEventListener('message',e=>post.push(String(e.data)))</script><iframe src="${B}spiel/nur-mal-kurz/#pause=1" width=400 height=700></iframe>`); }).listen(0);
+    const ctx = await br.newContext(); const p = await ctx.newPage();
+    await ctx.route(u => /goatcounter/.test(u.href), r => r.abort());
+    await p.goto(`http://127.0.0.1:${srv.address().port}/`); await p.waitForTimeout(1500);
+    const geladen = p.frames().length > 1 && await p.frames()[1].title().catch(() => ''); const post = await p.evaluate(() => window.post);
+    await ctx.close(); srv.close();
+    if (!fail && !geladen) fail = 'Spiel im Rahmen nicht geladen, nicht prüfbar';
+    if (!fail && post.length) fail = 'Nachricht an fremde Seite: ' + post[0];
+    add('Spiel: #pause= und keine Nachricht an fremde Seiten', fail ? 'FEHLER' : 'ok', fail || ''); }
+
+  // Spielpause der App: hört nur auf das eigene Spiel, nicht auf andere Fenster
+  { const r = await open(L + 'index.html', { after: async p => p.evaluate(async () => {
+      const warte = ms => new Promise(f => setTimeout(f, ms)); let weiter = 0;
+      const ein = document.createElement('button'), w = document.createElement('button'); w.onclick = () => weiter++; document.body.append(ein, w);
+      spielpause(1, ein, w); await warte(1200);
+      const offen = () => !!document.querySelector('.spielpause');
+      if (!offen()) return 'Pause geht nicht auf';
+      window.postMessage('pause-weiter', '*'); window.postMessage('pause-zu', '*');                       // falscher Absender
+      dispatchEvent(new MessageEvent('message', { data: 'pause-weiter', origin: 'https://boese.example', source: document.querySelector('.spielpause iframe').contentWindow }));   // falsche Herkunft
+      await warte(300);
+      if (!offen() || weiter) return 'fremde Nachricht wirkt';
+      dispatchEvent(new MessageEvent('message', { data: 'pause-weiter', origin: location.origin, source: document.querySelector('.spielpause iframe').contentWindow }));   // Gegenprobe
+      await warte(200);
+      return !offen() && weiter === 1 ? 'gut' : 'eigene Nachricht wirkt nicht'; }) });
+    const f = bad(r) ? why(r) : r.extra === 'gut' ? '' : r.extra;
+    add('App: Spielpause nimmt keine fremden Nachrichten an', f ? 'FEHLER' : 'ok', f); }
+
   // ---------- b) Offene Weiterleitung ----------
   const EVIL = ['//boese.example', 'https://boese.example', '/\\boese.example', '\\\\boese.example', 'javascript:window.__x=1', 'data:text/html,x', '%2F%2Fboese.example'];
   const redirectPages = ['', 'urkunde.html', 'hilfe.html', 'lektionen.html', 'mediathek.html', 'lektion/b01.html', 'start/', 'angebote/', 'über-uns/', 'hören-und-sehen/'];
