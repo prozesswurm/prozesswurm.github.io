@@ -74,7 +74,7 @@ ABSCHNITTE = [
     "<b>KI ist normal geworden.</b> 57 Prozent der Unternehmen ab 20 Beschäftigten nutzen sie, im Jahr davor waren es 36 Prozent. Aber 66 Prozent halten das KI-Wissen ihrer Leute für gering.",
     "<b>Aufschreiben lohnt sich wieder.</b> Firmen, die ihre Abläufe gut kennen, berichten fünfmal so oft von sehr guten Ergebnissen mit KI. Befragt wurden Führungskräfte großer Konzerne. Für den Prozesswurm die schönste Zahl des Jahres.",
     "<b>KI bekommt ein Etikett.</b> Seit August gelten in der EU neue Regeln, wann KI-Inhalte erkennbar sein müssen. Für ältere KI-Programme endete die Schonfrist für die Kennzeichnung am 2. Dezember.",
-    "<b>Ab morgen kommt die E-Rechnung für die Größeren.</b> Betriebe mit mehr als 800.000 Euro Umsatz im Jahr 2026 müssen anderen Firmen im Inland ab 1. Januar grundsätzlich elektronische Rechnungen ausstellen. Die Kleineren haben noch bis Ende 2027 Zeit. Ausnahmen gibt es auch, frag im Zweifel deine Steuerberatung.",
+    "<b>Die E-Rechnung kommt für die Größeren.</b> Betriebe mit mehr als 800.000 Euro Umsatz im Jahr 2026 müssen anderen Firmen im Inland ab 1. Januar grundsätzlich elektronische Rechnungen ausstellen. Die Kleineren haben noch bis Ende 2027 Zeit. Ausnahmen gibt es auch, frag im Zweifel deine Steuerberatung.",
   ]),
   ("src", [L_BITKOM, L_ARIS, L_KIVO, L_DIHK]),
   ("p", "<b>Was das für dich heißt:</b> Die Werkzeuge ändern sich gerade schnell. Was bleibt, ist die Frage, wie es bei euch eigentlich läuft. Wer darauf eine Antwort auf einem Blatt hat, ist für 2027 gut gerüstet. Für die E-Rechnung hilft unsere " + a("Umzugsliste vom 2. November", W + "montags-wurm/02-november-2026/") + "."),
