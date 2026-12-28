@@ -114,6 +114,12 @@
   "bild": "assets/img/mw-2026-12-24-titel.webp"
  },
  {
+  "datei": "montags-wurm-31-dezember-2026",
+  "titel": "Unser Jahr 2026, ohne Filter",
+  "oben": "Montags-Wurm · 31. Dezember 2026",
+  "bild": "assets/img/mw-2026-12-31-titel.webp"
+ },
+ {
   "datei": "ueber-uns",
   "titel": "Über uns",
   "oben": "Prozessmanagement einfach erklärt",
@@ -273,6 +279,12 @@
   "datei": "schulungsplan",
   "titel": "Alle geschult, und keiner kann es: der Schulungsplan",
   "oben": "Vorlage zum Ausdrucken",
+  "bild": "assets/img/titel-zukunftsstadt.webp"
+ },
+ {
+  "datei": "wurmloch-ursachen",
+  "titel": "Ursachen finden in 15 Minuten, mit KI",
+  "oben": "Wurmloch · Anweisung zum Kopieren",
   "bild": "assets/img/titel-zukunftsstadt.webp"
  },
  {

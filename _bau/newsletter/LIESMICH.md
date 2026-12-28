@@ -36,3 +36,6 @@ ZITAT = None, wenn kein Zitat vorkommt. Kopfbild: tpl/kopf-weihnachten.html (als
 ## Themenfilter auf der Montags-Wurm-Seite (seit 22.12.2026)
 Jeder Eintrag in ausgaben.json braucht "themen": ein bis zwei aus ki, zustaendig, zeit, ablauf, team (Namen in MW_THEMEN in bauen.py).
 Fehlt das Feld, bricht bauen.py mit einem Hinweis ab. Das Jahr zum Filtern erscheint von selbst, sobald es Ausgaben aus zwei Jahren gibt.
+
+## Jahresrückblick (seit 31.12.2026)
+Muster: ausgabe-2026-12-31. Bilder aus tpl/*-jahresende.html. Die Website-Quelle entsteht aus inhalt.py mit `python3 _bau/newsletter/seite.py <ausgabe-ordner> <nr>` (jeder Abschnitt braucht "id", Bilder vorher als assets/img/mw-<Datum>-<name>.webp ablegen).
