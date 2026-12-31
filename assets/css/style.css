@@ -1238,3 +1238,57 @@ html.spiel-offen, html.spiel-offen body { overflow: hidden; overscroll-behavior:
 @keyframes bau-dk { 0%, 14% { transform: translateX(110%); } 32% { transform: translateX(-3%) rotate(-3deg); } 42% { transform: none; } 58% { transform: scale(1.06) rotate(-2deg); } 76% { transform: scale(1.06) rotate(1deg); } 100% { transform: none; } }
 @keyframes bau-pw2 { 0%, 100% { transform: none; } 25% { transform: rotate(-2.5deg); } 60% { transform: rotate(1.5deg); } }
 @keyframes bau-dk2 { 0%, 100% { transform: none; } 30% { transform: scale(1.06) rotate(-3deg); } 65% { transform: scale(1.06) rotate(1deg); } }
+
+/* Übergabe-Helfer (uebergabe-helfer/, seit 31.12.2026): ein Schritt pro Bildschirm */
+.uh-seite h1 { margin-bottom: 14px; }
+.uh { padding: 18px; border-radius: var(--radius-l); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.uh-balken { height: 6px; border-radius: 99px; background: var(--sunk); overflow: hidden; margin-bottom: 14px; }
+.uh-balken span { display: block; height: 100%; width: 0; background: var(--worm); border-radius: 99px; transition: width .25s; }
+.uh-schritt { display: flex; flex-direction: column; gap: 14px; margin: 0; }
+.uh-schritt h2 { margin: 0; padding: 0; font-size: clamp(1.35rem, 1.2rem + 0.8vw, 1.8rem); overflow-wrap: anywhere; }
+.uh-schritt h2:focus { outline: none; }
+.uh-schritt h3 { margin: 0; padding: 0; font-size: 1.15rem; overflow-wrap: anywhere; }
+.uh-hilfe, .uh-sicher, .uh-zaehler { color: var(--muted); font-size: 1rem; line-height: 1.4; margin: 0; }
+.uh-hilfe { margin-top: -8px; }
+.uh-zaehler { font-weight: 700; margin-bottom: -10px; }
+.uh-fehler { margin: 0; color: #A32A1C; font-weight: 700; }
+.uh-fehler:empty, .uh-meldung:empty, .uh-namen:empty { display: none; }
+.uh-meldung { margin: 0; padding: 10px 14px; border-radius: var(--radius-s); background: var(--worm-soft); }
+.uh textarea, .uh input[type="text"], .uh input[type="date"] { width: 100%; min-width: 0; min-height: 48px; padding: 10px 14px; border-radius: var(--radius-s); border: 2px solid var(--muted); background: var(--bg); color: var(--fg); font: inherit; line-height: 1.4; -webkit-appearance: none; appearance: none; }
+.uh textarea { resize: vertical; display: block; }
+.uh ::placeholder { color: var(--muted); opacity: .85; }
+.uh-feld { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; line-height: 1.35; }
+.uh-feld small { color: var(--muted); font-size: 0.95rem; margin-top: -4px; }
+.uh-wahl { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+.uh-wahl legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
+.uh-wahl label { position: relative; flex: 1 1 auto; }
+.uh-wahl input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.uh-wahl span { display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 6px 12px; border-radius: var(--radius-s); border: 2px solid var(--muted); background: var(--bg); text-align: center; }
+.uh-wahl input:checked + span { background: var(--worm); border-color: var(--worm); color: var(--on-worm); font-weight: 700; }
+.uh-wahl input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.uh-namen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: -6px; }
+.uh-name { max-width: 100%; min-height: 44px; padding: 6px 14px; border-radius: 99px; border: 1px solid var(--worm); background: var(--worm-soft); color: var(--fg); font: inherit; font-size: 1rem; cursor: pointer; overflow-wrap: anywhere; }
+.uh-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.uh-link { min-height: 44px; padding: 0; border: 0; background: none; color: var(--worm); font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; overflow-wrap: anywhere; }
+.uh-kuddel { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: var(--radius-m); background: var(--kuddel-soft); }
+.uh-kuddel img { flex: none; width: 48px; height: 59px; object-fit: contain; }
+.uh-kuddel .uh-feld { flex: 1; }
+.uh-luecken { padding: 12px 16px; border-radius: var(--radius-m); background: var(--sunk); }
+.uh-luecken p { margin: 0; } .uh-luecken ul { margin: 4px 0 0; padding: 0; list-style: none; }
+.uh-ergebnis { display: grid; gap: 10px; }
+.uh-karte { padding: 14px 16px; border-radius: var(--radius-m); border: 1px solid var(--line); background: var(--bg); min-width: 0; }
+.uh-karte dl { margin: 8px 0 0; display: grid; gap: 4px; }
+.uh-karte dl div { display: grid; grid-template-columns: 9rem 1fr; gap: 10px; line-height: 1.35; font-size: 1rem; }
+.uh-karte dt { color: var(--muted); } .uh-karte dd { margin: 0; min-width: 0; overflow-wrap: anywhere; white-space: pre-line; }
+.uh-karte .uh-offen { font-weight: 700; color: #A32A1C; }
+.uh-karte p { margin: 6px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+.uh-falls { background: var(--kuddel-soft); border-color: transparent; }
+.uh-notiz { margin: 0; padding: 14px 16px; border-radius: var(--radius-m); background: var(--sunk); white-space: pre-line; overflow-wrap: anywhere; }
+.uh-ende { padding-top: 4px; border-top: 1px solid var(--line); }
+.uh .newsletter { margin-top: 6px; padding: 24px 20px; gap: 16px; } .uh .newsletter h2 { font-size: 1.4rem; } .uh .newsletter-text { flex-basis: 16rem; }
+.uh-unten { padding-top: 28px; }
+.uh-unten .faq-list { margin: 14px 0 20px; }
+.article .uh section.uh-schritt { border: 0; padding: 0; margin: 0; }
+:root[data-theme="dark"] .uh-fehler, :root[data-theme="dark"] .uh-karte .uh-offen { color: #FFB4A8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .uh-fehler, :root:not([data-theme="light"]) .uh-karte .uh-offen { color: #FFB4A8; } }
+@media (max-width: 480px) { .uh { padding: 14px; border-radius: var(--radius-m); } .uh-karte dl div { grid-template-columns: 8.4rem 1fr; } }

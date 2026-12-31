@@ -1,0 +1,94 @@
+<!--{"pfad": "uebergabe-helfer/", "seitentitel": "Übergabe-Helfer: Urlaubsübergabe online ausfüllen", "titel": "Urlaub ohne Anrufe", "beschreibung": "Tipp deine offenen Aufgaben ein, der Übergabe-Helfer fragt nach. Am Ende hast du eine fertige Urlaubsübergabe und eine Abwesenheitsnotiz zum Kopieren. Kostenlos, ohne Anmeldung.", "menue": "entdecken", "skript": "uebergabe.js", "bild": "assets/img/mw-2026-11-23-titel.webp", "og_oben": "Übergabe-Helfer · kostenlos", "og_titel": "Urlaub ohne Anrufe: deine Übergabe in wenigen Minuten", "stichworte": "urlaubsübergabe übergabe digital online ausfüllen vertretung abwesenheitsnotiz urlaub krank helfer werkzeug teams e-mail", "fragen": [["Wo landen meine Eingaben?", "Nirgends. Alles passiert in deinem Browser. Deine Texte werden nicht gespeichert und nicht an den Prozesswurm geschickt. Gezählt wird nur, dass eine Übergabe fertig wurde, nie was drinsteht. Lädst du die Seite neu, ist alles weg. Kopier deine Übergabe also, bevor du gehst."], ["Gehören Passwörter in die Übergabe?", "Nein. Schreib nur auf, dass es einen Zugang gibt. Wie deine Vertretung ihn bekommt, klärst du vorher mit ihr oder mit der IT."], ["Steckt da eine KI drin?", "Nein. Der Helfer stellt feste Fragen und setzt deine Antworten zusammen. Er erfindet nichts dazu."], ["Reicht es, die Übergabe zu verschicken?", "Besser ist eine Viertelstunde zu zweit, solange du noch da bist. Geht sie gemeinsam durch, dann fallen die Lücken auf."]]}-->
+<article class="article uh-seite">
+  <div class="wrap narrow">
+    <h1>Urlaub ohne Anrufe</h1>
+    <noscript><p class="lead">Der Helfer braucht JavaScript. Ohne geht es mit der <a href="{{p}}urlaubsuebergabe/#vorlage">Vorlage zum Ausfüllen</a>.</p></noscript>
+
+    <div class="uh" data-uh hidden>
+      <div class="uh-balken" aria-hidden="true"><span data-uh-balken></span></div>
+
+      <form class="uh-schritt" data-schritt="liste" novalidate>
+        <h2 tabindex="-1"><label for="uh-liste">Was ist bei dir gerade offen?</label></h2>
+        <p class="uh-hilfe" id="uh-liste-hilfe">Eine Sache pro Zeile, wie es dir einfällt.</p>
+        <textarea id="uh-liste" rows="4" maxlength="3000" aria-describedby="uh-liste-hilfe uh-liste-fehler" placeholder="Angebot für den Neukunden&#10;Dienstplan Februar&#10;Lieferung am Dienstag"></textarea>
+        <p class="uh-fehler" id="uh-liste-fehler" data-uh-fehler role="alert"></p>
+        <div class="uh-knoepfe">
+          <button type="submit" class="button button-primary">Los geht's</button>
+          <button type="button" class="uh-link" data-uh-beispiel>Beispiel ansehen</button>
+        </div>
+        <p class="uh-sicher">Bleibt in deinem Browser. Bitte keine Passwörter und nichts über Krankheiten eintragen.</p>
+      </form>
+
+      <form class="uh-schritt" data-schritt="aufgabe" novalidate hidden>
+        <p class="uh-zaehler" data-uh-zaehler></p>
+        <h2 tabindex="-1" data-uh-titel></h2>
+        <label class="uh-feld" for="uh-stand"><b>Wie ist der Stand, und wo liegt alles?</b>
+          <textarea id="uh-stand" rows="2" maxlength="600" placeholder="Wartet auf Antwort. Ordner „Angebote“."></textarea></label>
+        <label class="uh-feld" for="uh-wer"><b>Wer übernimmt?</b>
+          <input id="uh-wer" type="text" maxlength="80" autocomplete="off" placeholder="Name oder Rolle"></label>
+        <div class="uh-namen" data-uh-namen></div>
+        <fieldset class="uh-feld uh-wahl">
+          <legend>Darf die Person selbst entscheiden?</legend>
+          <label><input type="radio" name="uh-darf" value="ja"><span>Ja</span></label>
+          <label><input type="radio" name="uh-darf" value="fragen"><span>Erst fragen</span></label>
+          <label><input type="radio" name="uh-darf" value="liegen"><span>Bleibt liegen</span></label>
+        </fieldset>
+        <label class="uh-feld uh-fragen" for="uh-fragen" data-uh-fragen hidden><b>Wen fragt sie?</b>
+          <input id="uh-fragen" type="text" maxlength="80" autocomplete="off" placeholder="Zum Beispiel die Teamleitung"></label>
+        <label class="uh-feld" for="uh-faellig"><b>Wann ist es fällig?</b> <small>Nur wenn es einen Termin gibt</small>
+          <input id="uh-faellig" type="date"></label>
+        <div class="uh-knoepfe">
+          <button type="submit" class="button button-primary" data-uh-weiter>Weiter</button>
+          <button type="button" class="uh-link" data-uh-zurueck>Zurück</button>
+        </div>
+      </form>
+
+      <form class="uh-schritt" data-schritt="schluss" novalidate hidden>
+        <p class="uh-zaehler">Fast fertig</p>
+        <h2 tabindex="-1">Wann bist du wieder da?</h2>
+        <label class="uh-feld" for="uh-zurueck"><b>Erster Arbeitstag</b>
+          <input id="uh-zurueck" type="date"></label>
+        <label class="uh-feld" for="uh-kontakt"><b>An wen wenden sich andere solange?</b>
+          <input id="uh-kontakt" type="text" maxlength="160" autocomplete="off" placeholder="Name und Telefon oder E-Mail"></label>
+        <div class="uh-kuddel">
+          <img src="{{p}}assets/img/kuddelmuddel.webp" width="196" height="240" alt="">
+          <label class="uh-feld" for="uh-falls"><b>Doktor Kuddelmuddel fragt: „Und was geht garantiert schief, sobald du weg bist?“</b>
+            <textarea id="uh-falls" rows="2" maxlength="600" placeholder="Wenn der Drucker streikt: Hausmeister anrufen."></textarea></label>
+        </div>
+        <div class="uh-knoepfe">
+          <button type="submit" class="button button-primary">Übergabe anzeigen</button>
+          <button type="button" class="uh-link" data-uh-zurueck>Zurück</button>
+        </div>
+      </form>
+
+      <section class="uh-schritt" data-schritt="fertig" hidden>
+        <h2 tabindex="-1" data-uh-fertig-titel>Deine Übergabe steht</h2>
+        <div class="uh-luecken" data-uh-luecken hidden></div>
+        <div class="uh-ergebnis" data-uh-ergebnis></div>
+        <div class="uh-knoepfe">
+          <button type="button" class="button button-primary" data-uh-kopieren>Übergabe kopieren</button>
+          <button type="button" class="button button-secondary" data-uh-mail>Als E-Mail öffnen</button>
+        </div>
+        <p class="uh-meldung" data-uh-meldung role="status"></p>
+        <h3>Deine Abwesenheitsnotiz</h3>
+        <p class="uh-notiz" data-uh-notiz></p>
+        <div class="uh-knoepfe">
+          <button type="button" class="button button-secondary" data-uh-notiz-kopieren>Notiz kopieren</button>
+        </div>
+        <div class="uh-knoepfe uh-ende">
+          <button type="button" class="uh-link" data-uh-zurueck>Zurück und ändern</button>
+          <button type="button" class="uh-link" data-uh-neu>Neu anfangen</button>
+        </div>
+        <div data-uh-newsletter>
+        {{newsletter}}
+        </div>
+      </section>
+    </div>
+
+    <div class="uh-unten" data-uh-unten>
+      <h2>Häufige Fragen</h2>
+      {{fragen}}
+      <p>Warum das Telefon im Urlaub überhaupt klingelt, steht auf der Seite <a href="{{p}}urlaubsuebergabe/">Im Urlaub bricht alles zusammen</a>.</p>
+    </div>
+  </div>
+</article>
