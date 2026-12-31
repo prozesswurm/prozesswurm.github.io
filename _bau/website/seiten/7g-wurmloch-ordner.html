@@ -1,0 +1,85 @@
+<!--{"pfad": "wurmloch/frag-den-ordner/", "seitentitel": "Frag den Ordner: Anleitungen und Unterlagen einfach befragen", "titel": "Steht doch im Ordner! Frag den Ordner statt mich", "beschreibung": "Unterlagen hochladen, Fragen in normalen Sätzen stellen, Link weitergeben: So beantwortet dein Ordner die Fragen, die sonst bei dir landen. Anleitung zum Mitmachen mit drei Texten zum Kopieren.", "menue": "entdecken", "og_oben": "Wurmloch · Anleitung zum Mitmachen", "og_titel": "Frag den Ordner statt mich", "bild": "lernwerkstatt/bilder/i06.webp", "stichworte": "alle fragen mich dasselbe unterlagen durchsuchen anleitung finden ordner chatbot gemini notebook notebooklm wissen teilen verein haushalt betrieb bedienungsanleitung ki", "fragen": [["Was kostet das?", "Mit einem privaten Google-Konto nichts. Kostenlos sind 50 Unterlagen je Notebook und 50 Fragen am Tag (Stand Dezember 2026). Für einen Haushalt, einen Verein oder ein kleines Team reicht das."], ["Kann die KI trotzdem Unsinn erzählen?", "Ja. Sie hält sich an deine Unterlagen, kann sie aber falsch verstehen. Tipp deshalb auf die Quelle und lies die Stelle nach. Bei Strom, Gas, Heizung, Medikamenten und Verträgen immer."], ["Darf ich das mit Unterlagen aus der Firma machen?", "Nur, wenn die Firma es erlaubt. Die Unterlagen landen bei Google. Frag vorher nach, welche Werkzeuge bei euch freigegeben sind."], ["Muss ich alles sauber abtippen?", "Nein. PDF, Word-Dateien, Google-Dokumente und Webseiten gehen so, wie sie sind. Bei einem Foto vom handgeschriebenen Zettel fragst du einmal nach, was draufsteht. Dann weißt du, ob die KI ihn lesen kann."]]}-->
+<article class="article">
+  <div class="wrap narrow">
+    <p class="eyebrow">Wurmloch · Baustein 13</p>
+    <h1>Steht doch im Ordner! Frag den Ordner statt mich</h1>
+    <p class="lead">Samstagabend, das Vereinsheim ist kalt, und dein Telefon klingelt: „Wie ging noch mal die Heizung an?“ Kennst du das? Die Anleitung liegt im Schrank, aber dich anzurufen geht schneller. Ab jetzt antwortet der Ordner selbst.</p>
+
+    <figure class="article-figure"><div class="ai-figure"><img src="{{p}}assets/img/frag-den-ordner.webp" width="960" height="691" alt="Doktor Kuddelmuddel wühlt in einem Schrank voller Akten, der Prozesswurm macht daraus leuchtende Gedanken in einem Trichter." fetchpriority="high"><span class="ai-note">Mit KI erstellt</span></div></figure>
+
+    <aside class="kuddel"><img src="{{p}}assets/img/kuddelmuddel.webp" width="196" height="240" alt=""><p><b>Doktor Kuddelmuddel:</b> „Ordner? Ich hab einen Stapel. Ganz unten liegt was von 1998.“</p></aside>
+
+    <p>Du brauchst dafür Gemini Notebook von Google (hieß bis Juli 2026 NotebookLM) und ein Google-Konto. Du lädst Unterlagen hoch, danach stellt jeder seine Fragen in normalen Sätzen. Die KI sucht die Antwort in deinen Unterlagen und zeigt, wo sie steht.</p>
+
+    <h2>Der Handgriff: so geht's</h2>
+    <div class="handgriff">
+      <ol>
+        <li><b>Fünf Unterlagen heraussuchen.</b> Nimm die, nach denen am häufigsten gefragt wird. Zum Beispiel Heizung, Schlüssel, Müllplan, Spülmaschine und Hausordnung.</li>
+        <li><b>Hochladen.</b> Am Rechner geht es am leichtesten. Öffne <a href="https://notebook.google.com/" rel="noopener">notebook.google.com</a>, tipp auf „Neues Notebook erstellen“ und lade die fünf Unterlagen hoch.</li>
+        <li><b>Prüfen.</b> Kopier den ersten Text unten in den Chat. Die KI zeigt dir, was noch fehlt.</li>
+        <li><b>Drei echte Fragen stellen.</b> Solche, die wirklich schon kamen. Stimmen die Antworten, ist der Ordner fertig.</li>
+        <li><b>Link weitergeben.</b> Oben rechts auf „Teilen“, dann „Jeder, der über den Link verfügt“, „Link kopieren“ und „Speichern“. Nicht „Öffentlich“ nehmen, sonst kann das Notebook in der Suche auftauchen.</li>
+      </ol>
+    </div>
+
+    <h2>Das bleibt draußen</h2>
+    <p>Wer den Link hat, kann auch deine Unterlagen lesen. Lade deshalb nichts hoch, was nicht jeder von ihnen sehen darf: keine Passwörter, keine Türcodes, keine Kontonummern, keine Listen mit Namen und keine Gesundheitsangaben. Mit dem Link brauchen alle ein eigenes Google-Konto.</p>
+
+    <h2 id="anweisung">Text 1: Was fehlt im Ordner?</h2>
+    <p>Diesen Text kopierst du nach dem Hochladen in den Chat.</p>
+    <div class="prompt-box">
+<pre class="prompt" id="prompt-ordner">Prüf meine Unterlagen, bevor andere sie benutzen.
+
+1. Schreib die zehn Fragen auf, die jemand am ehesten stellt, der zum ersten Mal hier ist.
+2. Beantworte jede Frage in ein bis zwei einfachen Sätzen, nur aus meinen Unterlagen, und nenn die Quelle.
+3. Steht etwas nicht drin, schreib: „Steht nicht in den Unterlagen.“ Rate nicht.
+4. Widersprechen sich zwei Unterlagen oder sieht eine veraltet aus, sag mir, welche.
+5. Schreib am Ende eine Liste „Das fehlt noch“, das Wichtigste zuerst.</pre>
+      <button type="button" class="button button-primary" data-copy-von="prompt-ordner">Text kopieren</button>
+    </div>
+
+    <h2>Text 2: So sollen alle fragen</h2>
+    <p>Häng diesen Satz an eine Frage, wenn es auf die richtige Antwort ankommt.</p>
+    <div class="prompt-box">
+<pre class="prompt" id="prompt-frage">Antworte Schritt für Schritt, nur aus den Unterlagen, und nenn die Quelle. Steht es nicht drin, sag das und rate nicht.</pre>
+      <button type="button" class="button button-secondary" data-copy-von="prompt-frage">Text kopieren</button>
+    </div>
+
+    <h2>Text 3: Die Nachricht an die anderen</h2>
+    <div class="prompt-box">
+<pre class="prompt" id="prompt-nachricht">Hallo zusammen,
+
+unsere Anleitungen beantworten Fragen jetzt selbst. Hier ist der Link: [Link einfügen]
+
+So geht's: Link öffnen, mit dem Google-Konto anmelden, Frage eintippen, zum Beispiel „Wie geht die Heizung an?“. Tippt auf die Quelle, dann seht ihr die Stelle in der Anleitung.
+
+Findet ihr etwas nicht, schreibt mir. Dann ergänze ich es für alle.</pre>
+      <button type="button" class="button button-secondary" data-copy-von="prompt-nachricht">Text kopieren</button>
+    </div>
+
+    <h2>Beispiel: das Vereinsheim</h2>
+    <p>Ein ausgedachtes Beispiel mit drei Unterlagen: Heizungsanleitung, Müllplan und Hausordnung.</p>
+    <div class="table-wrap">
+      <table class="example-table">
+        <caption>Drei Fragen an den Ordner</caption>
+        <thead><tr><th scope="col">Frage</th><th scope="col">Antwort mit Quelle</th></tr></thead>
+        <tbody>
+          <tr><td>Es ist kalt. Was muss ich drücken?</td><td>Drehknopf im Flur auf Stufe 2. Nach etwa einer halben Stunde wird es warm. (Heizungsanleitung)</td></tr>
+          <tr><td>Welche Tonne muss morgen raus?</td><td>Freitag in geraden Wochen: Papier. (Müllplan)</td></tr>
+          <tr><td>Wer hat den Ersatzschlüssel?</td><td><b class="flag">Steht nicht in den Unterlagen</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <aside class="kuddel"><img src="{{p}}assets/img/kuddelmuddel.webp" width="196" height="240" alt=""><p><b>Doktor Kuddelmuddel:</b> „Und wenn der Zettel von 1998 falsch ist? Dann antwortet der Ordner falsch, aber sehr überzeugt!“</p></aside>
+    <p>Da hat er recht. Die KI ist nur so gut wie der Ordner. Text 1 sucht deshalb nach alten und widersprüchlichen Unterlagen. Schreib dir einmal im Jahr einen Termin in den Kalender: Altes raus, Neues rein.</p>
+
+    <h2>Häufige Fragen</h2>
+    {{fragen}}
+
+    <h2>Weiterlernen in der Lernwerkstatt</h2>
+    {{lektionen:i06}}
+    <p class="muted">Stand: Dezember 2026. Knöpfe und Grenzen kann Google ändern. Für den Hinweis auf Gemini Notebook bekommt der Prozesswurm nichts.</p>
+    <p><a href="{{p}}wurmloch/">Zurück zum Wurmloch</a></p>
+  </div>
+</article>
