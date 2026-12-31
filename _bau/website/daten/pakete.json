@@ -74,6 +74,7 @@
     "auftragsklaerung/"
    ],
    "ki": [
+    "wurmloch/auftrag/",
     "wurmloch/steckbrief/"
    ],
    "lesen": [
@@ -102,6 +103,8 @@
    ],
    "ki": [
     "wurmloch/wartezeit/",
+    "wurmloch/verschwendung/",
+    "wurmloch/workshop/",
     "wurmloch/kennzahl/"
    ],
    "lesen": [],
@@ -133,6 +136,7 @@
    ],
    "ki": [
     "wurmloch/startklar/",
+    "wurmloch/was-zuerst/",
     "wurmloch/steckbrief/",
     "wurmloch/kennzahl/"
    ],
@@ -163,6 +167,7 @@
     "ki-check/"
    ],
    "ki": [
+    "wurmloch/ki-regeln/",
     "wurmloch/"
    ],
    "lesen": [

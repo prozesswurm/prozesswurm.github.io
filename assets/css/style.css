@@ -789,6 +789,8 @@ html.spiel-offen, html.spiel-offen body { overflow: hidden; overscroll-behavior:
 .article .entdecken { list-style: none; margin: 24px 0 8px; padding: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
 @media (min-width: 760px) { .article .entdecken { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
 .article .entdecken li { margin: 0; padding: 0; }
+.article .vorlagen-gruppe:has(+ .entdecken) { font-size: 1.25rem; margin: 28px 0 0; }
+.article .vorlagen-gruppe + .entdecken { margin-top: 12px; }
 .ent { position: relative; height: 100%; min-height: 92px; display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); text-decoration: none; box-shadow: var(--shadow); transition: transform .18s ease, border-color .18s ease; }
 .ent:hover { transform: translateY(-2px); border-color: var(--worm); color: var(--fg); }
 .ent-text { flex: 1; min-width: 0; display: grid; gap: 3px; }

@@ -38,7 +38,7 @@ Regeln seit 29.10.2026 (bitte einhalten):
   wurmloch/<name>/ (Muster: 71-wurmloch-steckbrief.html): Ärgernis, Kuddelmuddel, Handgriff, Anweisung in
   <pre class="prompt" id="…"> mit Knopf data-copy-von="…", ausgedachtes Beispiel, {{fragen}}, {{lektionen:…}}.
   Was ein Werkzeug ist, steht nur in der Lernwerkstatt; der Baustein verlinkt die Lektion und erklärt es nicht neu.
-  Neuer Baustein: Kachel in 70-wurmloch.html ergänzen, sonst nichts (keine Kachel auf Entdecken, kein Vorlagen-Eintrag).
+  Neuer Baustein: Kachel in 70-wurmloch.html in der passenden Gruppe ergänzen (drei Gruppen seit 31.12.2026), sonst nichts (keine Kachel auf Entdecken, kein Vorlagen-Eintrag).
 - Teampakete (seit 16.12.2026): daten/pakete.json. Je Paket baut das Skript die Seite fuer-teams/<id>/ selbst
   (Lernpfad, Vorlage, KI-Baustein, Montags-Wurm, Lied, Plan für die Teamrunden). {{pakete}} zeigt die Kacheln.
   Neue Vorlage oder neuer Baustein: Pfad ins passende Paket schreiben, dann erscheint auch der Hinweis

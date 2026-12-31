@@ -1,0 +1,64 @@
+<!--{"pfad": "wurmloch/verschwendung/", "seitentitel": "Verschwendung finden mit KI: die 7 Arten im eigenen Ablauf", "titel": "Den ganzen Tag gerannt, nichts geschafft? Verschwendung finden mit KI", "beschreibung": "Erzähl der KI einen Ablauf aus deinem Alltag. Sie sucht darin nach den sieben Verschwendungsarten und zeigt, was du zuerst weglassen kannst. Anweisung zum Kopieren, mit Beispiel.", "menue": "entdecken", "og_oben": "Wurmloch · Anweisung zum Kopieren", "stichworte": "verschwendung finden verschwendungsarten lean muda doppelte arbeit unnötige wege ki claude chatgpt prompt anweisung ablauf verbessern", "fragen": [["Ist jede Pause Verschwendung?", "Nein. Pausen gehören zur Arbeit. Es geht um Wege, Doppeltes und Überflüssiges im Ablauf, nie um die Menschen, die ihn machen."], ["Was mache ich, wenn die KI etwas streichen will, das wir brauchen?", "Schreib: „Das brauchen wir, weil …“ Die KI nimmt es aus der Tabelle. Du kennst deinen Betrieb, sie nicht."]]}-->
+<article class="article">
+  <div class="wrap narrow">
+    <p class="eyebrow">Wurmloch · Baustein 8</p>
+    <h1>Den ganzen Tag gerannt, nichts geschafft? Verschwendung finden mit KI</h1>
+    <p class="lead">Abends tun die Füße weh, und auf der Liste ist trotzdem kaum etwas abgehakt. Kennst du das? Oft steckt die Zeit in Wegen, doppeltem Abtippen und Suchen. Das fällt nur keinem mehr auf, weil es schon immer so war. Mit der Anweisung unten schaut die KI mit frischem Blick auf deinen Ablauf.</p>
+
+    <aside class="kuddel"><img src="{{p}}assets/img/kuddelmuddel.webp" width="196" height="240" alt=""><p><b>Doktor Kuddelmuddel:</b> „Ich laufe jeden Tag zehntausend Schritte. Alle zum Drucker. Das nennt man Sport.“</p></aside>
+
+    <p>Welche Verschwendungsarten es gibt, erklärt die Lektion unten. Hier sucht die KI sie in deinem Ablauf. Dauert bei dir vor allem das Warten zu lange, nimm lieber den Baustein <a href="{{p}}wurmloch/wartezeit/">Wartezeit finden</a>.</p>
+
+    <h2>Der Handgriff: so geht's</h2>
+    <div class="handgriff">
+      <ol>
+        <li><b>Einen Ablauf erzählen.</b> Schritt für Schritt, so wie er wirklich läuft. Auch die Wege und das Suchen.</li>
+        <li><b>Anweisung kopieren.</b> In die KI einfügen und die letzte Zeile durch deine Erzählung ersetzen.</li>
+        <li><b>Eine Sache weglassen.</b> Nur eine, eine Woche lang. Dann schauen, ob sie jemandem fehlt.</li>
+      </ol>
+    </div>
+
+    <h2 id="anweisung">Die Anweisung zum Kopieren</h2>
+    <div class="prompt-box">
+<pre class="prompt" id="prompt-verschwendung">Du hilfst mir, in einem Ablauf aus meinem Alltag Verschwendung zu finden. Verschwendung ist alles, was Zeit oder Material kostet und dem Ergebnis nicht hilft.
+
+So gehst du vor:
+1. Lies meine Beschreibung. Ist unklar, wer das Ergebnis bekommt oder was zwischen zwei Schritten passiert, stell mir höchstens drei Rückfragen, alle auf einmal. Warte dann auf meine Antworten.
+2. Geh jeden Schritt durch und prüfe ihn auf diese Arten: Bestände (mehr Material als nötig), Wartezeit, Transport (Dinge werden herumgetragen), Fehler (es muss nachgebessert werden), Bewegung (Menschen laufen oder suchen), Überproduktion (mehr als gebraucht), Überbearbeitung (mehr Aufwand als nötig) und ungenutztes Potenzial (jemand könnte es, wird aber nicht gefragt).
+3. Schreib das Ergebnis als Tabelle mit den Spalten: Schritt | Art | Was genau? Steht etwas nicht in meinem Text und du vermutest es nur, schreib „Vermutung, bitte prüfen“ dahinter. Findest du bei einem Schritt nichts, lass ihn weg.
+4. Nenn darunter die eine Sache, die ich mit dem kleinsten Aufwand ab morgen weglassen oder ändern kann.
+
+Regeln: einfache Sprache, Du-Form, kurze Sätze. Erfinde keine Schritte und keine Minuten. Such den Fehler im Ablauf, nie bei einer Person. Schritte, die für Sicherheit, Buchhaltung oder Gesetz nötig sind, streichst du nicht. Schreib dort nur „nötig“ dazu.
+
+Mein Ablauf: [Hier Schritt für Schritt erzählen. Keine echten Namen, keine Gesundheitsangaben, Passwörter oder Kontonummern.]</pre>
+      <button type="button" class="button button-primary" data-copy-von="prompt-verschwendung">Anweisung kopieren</button>
+    </div>
+
+    <h2>Beispiel: Hose kürzen im Nähatelier</h2>
+    <p>Ein ausgedachtes Beispiel. Die Inhaberin eines kleinen Ateliers schreibt:</p>
+    <blockquote><p>„Ich nehme die Hose an und schreibe einen Zettel. Abends tippe ich alle Zettel in den Computer. Die Hose kommt in den Keller, zum Nähen hole ich sie wieder hoch. Gekürzt und gebügelt geht sie zurück in den Keller. Zwischendurch rufen Kundinnen an, ob ihre Sachen fertig sind.“</p></blockquote>
+    <p>Die KI fragt, wozu der Computer die Angaben braucht. Antwort: für die Rechnung. Danach:</p>
+    <div class="table-wrap">
+      <table class="example-table">
+        <caption>Verschwendung beim Hosekürzen</caption>
+        <thead><tr><th scope="col">Schritt</th><th scope="col">Art</th><th scope="col">Was genau?</th></tr></thead>
+        <tbody>
+          <tr><td>Auftrag aufschreiben</td><td>Über&shy;bearbeitung</td><td>Erst Zettel, dann alles noch einmal abtippen</td></tr>
+          <tr><td>Hose in den Keller und zurück</td><td>Transport</td><td>Jede Hose nimmt die Treppe dreimal</td></tr>
+          <tr><td>Kundin ruft an</td><td>Wartezeit</td><td>Sie weiß nicht, wann die Hose fertig ist. <b class="flag">Vermutung, bitte prüfen</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Die eine Sache für morgen: den Auftrag gleich bei der Annahme in den Computer tippen. Der Zettel fällt weg, die Rechnung bleibt.</p>
+
+    <aside class="kuddel"><img src="{{p}}assets/img/kuddelmuddel.webp" width="196" height="240" alt=""><p><b>Doktor Kuddelmuddel:</b> „Dann zieh ich mit der Nähmaschine in den Keller. Spart die Treppe.“</p></aside>
+    <p>Fast richtig gedacht. Umgekehrt klappt es: Eine Kleiderstange neben der Nähmaschine, und die Hosen bleiben oben. Auf die Treppe wäre ohne ihn keiner gekommen.</p>
+
+    <h2>Häufige Fragen</h2>
+    {{fragen}}
+
+    <h2>Weiterlernen in der Lernwerkstatt</h2>
+    {{lektionen:l01}}
+    <p><a href="{{p}}wurmloch/">Zurück zum Wurmloch</a></p>
+  </div>
+</article>

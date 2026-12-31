@@ -1,0 +1,70 @@
+<!--{"pfad": "wurmloch/was-zuerst/", "seitentitel": "Was zuerst? Nutzen-Aufwand-Matrix mit KI", "titel": "Zwanzig Ideen, keine Zeit? Was zuerst dran ist, mit KI", "beschreibung": "Schreib deine Ideen und Vorhaben untereinander. Die KI sortiert sie mit dir nach Nutzen und Aufwand und sagt, was zuerst kommt und was warten kann. Anweisung zum Kopieren, mit Beispiel.", "menue": "entdecken", "og_oben": "Wurmloch · Anweisung zum Kopieren", "stichworte": "was zuerst priorisieren prioritäten nutzen aufwand matrix ideen sortieren maßnahmen ki claude chatgpt prompt anweisung entscheiden", "fragen": [["Was mache ich, wenn alles „hoch“ ist?", "Schreib der KI: „Du darfst nur drei Mal hoch vergeben.“ Dann muss sie sich entscheiden, und du merkst schnell, wo du widersprichst."], ["Geht das auch zu Hause?", "Ja. Für den Umzug, den Garten oder die Liste vor den Feiertagen funktioniert es genauso."]]}-->
+<article class="article">
+  <div class="wrap narrow">
+    <p class="eyebrow">Wurmloch · Baustein 9</p>
+    <h1>Zwanzig Ideen, keine Zeit? Was zuerst dran ist, mit KI</h1>
+    <p class="lead">Die Liste mit guten Ideen wird immer länger, und angefangen wird das, was gerade am lautesten ruft. Kennst du das? Dann fehlt kein Fleiß, sondern eine Reihenfolge. Mit der Anweisung unten sortierst du deine Liste in einer Viertelstunde.</p>
+
+    <aside class="kuddel"><img src="{{p}}assets/img/kuddelmuddel.webp" width="196" height="240" alt=""><p><b>Doktor Kuddelmuddel:</b> „Reihenfolge? Ich fange alles gleichzeitig an. Dann wird wenigstens nichts neidisch.“</p></aside>
+
+    <p>Wie das Sortieren nach Nutzen und Aufwand funktioniert, steht in der Lektion unten. Hier fragt die KI nach, was du schon weißt, und macht daraus eine Reihenfolge.</p>
+
+    <h2>Der Handgriff: so geht's</h2>
+    <div class="handgriff">
+      <ol>
+        <li><b>Alles aufschreiben.</b> Ideen, Vorhaben, Angefangenes. Untereinander, ohne zu sortieren.</li>
+        <li><b>Anweisung kopieren.</b> In die KI einfügen und die letzte Zeile durch deine Liste ersetzen.</li>
+        <li><b>Eine Sache anfangen.</b> Die oberste. Die nächste kommt erst dran, wenn die erste fertig ist.</li>
+      </ol>
+    </div>
+
+    <h2 id="anweisung">Die Anweisung zum Kopieren</h2>
+    <div class="prompt-box">
+<pre class="prompt" id="prompt-was-zuerst">Du hilfst mir, meine Ideen und Vorhaben in eine Reihenfolge zu bringen. Wir sortieren nach zwei Fragen: Wie viel bringt es, und wie viel Aufwand kostet es?
+
+So gehst du vor:
+1. Lies meine Liste. Frag mich zuerst: Was ist mir gerade am wichtigsten, zum Beispiel weniger Stress, zufriedene Kundschaft oder weniger Kosten? Frag außerdem nach, wo du den Aufwand nicht einschätzen kannst. Höchstens vier Fragen, alle auf einmal. Warte dann auf meine Antworten.
+2. Schreib das Ergebnis als Tabelle mit den Spalten: Maßnahme | Nutzen | Aufwand | Priorität. Bei Nutzen und Aufwand steht nur „hoch“ oder „niedrig“. Als Priorität nimmst du genau eine davon:
+   - zuerst (viel Nutzen, wenig Aufwand)
+   - planen (viel Nutzen, viel Aufwand: ein eigenes Vorhaben)
+   - nebenbei (wenig Nutzen, wenig Aufwand)
+   - warten (wenig Nutzen, viel Aufwand: später oder streichen)
+3. Sortiere die Tabelle: „zuerst“ steht oben.
+4. Schreib darunter zu jeder Maßnahme einen kurzen Satz, warum sie dort steht.
+5. Nenn zum Schluss den ersten kleinen Schritt für die oberste Maßnahme. Er soll in 30 Minuten zu schaffen sein.
+
+Regeln: einfache Sprache, Du-Form. Erfinde keine Kosten und keine Zahlen. Hat etwas eine feste Frist oder ist es Pflicht, steht es ganz oben, egal wie viel Nutzen es bringt. Bist du unsicher, schreib „bitte prüfen“ dazu.
+
+Meine Liste: [Hier alles untereinander. Keine echten Namen, keine Gesundheitsangaben, Passwörter oder Kontonummern.]</pre>
+      <button type="button" class="button button-primary" data-copy-von="prompt-was-zuerst">Anweisung kopieren</button>
+    </div>
+
+    <h2>Beispiel: Ideenliste im Buchladen</h2>
+    <p>Ein ausgedachtes Beispiel. Das Team eines kleinen Buchladens schreibt:</p>
+    <blockquote><p>„Neues Kassensystem mit Bestand. Eigene Kundenzeitschrift. Regal für bestellte Bücher neben der Kasse. Geschenkpapier in mehr Farben.“</p></blockquote>
+    <p>Die KI fragt, was gerade am wichtigsten ist. Antwort: kürzere Schlangen an der Kasse. Danach:</p>
+    <div class="table-wrap">
+      <table class="example-table">
+        <caption>Was zuerst im Buchladen?</caption>
+        <thead><tr><th scope="col">Maßnahme</th><th scope="col">Nutzen</th><th scope="col">Aufwand</th><th scope="col">Priorität</th></tr></thead>
+        <tbody>
+          <tr><td>Abholregal neben der Kasse</td><td>hoch</td><td>niedrig</td><td><b>zuerst</b></td></tr>
+          <tr><td>Neues Kassen&shy;system</td><td>hoch</td><td>hoch</td><td>planen</td></tr>
+          <tr><td>Mehr Geschenk&shy;papier</td><td>niedrig</td><td>niedrig</td><td>nebenbei</td></tr>
+          <tr><td>Kunden&shy;zeitschrift</td><td>niedrig</td><td>hoch</td><td>warten</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Warum das Abholregal oben steht: Keiner sucht mehr im Lager, während die Schlange wächst, und umgeräumt ist schnell. Der erste kleine Schritt: das Regal links der Kasse leer räumen und die Bücher nach Nachnamen einsortieren.</p>
+
+    <aside class="kuddel"><img src="{{p}}assets/img/kuddelmuddel.webp" width="196" height="240" alt=""><p><b>Doktor Kuddelmuddel:</b> „Die Kundenzeitschrift war meine Idee! Und ihr werft sie einfach weg?“</p></aside>
+    <p>Nein, sie wird kleiner. Ein Blatt mit drei Buchtipps an der Kasse, und das Warten wird kurzweilig. Wenig Aufwand, und die Schlange liest. Seine Idee ist gut, nur das Format war zu groß.</p>
+
+    <h2>Häufige Fragen</h2>
+    {{fragen}}
+
+    <h2>Weiterlernen in der Lernwerkstatt</h2>
+    {{lektionen:k10}}
+    <p><a href="{{p}}wurmloch/">Zurück zum Wurmloch</a></p>
+  </div>
+</article>
