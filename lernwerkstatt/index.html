@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.prozesswurm.de/lernwerkstatt https://prozesswurm.goatcounter.com; font-src 'self'; connect-src 'self' https://prozesswurm.goatcounter.com; frame-src 'self' https://suno.com https://www.youtube-nocookie.com; media-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
-<script src="/assets/js/theme.js"></script>
+<script src="/assets/js/theme.js"></script><script src="/lernwerkstatt/verbindungen.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Prozessmanagement lernen wie eine Sprache: von A1 bis C2, kostenlos und so erklärt, dass es jeder versteht.">
 <meta name="theme-color" content="#F2F5F0" media="(prefers-color-scheme: light)">
@@ -766,6 +766,8 @@ html.pause-offen,html.pause-offen body{overflow:hidden}
 .prob-card span{flex:1;display:flex;flex-direction:column;gap:3px}
 .prob-card b{font-family:var(--display);font-size:16px}
 .prob-card small{font-size:13.5px;color:var(--muted)}
+.prob-card.anw{text-decoration:none;margin-top:8px}
+.anw-z{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--fg);background:var(--worm-soft);border-radius:12px;padding:11px 14px}.anw-z span{flex:1;display:flex;flex-direction:column;gap:2px;text-align:left}.anw-z i{font-style:normal;font-weight:800;color:var(--worm)}
 .prob-card i{font-style:normal;font-weight:800;color:var(--worm)}
 #v-problem .say{margin-top:14px}
 @media (max-width:360px){.pt{font-size:13px}}
@@ -2134,12 +2136,16 @@ function openProblem(id){
     <button type="button" class="prob-card" data-lesson="${x.l}"><span><b>${esc(l.t)}</b><small>${esc(l.d)} · ${l.min} Min.${done?' · schon geschafft':''}</small></span><i aria-hidden="true">→</i></button>
     <h3 class="step-h"><span class="tnum">3</span>Morgen ausprobieren</h3>
     ${t?`<button type="button" class="prob-card" data-tool="${t.id}"><span><b>${esc(t.t)}</b><small>${esc(t.w)} ${esc(t.dur)}.</small></span><i aria-hidden="true">→</i></button>`:`<div class="prob-card prob-try"><span><b>${esc(x.try[0])}</b><small>${esc(x.try[1])}</small></span></div>`}
+    ${x.tool?anwKarten(x.l):''}
     <div class="say w"><img src="wurm.png?v=2" width="44" height="40" alt="" class="wimg"><p><b>Prozesswurm:</b> Fang klein an. Ein Ablauf, eine Woche, dann schau, was sich geändert hat.</p></div>
     <button type="button" class="secondary" data-go="home" style="width:100%;margin-top:14px">Anderes Problem wählen</button>`;
   show('problem'); window.scrollTo(0,0); gc('/problem/'+id, x.t);
 }
 document.addEventListener('click', e=>{ const b=e.target.closest('[data-prob]'); if(b) openProblem(b.dataset.prob);
   const t=e.target.closest('[data-ptab]'); if(t){ S.probTab=t.dataset.ptab; save(); renderProblems(); gc('/problem-tab/'+t.dataset.ptab, t.textContent, true); } });
+/* Verbindungen zu Vorlagen und Wurmloch: verbindungen.js, gebaut aus _bau/website/daten/verbindungen.json */
+const anwenden = id => (window.VERBINDUNGEN||{})[id]||[];
+const anwKarten = id => anwenden(id).slice(0,2).map(([u,n,a])=>`<a class="prob-card anw" href="${u}"><span><b>${esc(n)}</b><small>${esc(a)}</small></span><i aria-hidden="true">→</i></a>`).join('');
 /* ---------- Werkzeugkiste ---------- */
 let toolPhase=TOOL_PHASES[0][0];
 function renderTools(){
@@ -2153,6 +2159,7 @@ function renderTools(){
         <div class="tpl"><div class="copy-row"><b>Vorlage zum Ausfüllen</b><span class="team-row"><button type="button" class="secondary" data-print="${t.id}">Drucken</button><button type="button" class="secondary copy" data-copy="tt-${t.id}">Kopieren</button></span></div><pre id="tt-${t.id}">${esc(t.tpl)}</pre></div>
         <div class="say k"><img src="kuddel.png?v=1" width="33" height="40" alt="" class="wimg"><p><b>Kuddelmuddel-Falle:</b> ${esc(t.trap)}</p></div>
         ${L[t.l]?`<button type="button" class="secondary tool-l" data-lesson="${t.l}">Lektion dazu: ${esc(L[t.l].t)} →</button>`:''}
+        ${anwKarten(t.l)}
       </div></details>`).join('')}`;
 }
 document.addEventListener('click', e=>{ const a=e.target.closest('[data-az]'); if(!a) return; e.preventDefault(); const t=document.querySelector(a.getAttribute('href')); if(t) t.scrollIntoView({block:'start',behavior:'smooth'}); });
@@ -2557,6 +2564,8 @@ function openLesson(id){
   const last = pos>=ctx.ids.length-1;
   cards.push({k:'done', h:`<div class="lc-done"><div class="lc-medal" id="lcMedal"></div><h2 id="lcHead">Geschafft!</h2><p class="lc-sub" id="lcSub"></p><p class="lead">${esc(l.t)}</p><div id="pauseEin"></div><div id="lcScore"></div><div id="digDone"></div></div>
     <div class="mrows">
+      ${anwenden(id).length?`<details class="mrow" open><summary>${I('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>')}<span><b>Jetzt anwenden</b><small>Fertig für deinen Ablauf</small></span><i class="chev" aria-hidden="true"></i></summary>
+        <div class="mrow-in">${anwenden(id).map(([u,n,a])=>`<a class="anw-z" href="${u}"><span><b>${esc(n)}</b><small>${esc(a)}</small></span><i aria-hidden="true">→</i></a>`).join('')}</div></details>`:''}
       <details class="mrow"><summary>${I('<path d="M4 20h4L19 9l-4-4L4 16z"/>')}<span><b>Für deinen Alltag</b><small>Freiwillig, 2 Minuten</small></span><i class="chev" aria-hidden="true"></i></summary>
         <div class="mrow-in"><p>${taskH}</p><textarea id="note-${id}" placeholder="Deine Notiz, nur für dich">${esc(S.notes[id]||'')}</textarea>
         <div class="hint">Kein Richtig oder Falsch. Bleibt nur in diesem Browser.</div></div></details>

@@ -39,6 +39,10 @@ Regeln seit 29.10.2026 (bitte einhalten):
   <pre class="prompt" id="…"> mit Knopf data-copy-von="…", ausgedachtes Beispiel, {{fragen}}, {{lektionen:…}}.
   Was ein Werkzeug ist, steht nur in der Lernwerkstatt; der Baustein verlinkt die Lektion und erklärt es nicht neu.
   Neuer Baustein: Kachel in 70-wurmloch.html in der passenden Gruppe ergänzen (drei Gruppen seit 31.12.2026), sonst nichts (keine Kachel auf Entdecken, kein Vorlagen-Eintrag).
+- Alles greift ineinander (seit 31.12.2026): keine Inseln. daten/verbindungen.json ist die einzige Stelle dafür.
+  Jede Vorlage und jeder Baustein bekommt dort den nächsten Schritt, daraus entsteht der Kasten „So geht es weiter“.
+  Zur Lektion gehört ein Werkzeug automatisch über {{lektionen:…}}; daraus entsteht lernwerkstatt/verbindungen.js
+  („Jetzt anwenden“ in Lektion, Werkzeugkiste und Problemen). Danach node _bau/lektionsseiten.mjs laufen lassen.
 - Teampakete (seit 16.12.2026): daten/pakete.json. Je Paket baut das Skript die Seite fuer-teams/<id>/ selbst
   (Lernpfad, Vorlage, KI-Baustein, Montags-Wurm, Lied, Plan für die Teamrunden). {{pakete}} zeigt die Kacheln.
   Neue Vorlage oder neuer Baustein: Pfad ins passende Paket schreiben, dann erscheint auch der Hinweis
@@ -860,6 +864,64 @@ def paket_hinweis(p, pfad):
             f'zusammen mit Lernpfad und Plan für die Teamrunde.</p>\n')
 
 
+def werkzeuge(seiten):
+    """Alle Vorlagen und Wurmloch-Bausteine: Pfad -> (Name, Art, Lektionen der Seite). Namen kommen aus den Seiten selbst."""
+    kacheln = dict(re.findall(r'href="\{\{p\}\}(wurmloch/[\w-]+/)"><span class="ent-text"><b>([^<]+)</b>',
+                              next(s["inhalt"] for s in seiten if s["pfad"] == "wurmloch/")))
+    druck = {x["seite"] for g in daten("vorlagen.json")["gruppen"] for x in g["eintraege"]}
+    out = {}
+    for s in seiten:
+        pf = s["pfad"]
+        if pf not in kacheln and pf not in druck:
+            if re.match(r"wurmloch/.+", pf):
+                sys.exit(f"ABBRUCH: {pf} hat keine Kachel in 70-wurmloch.html")
+            continue
+        lek = [i.strip() for m in re.findall(r"\{\{lektionen:([a-z0-9, ]+)\}\}", s["inhalt"]) for i in m.split(",")]
+        if pf in kacheln:
+            art = "Checkliste mit Ampel" if pf == "wurmloch/startklar/" else "Mit KI, Anweisung zum Kopieren"
+            out[pf] = (html.unescape(kacheln[pf]), art, lek)
+        else:
+            out[pf] = (re.search(r"\{\{vorlage:([^|}]+)", s["inhalt"]).group(1).strip(), "Vorlage zum Ausdrucken", lek)
+    return out
+
+
+def verbindungen_bauen(seiten):
+    """Prüft daten/verbindungen.json und schreibt lernwerkstatt/verbindungen.js (Lektion -> passende Werkzeuge)."""
+    v, wz = daten("verbindungen.json"), werkzeuge(seiten)
+    ids = {l["id"] for l in daten("lektionen.json")}
+    ohne = [pf for pf in wz if not v["weiter"].get(pf)]
+    if ohne:
+        sys.exit("ABBRUCH: In daten/verbindungen.json fehlt unter weiter: " + ", ".join(ohne))
+    tot = [z for l in v["weiter"].values() for z, _ in l if z not in wz] + [k for k in v["weiter"] if k not in wz]
+    tot += [z for l in v["lektionen"].values() for z in l if z not in wz] + [i for i in v["lektionen"] if i not in ids]
+    if tot:
+        sys.exit("ABBRUCH: daten/verbindungen.json verweist ins Leere: " + ", ".join(tot))
+    zu = {}
+    for pf in sorted(wz, key=lambda x: (not x.startswith("wurmloch/"), x)):
+        for i in wz[pf][2]:
+            if pf not in zu.setdefault(i, []):
+                zu[i].append(pf)
+    zu.update(v["lektionen"])
+    aus = {i: [["/" + pf, wz[pf][0], wz[pf][1]] for pf in zu[i][:3]] for i in sorted(zu)}
+    open(os.path.join(HAUPT, "lernwerkstatt", "verbindungen.js"), "w", encoding="utf-8").write(
+        "/* Von _bau/website/bauen.py gebaut, nicht von Hand ändern. Quelle: _bau/website/daten/verbindungen.json */\n"
+        "window.VERBINDUNGEN = " + json.dumps(aus, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    print("gebaut: lernwerkstatt/verbindungen.js,", len(aus), "Lektionen mit Werkzeug")
+    return wz
+
+
+def weiter_kasten(p, pfad, wz):
+    """Kasten „So geht es weiter“ mit dem nächsten Schritt, Quelle daten/verbindungen.json."""
+    ziele = daten("verbindungen.json")["weiter"].get(pfad)
+    if not ziele:
+        return ""
+    karten = "\n".join(_karte(p + z, wz[z][0], satz) for z, satz in ziele)
+    chat = ""
+    if pfad in daten("verbindungen.json")["selber_chat"]:  # die nächste KI-Anweisung kann mit dem Ergebnis weiterarbeiten
+        chat = "<p>Bleib im selben Chat und schreib in die letzte Zeile der neuen Anweisung: „Nimm das Ergebnis von oben.“</p>\n"
+    return f'<h2>So geht es weiter</h2>\n{chat}<ul class="prob-list weiter-liste">\n{karten}\n</ul>\n'
+
+
 def uebersichts_waechter():
     """Wunsch 15.11.2026: Interessenten nicht mit Informationen überschütten. Misst die Startseite nach jedem Bau.
     Grenzen: höchstens 7 Bereiche und 600 Wörter. Wird es mehr, erst etwas wegnehmen, bevor etwas dazukommt."""
@@ -912,6 +974,7 @@ def bauen():
         seite["_quelle"] = name
         seiten.append(seite)
     seiten += paket_seiten()  # Teampakete aus daten/pakete.json (seit 16.12.2026)
+    wz = verbindungen_bauen(seiten)  # Verbindungen zwischen allen Bereichen (seit 31.12.2026)
 
     for seite in seiten:
         pfad = seite["pfad"]
@@ -919,9 +982,14 @@ def bauen():
         p = "../" * tiefe
         if pfad == "404.html":
             p = "/"  # 404 wird unter beliebiger Adresse gezeigt, daher feste Pfade
-        hinweis = paket_hinweis(p, pfad)
+        weiter_k = weiter_kasten(p, pfad, wz)
+        hinweis = weiter_k + paket_hinweis(p, pfad)
         if hinweis and "<h2>Weiterlernen in der Lernwerkstatt</h2>" in seite["inhalt"]:
             seite["inhalt"] = seite["inhalt"].replace("<h2>Weiterlernen in der Lernwerkstatt</h2>", hinweis + "<h2>Weiterlernen in der Lernwerkstatt</h2>", 1)
+        elif weiter_k:
+            if "{{weiter}}" not in seite["inhalt"]:
+                sys.exit(f"ABBRUCH: {pfad} braucht {{{{weiter}}}} oder die Überschrift „Weiterlernen in der Lernwerkstatt“")
+            seite["inhalt"] = seite["inhalt"].replace("{{weiter}}", weiter_k)
         inhalt = seite["inhalt"].replace("{{p}}", p).replace("{{lernwerkstatt}}", p + LERNWERKSTATT).replace("{{feedback}}", e(FEEDBACK))
         for k, f in BAUSTEINE.items():
             if "{{" + k + "}}" in inhalt:

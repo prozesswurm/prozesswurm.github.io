@@ -26,6 +26,8 @@ const altOf = id => (PICS[id] && PICS[id][0]) || '';
 const fragenDatei = path.join(path.dirname(new URL(import.meta.url).pathname), 'lektions-fragen.json');
 const FRAGEN = fs.existsSync(fragenDatei) ? JSON.parse(fs.readFileSync(fragenDatei, 'utf8')) : {};
 // Text mit fetten Kernsätzen (wie in der App), jede Stelle einmal pro Lektion
+// Passende Vorlagen und Wurmloch-Bausteine je Lektion, gebaut von bauen.py (vorher laufen lassen)
+const VERB = JSON.parse(fs.readFileSync(path.join(ROOT, 'verbindungen.js'), 'utf8').match(/VERBINDUNGEN = (\{.*\});/s)[1]);
 const escK = (t, done, id) => { let s = String(t), out = '', last = 0; const hits = [];
   (KERN[id] || []).forEach(ph => { if (done.has(ph)) return; const i = s.indexOf(ph); if (i >= 0) hits.push([i, i + ph.length, ph]); });
   hits.sort((x, y) => x[0] - y[0]).forEach(([a, b, ph]) => { if (a < last) return; done.add(ph); out += esc(s.slice(last, a)) + '<strong>' + esc(s.slice(a, b)) + '</strong>'; last = b; });
@@ -144,6 +146,7 @@ ${film ? `<video src="/lernwerkstatt/${film}.mp4?v=1" poster="/lernwerkstatt/${f
 ${(() => { const d = new Set(); return l.exp.map(p => `<p>${escK(p, d, id)}</p>`).join('\n') + (l.steps ? `<ol>${l.steps.map(x => `<li>${escK(x, d, id)}</li>`).join('')}</ol>` : ''); })()}
 <h2>Beispiel aus dem Alltag</h2><div class="box">${esc(l.ex)}</div>
 <h2>Für deinen Alltag</h2><p>${esc(l.task)}</p>
+${VERB[id] ? `<h2>Jetzt anwenden</h2><div class="list">${VERB[id].map(([u, n, a]) => `<a href="${u}"><b>${esc(n)}</b><br><small>${esc(a)}</small></a>`).join('')}</div>` : ''}
 ${faq.length ? `<h2>Häufige Fragen</h2>\n<div class="faq">${faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div>` : ''}
 <a class="cta" href="/lernwerkstatt/#lektion=${id}">In der Lernwerkstatt lernen und ${l.quiz.length} ${l.quiz.some(q => q.typ) ? 'Aufgaben lösen' : 'Fragen beantworten'} →</a>
 <div class="nav">${prev ? `<a href="${prev}.html">← ${esc(L[prev].t)}</a>` : '<span></span>'}${next ? `<a href="${next}.html">${esc(L[next].t)} →</a>` : ''}</div>

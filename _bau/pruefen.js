@@ -43,6 +43,16 @@ const datei = url => { let f = path.join(HAUPT, decodeURIComponent(new URL(url).
   const tot = index.filter(x => !/^https?:/.test(x.url) && !fs.existsSync(datei(new URL(x.url, B).href))).map(x => x.url);
   pruefe(!tot.length, 'Alle Suchziele vorhanden', tot.join(', '));
 
+  /* Verbindungen Lektion -> Vorlage oder Wurmloch: jedes Ziel gibt es, die Lektion zeigt sie an */
+  const verb = JSON.parse((await lesen('lernwerkstatt/verbindungen.js')).match(/VERBINDUNGEN = (\{.*\});/s)[1]);
+  const leer = Object.values(verb).flat().map(x => x[0]).filter(u => !fs.existsSync(datei(new URL(u, B).href)));
+  pruefe(!leer.length, 'Alle Ziele von „Jetzt anwenden“ vorhanden', leer.join(', '));
+  await versuch('Jetzt anwenden', async p => {
+    await p.goto(B + 'lernwerkstatt/#lektion=l01'); await p.waitForSelector('.lc-done', { state: 'attached' });
+    const n = await p.locator('#v-lesson .anw-z').count();
+    pruefe(n === verb.l01.length && !p.probleme.length, 'Lektion zeigt „Jetzt anwenden“', n + ' Links, ' + p.probleme.join(', '));
+  });
+
   /* 2. Alle Seiten: Skriptfehler, fehlende Dateien, Sicherheitsregeln, kaputte Bilder, Zwischenspeicher */
   const adressen = [...(await lesen('sitemap.xml')).matchAll(/<loc>([^<]+)/g)].map(m => m[1]).concat(B + 'lernwerkstatt/');
   const offen = [...new Set(adressen)]; const anzahl = offen.length; let schlecht = 0;

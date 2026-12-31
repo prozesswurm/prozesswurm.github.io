@@ -99,11 +99,13 @@
     "l02"
    ],
    "vorlagen": [
-    "warten-statt-arbeiten/"
+    "warten-statt-arbeiten/",
+    "prozessbegehung/"
    ],
    "ki": [
     "wurmloch/wartezeit/",
     "wurmloch/verschwendung/",
+    "wurmloch/ursachen/",
     "wurmloch/workshop/",
     "wurmloch/kennzahl/"
    ],
