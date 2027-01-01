@@ -15,7 +15,7 @@
   "t": "5S",
   "d": "Sortieren, Systematisieren, Sauberkeit, Standardisieren, Selbstdisziplin.",
   "stufe": "B1",
-  "lektion": "l01"
+  "lektion": "l02"
  },
  {
   "t": "ADKAR",
@@ -423,7 +423,7 @@
   "t": "SMED",
   "d": "Schnelles Umrüsten: vorbereiten, solange Zeit ist.",
   "stufe": "C1",
-  "lektion": "l01"
+  "lektion": "l06"
  },
  {
   "t": "Soll-Prozess",
@@ -489,7 +489,7 @@
   "t": "Verschwendung",
   "d": "Alles, was Zeit kostet, aber keinen Wert schafft: Warten, Suchen, Nacharbeit, unnötige Wege.",
   "stufe": "B1",
-  "lektion": "v13"
+  "lektion": "l01"
  },
  {
   "t": "Verzerrung",
